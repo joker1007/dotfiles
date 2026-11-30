@@ -81,6 +81,10 @@ export TF_PLUGIN_CACHE_DIR=$HOME/.terraform.d/plugin-cache
 
 export AWS_EC2_METADATA_DISABLED=true
 
+# pnpm
+export PNPM_HOME="$HOME/.local/share/pnpm"
+path=($PNPM_HOME/bin(N-/) $path)
+
 [ -s ~/dotfiles/nnn.env.sh ] && source ~/dotfiles/nnn.env.sh
 
 [ -s ~/.zshenv.local ] && source ~/.zshenv.local
