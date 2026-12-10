@@ -8,7 +8,7 @@
 	hooksPath = ~/dotfiles/git-hooks
 	mergeoptions = --no-ff --no-commit
 	quotepath = false
-	pager = delta
+	pager = hunk pager
 [color]
 	ui = auto
 [alias]
@@ -61,6 +61,7 @@
 	algorithm = histogram
 	mnemonicPrefix = true
 	renames = true
+	tool = hunk
 [merge]
 	conflictstyle = zdiff3
 [merge "mergiraf"]
@@ -96,3 +97,13 @@
 [fetch]
 	prune = true
 	pruneTags = true
+[difftool "hunk"]
+	cmd = hunk difftool \"$LOCAL\" \"$REMOTE\" \"$MERGED\"
+[difftool]
+	prompt = false
+[safe]
+	directory = /w
+	directory = /w
+	directory = /w
+[pager]
+	log = delta
