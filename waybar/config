@@ -21,7 +21,7 @@
   {
     "layer": "top",
     "position": "top",
-    "output": ["DP-2"],
+    "output": ["DP-2", "HDMI-A-1"],
     "include": [
       "~/.config/waybar/modules.json"
     ],
@@ -31,7 +31,7 @@
   {
     "layer": "top",
     "position": "bottom",
-    "output": ["DP-1", "DP-2"],
+    "output": ["DP-1", "DP-2", "HDMI-A-1"],
     "margin-top": 0,
     "margin-bottom": 8,
     "include": [
