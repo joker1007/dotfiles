@@ -345,10 +345,6 @@ let g:copilot_filetypes = {
 local lsp_common = require "lsp_common"
 local capabilities = lsp_common.capabilities
 
-require("neodev").setup({
-  library = { plugins = { "nvim-dap-ui" }, types = true },
-})
-
 require("mason-lspconfig").setup({
   automatic_enable = {
     exclude = { "sqls" },

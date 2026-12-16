@@ -2,11 +2,6 @@ local lsp_common = require "lsp_common"
 local on_attach = lsp_common.on_attach
 local capabilities = lsp_common.make_lsp_capabilities()
 
-local libraries = {
-  "/usr/share/hypr/stubs",
-}
-vim.list_extend(libraries, vim.api.nvim_get_runtime_file("lua", true))
-
 return {
   capabilities = capabilities,
   on_attach = on_attach,
@@ -19,7 +14,8 @@ return {
         globals = { "vim", "hl" },
       },
       workspace = {
-        library = libraries,
+        -- Neovim runtime and plugins are added on demand by lazydev.nvim
+        library = { "/usr/share/hypr/stubs" },
         checkThirdParty = false,
       },
       telemetry = {
