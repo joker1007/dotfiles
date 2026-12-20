@@ -155,7 +155,17 @@ require("lazy").setup({
     end,
   },
 
-  "folke/neodev.nvim",
+  {
+    "folke/lazydev.nvim",
+    ft = "lua",
+    opts = {
+      library = {
+        "nvim-dap-ui",
+        -- Load luvit types when the `vim.uv` word is found
+        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+      },
+    },
+  },
 
   {
     "mfussenegger/nvim-dap",
@@ -320,20 +330,34 @@ require("lazy").setup({
   },
   { "mattn/vim-maketable", ft = "markdown" },
   {
-    "selimacerbas/markdown-preview.nvim",
-    dependencies = { "selimacerbas/live-server.nvim" },
+    "selimacerbas/mdkite.nvim",
+    dependencies = { "selimacerbas/kitehost.nvim" },
     ft = { "markdown", "mermaid" },
-    cmd = { "MarkdownPreview", "MarkdownPreviewStop", "MarkdownPreviewRefresh" },
+    cmd = "MdKite",
     keys = {
-      { "<leader>mps", "<cmd>MarkdownPreview<cr>", desc = "Markdown: Start preview" },
-      { "<leader>mpS", "<cmd>MarkdownPreviewStop<cr>", desc = "Markdown: Stop preview" },
-      { "<leader>mpr", "<cmd>MarkdownPreviewRefresh<cr>", desc = "Markdown: Refresh preview" },
+      { "<leader>mps", "<cmd>MdKite start<cr>", desc = "Markdown: Start preview" },
+      { "<leader>mpS", "<cmd>MdKite stop<cr>", desc = "Markdown: Stop preview" },
+      { "<leader>mpr", "<cmd>MdKite refresh<cr>", desc = "Markdown: Refresh preview" },
     },
     config = function()
-      require("markdown_preview").setup {
+      require("mdkite").setup {
         default_theme = "dark",
       }
     end,
+  },
+  {
+    "delphinus/md-render.nvim",
+    version = "*",
+    dependencies = {
+      "nvim-tree/nvim-web-devicons",
+      { "delphinus/budoux.lua", version = "*" },
+    },
+    cmd = "MdRender",
+    keys = {
+      { "<leader>mrf", "<cmd>MdRender<cr>", ft = "markdown", desc = "Markdown: Render in float" },
+      { "<leader>mrt", "<cmd>MdRender tab<cr>", ft = "markdown", desc = "Markdown: Render in tab" },
+      { "<leader>mrs", "<cmd>MdRender split<cr>", ft = "markdown", desc = "Markdown: Render in split" },
+    },
   },
   {
     "dhruvasagar/vim-table-mode",
@@ -546,17 +570,7 @@ require("lazy").setup({
       vim.keymap.set("n", "g*", [[g*<Cmd>lua require('hlslens').start()<CR>]], kopts)
       vim.api.nvim_set_keymap("n", "g#", [[g#<Cmd>lua require('hlslens').start()<CR>]], kopts)
 
-      require("hlslens").setup({
-        build_position_cb = function(plist, _, _, _)
-          require("scrollbar.handlers.search").handler.show(plist.start_pos)
-        end,
-      })
-      vim.cmd [[
-      augroup scrollbar_search_hide
-      autocmd!
-      autocmd CmdlineLeave : lua require('scrollbar.handlers.search').handler.hide()
-      augroup END
-    ]]
+      require("hlslens").setup()
     end,
   },
 
@@ -564,11 +578,12 @@ require("lazy").setup({
     "petertriho/nvim-scrollbar",
     config = function()
       require("scrollbar").setup({
-        handle = {
-          color = "#41AFEF",
+        scrollbar = {
+          thumb = {
+            highlight = { bg = "#41AFEF" },
+          },
         },
       })
-      require("scrollbar.handlers.search").setup()
     end,
   },
 
@@ -709,7 +724,6 @@ require("lazy").setup({
     config = true,
   },
 
-  { "lambdalisue/vim-gista", cmd = { "Gista" } },
   {
     "sindrets/diffview.nvim",
     dependencies = { "nvim-lua/plenary.nvim" },
@@ -914,6 +928,8 @@ require("lazy").setup({
           end,
         },
         sources = cmp.config.sources({
+          { name = "lazydev" }, -- skip the other sources while completing module names
+        }, {
           { name = "nvim_lsp" },
           { name = "nvim_lsp_signature_help" },
           { name = "path" },
