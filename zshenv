@@ -30,7 +30,6 @@ path=(
   /usr/local/bin(N-/)
   /usr/local/*/bin(N-/)
   /usr/local/share/npm/bin(N-/)
-  /usr/lib/llvm/22/bin(N-/)
   $path
   /sbin
   /usr/sbin
