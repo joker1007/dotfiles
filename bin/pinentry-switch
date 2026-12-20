@@ -1,0 +1,7 @@
+#!/bin/sh
+# pinentry for gpg-agent: use the terminal when the requesting gpg runs over
+# SSH (signalled by PINENTRY_USER_DATA=tty), otherwise the desktop pinentry.
+case "$PINENTRY_USER_DATA" in
+  tty) exec /usr/bin/pinentry-curses "$@" ;;
+  *) exec /usr/bin/pinentry "$@" ;;
+esac
