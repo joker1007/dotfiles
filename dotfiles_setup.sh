@@ -25,6 +25,7 @@ mkdir -p ~/.config/herdr
 ln -sf ${PWD}/herdr/config.toml ~/.config/herdr/config.toml
 mkdir -p ~/.config/opencode
 ln -sf ${PWD}/opencode/opencode.json ~/.config/opencode/opencode.json
+ln -sf ${PWD}/opencode/cli.json ~/.config/opencode/cli.json
 for plugin in ${PWD}/herdr-plugins/*/; do
   herdr plugin link "${plugin%/}"
 done
