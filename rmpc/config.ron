@@ -164,9 +164,14 @@
                                         direction: Vertical,
                                         panes: [
                                             (
-                                                size: "0.45r",
+                                                size: "0.3r",
                                                 borders: "ALL",
                                                 pane: Pane(AlbumArt),
+                                            ),
+                                            (
+                                                size: "0.5r",
+                                                borders: "ALL",
+                                                pane: Pane(Lyrics),
                                             ),
                                             (
                                                 size: "100%",
