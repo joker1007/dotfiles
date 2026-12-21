@@ -1,0 +1,12 @@
+[Unit]
+Description=rmpcd - companion daemon of rmpc for MPD
+Documentation=https://rmpc.mierak.dev/rmpcd/
+After=mpd.service
+
+[Service]
+ExecStart=%h/.cargo/bin/rmpcd
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=mpd.service
