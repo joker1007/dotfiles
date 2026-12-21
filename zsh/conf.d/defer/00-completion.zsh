@@ -12,6 +12,7 @@ compinit -i -d "$ZSH_COMPDUMP"
 source <(carapace git zsh)
 source <(carapace aws zsh)
 source <(carapace bun zsh)
+source <(carapace ollama zsh)
 
 setopt auto_param_slash
 setopt no_auto_remove_slash
