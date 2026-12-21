@@ -23,6 +23,8 @@ ln -sf ${PWD}/i3_sway ~/.config/i3_sway
 ln -sf ${PWD}/zellij ~/.config/zellij
 mkdir -p ~/.config/herdr
 ln -sf ${PWD}/herdr/config.toml ~/.config/herdr/config.toml
+mkdir -p ~/.config/opencode
+ln -sf ${PWD}/opencode/opencode.json ~/.config/opencode/opencode.json
 for plugin in ${PWD}/herdr-plugins/*/; do
   herdr plugin link "${plugin%/}"
 done
