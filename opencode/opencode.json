@@ -91,6 +91,43 @@
       }
     }
   },
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git *", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+    { "action": "shell", "resource": "dd *", "effect": "deny" },
+    { "action": "shell", "resource": "shred *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf /*", "effect": "deny" },
+    { "action": "shell", "resource": "find *", "effect": "allow" },
+    { "action": "shell", "resource": "tree *", "effect": "allow" },
+    { "action": "shell", "resource": "grep *", "effect": "allow" },
+    { "action": "shell", "resource": "rg *", "effect": "allow" },
+    { "action": "shell", "resource": "cd *", "effect": "allow" },
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "echo *", "effect": "allow" },
+    { "action": "shell", "resource": "head *", "effect": "allow" },
+    { "action": "shell", "resource": "tail *", "effect": "allow" },
+    { "action": "shell", "resource": "jq *", "effect": "allow" },
+    { "action": "shell", "resource": "curl *", "effect": "allow" },
+    { "action": "shell", "resource": "herdr *", "effect": "allow" },
+    { "action": "shell", "resource": "hunk *", "effect": "allow" },
+    { "action": "shell", "resource": "./gradlew *", "effect": "allow" },
+    { "action": "shell", "resource": "gradlew *", "effect": "allow" },
+    { "action": "shell", "resource": "./gradlew publish *", "effect": "deny" },
+    { "action": "shell", "resource": "gradlew publish *", "effect": "deny" },
+    { "action": "shell", "resource": "ebuild *", "effect": "allow" },
+    { "action": "shell", "resource": "tflint *", "effect": "allow" },
+    { "action": "shell", "resource": "sdk *", "effect": "allow" },
+    { "action": "shell", "resource": "aws describe-* *", "effect": "allow" },
+    { "action": "shell", "resource": "aws describe-*", "effect": "allow" },
+    { "action": "shell", "resource": "aws list-* *", "effect": "allow" },
+    { "action": "shell", "resource": "aws list-*", "effect": "allow" },
+    { "action": "shell", "resource": "aws get-caller-identity *", "effect": "allow" },
+    { "action": "shell", "resource": "aws get-caller-identity", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "ask" },
+    { "action": "read", "resource": "*.env.*", "effect": "ask" }
+  ],
   "mcp": {
     "servers": {
       "context7": {
