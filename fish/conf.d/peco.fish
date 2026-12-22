@@ -98,7 +98,7 @@ end
 function peco-ssh-xpanes
     set -l res (grep "Host " ~/.ssh/config | cut -b 6- | peco | tr '\n' ' ')
     if test -n "$res"
-        commandline -r "xpanes --log=~/log --ssh $res"
+        commandline -r "xpanes --ssh $res"
         commandline -f end-of-line
     end
 end

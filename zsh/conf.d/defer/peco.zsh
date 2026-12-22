@@ -124,7 +124,7 @@ function peco-ssh-xpanes() {
   local res
   res=$(grep "Host " ~/.ssh/config | cut -b 6- | peco | tr '\n' ' ')
   if [ -n "$res" ]; then
-    BUFFER="xpanes --log=~/log --ssh ${res}"
+    BUFFER="xpanes --ssh ${res}"
     zle end-of-line
   fi
 }
