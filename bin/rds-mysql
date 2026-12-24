@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+# SSH gateway 経由 + IAM 認証で RDS / Aurora MySQL に接続する mysql ラッパー。
+# 接続先は ~/.config/rds-mysql/config.toml に書く。書式は usage を参照。
+set -euo pipefail
+
+config=${RDS_MYSQL_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/rds-mysql/config.toml}
+
+usage() {
+  cat <<EOS
+Usage: rds-mysql [-r] <connection> [mysql options...] [database]
+       rds-mysql -l
+
+  -r, --reader  reader_host に接続する (デフォルトは host)
+  -l, --list    接続名の一覧を表示する
+  -h, --help    このヘルプを表示する
+
+connection より後ろの引数はそのまま mysql に渡す。
+
+設定ファイル: $config
+(RDS_MYSQL_CONFIG で変更できる)
+
+  [default]                  # 全接続の共通値。aliases 以外のどのキーも書ける
+  user = "db-user"
+  ssl_ca = "~/rds-bundle.pem"
+
+  [connections.staging]
+  aliases = ["stg"]          # 省略可
+  host = "xxx.cluster-yyy.ap-northeast-1.rds.amazonaws.com"
+  reader_host = "xxx.cluster-ro-yyy.ap-northeast-1.rds.amazonaws.com"  # -r を使うなら必須
+  gateway = "ssh-config-host"
+  host_key_alias = "name"    # 省略可。known_hosts の照合に使う名前
+  profile = "aws-profile"    # 省略可
+  region = "ap-northeast-1"  # 省略時は profile の設定
+  port = 3306                # 省略時は 3306
+  database = "app"           # 省略可
+
+依存: yq (mikefarah 版。Gentoo では app-misc/yq-go), aws, ssh, mysql
+EOS
+}
+
+die() { echo "rds-mysql: $*" >&2; exit 1; }
+
+query() { yq -p toml -o yaml "$1" "$config"; }
+
+# 接続ごとの値、なければ [default] の値を返す。どちらもなければ空。
+get() {
+  NAME=$name KEY=$1 query '.connections[strenv(NAME)][strenv(KEY)] // .default[strenv(KEY)] // ""'
+}
+
+require() {
+  local value
+  value=$(get "$1")
+  [[ -n $value ]] || die "接続 $name に $1 が設定されていない: $config"
+  printf '%s\n' "$value"
+}
+
+# "接続名<TAB>別名 別名..." を1行ずつ出力する。
+connections() {
+  query '(.connections // {}) | to_entries | .[] | .key + "\t" + ((.value.aliases // []) | join(" "))'
+}
+
+list() {
+  local conn aliases
+  while IFS=$'\t' read -r conn aliases; do
+    [[ -z $conn ]] || echo "$conn${aliases:+ ($aliases)}"
+  done <<<"$connections" | sort
+}
+
+# 接続名そのもの、または別名から接続名を求める。接続名を優先する。
+resolve_name() {
+  local conn aliases found=
+  while IFS=$'\t' read -r conn aliases; do
+    if [[ $conn == "$1" ]]; then
+      found=$conn
+      break
+    fi
+    [[ -n $found || " $aliases " != *" $1 "* ]] || found=$conn
+  done <<<"$connections"
+  [[ -n $found ]] || die "不明な接続名: $1 (一覧は rds-mysql -l)"
+  printf '%s\n' "$found"
+}
+
+reader=
+list_only=
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    -r|--reader) reader=1; shift ;;
+    -l|--list) list_only=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    -*) usage >&2; exit 2 ;;
+    *) break ;;
+  esac
+done
+[[ -n $list_only || -n ${1:-} ]] || { usage >&2; exit 2; }
+
+[[ -r $config ]] || die "設定ファイルが読めない: $config"
+command -v yq >/dev/null || die "yq が見つからない (mikefarah 版が必要。Gentoo では app-misc/yq-go)"
+connections=$(connections) || die "設定ファイルを読み取れない: $config"
+[[ -z $list_only ]] || { list; exit 0; }
+
+name=$(resolve_name "$1")
+shift
+
+host=$(require "${reader:+reader_}host")
+gateway=$(require gateway)
+db_user=$(require user)
+ssl_ca=$(require ssl_ca)
+ssl_ca=${ssl_ca/#\~\//$HOME/}
+host_key_alias=$(get host_key_alias)
+profile=$(get profile)
+region=$(get region)
+port=$(get port)
+port=${port:-3306}
+database=$(get database)
+[[ -r $ssl_ca ]] || die "CA bundle が読めない: $ssl_ca"
+
+# トークンは接続先の RDS ホスト名で署名する (トンネルの localhost ではない)。
+token=$(aws rds generate-db-auth-token ${profile:+--profile "$profile"} ${region:+--region "$region"} \
+  --hostname "$host" --port "$port" --username "$db_user")
+
+tmpdir=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/rds-mysql.XXXXXX")
+ctl=$tmpdir/ctl
+# shellcheck disable=SC2329 # trap から呼ぶ
+cleanup() {
+  [[ ! -S $ctl ]] || ssh -S "$ctl" -O exit "$gateway" 2>/dev/null || true
+  rm -rf "$tmpdir"
+}
+trap cleanup EXIT
+trap 'exit 129' HUP
+trap 'exit 143' TERM
+
+# ~/.ssh/config の ControlMaster は共有せず専用の接続を張り、終了時に確実に閉じる。
+# ローカルポートが使用中なら ssh が失敗するので、別のポートで試す。
+local_port=
+for _ in 1 2 3 4 5; do
+  candidate=$((RANDOM % 16384 + 16384))
+  if ssh -fN -M -S "$ctl" -o ControlPersist=no -o ForwardAgent=no \
+    ${host_key_alias:+-o HostKeyAlias="$host_key_alias"} \
+    -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 \
+    -L "127.0.0.1:$candidate:$host:$port" "$gateway" 2>"$tmpdir/ssh.log"; then
+    local_port=$candidate
+    break
+  fi
+  grep -q 'Address already in use' "$tmpdir/ssh.log" || break
+done
+[[ -n $local_port ]] || { cat "$tmpdir/ssh.log" >&2; die "$gateway への SSH トンネルを開けなかった"; }
+
+[[ ! -t 2 ]] || echo "[$name] $db_user@$host (via $gateway)" >&2
+
+# 接続先が 127.0.0.1 になるため VERIFY_IDENTITY は使えない。CA の検証まで行う。
+# トークンは ps で見えないよう、引数ではなく環境変数で渡す。
+rc=0
+MYSQL_PWD=$token mysql --protocol=tcp --host=127.0.0.1 --port="$local_port" --user="$db_user" \
+  --ssl-mode=VERIFY_CA --ssl-ca="$ssl_ca" --enable-cleartext-plugin \
+  ${database:+--database="$database"} "$@" || rc=$?
+exit "$rc"
