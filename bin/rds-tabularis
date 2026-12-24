@@ -1,0 +1,218 @@
+#!/usr/bin/env bash
+# rds-mysql の設定ファイルにある接続先を Tabularis に登録し、SSH トンネル付きで起動するラッパー。
+# IAM トークンの生成と更新は Tabularis の機能に任せる。
+set -euo pipefail
+
+config=${RDS_MYSQL_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/rds-mysql/config.toml}
+app_dir=${XDG_CONFIG_HOME:-$HOME/.config}/tabularis
+
+usage() {
+  cat <<EOS
+Usage: rds-tabularis [tabularis options...]
+       rds-tabularis --mcp
+       rds-tabularis -s
+
+  --mcp            MCP サーバーとして起動する。mcp = true の接続の reader だけを見せる
+  -s, --sync-only  接続の登録だけ行い、Tabularis を起動しない
+  -h, --help       このヘルプを表示する
+
+設定ファイルの全接続を Tabularis に登録し、gateway への SSH トンネルを張って起動する。
+トンネルは同時に起動した rds-tabularis の間で共有し、最後の1つが終了したときに閉じる。
+切れたトンネルは、もう一度 rds-tabularis を実行すると張り直す。
+登録した接続は、このコマンドから起動したときだけ使える。
+
+reader_host がある接続は、読み取り専用の "<接続名> (reader)" も登録する。
+設定ファイルから消した接続は Tabularis からも消す。手で作った接続には触らない。
+
+設定ファイル: $config
+書式は rds-mysql --help を参照。Tabularis 用に次のキーも使える。
+
+  environment = "production"  # 省略可。development | staging | production
+  mcp = true                  # 省略時は false。MCP に reader を見せる。reader_host が必須
+
+依存: tabularis (0.38 以降), yq (mikefarah 版。Gentoo では app-misc/yq-go), bwrap, aws, ssh
+EOS
+}
+
+die() { echo "rds-tabularis: $*" >&2; exit 1; }
+
+sync_only=
+mcp=
+case ${1:-} in
+  -s|--sync-only) sync_only=1 ;;
+  -h|--help) usage; exit 0 ;;
+esac
+for arg in "$@"; do
+  [[ $arg != --mcp ]] || mcp=1
+done
+
+[[ -r $config ]] || die "設定ファイルが読めない: $config"
+command -v yq >/dev/null || die "yq が見つからない (mikefarah 版が必要。Gentoo では app-misc/yq-go)"
+
+# 接続ごとに [default] を補い、reader も1つの接続として展開する。
+# shellcheck disable=SC2016 # $ は yq の変数
+connections=$(yq -p toml -o json '
+  (.default // {}) as $default
+  | (.connections // {}) | to_entries
+  | map({"name": .key, "port": 3306, "database": ""} * $default * .value)
+  | map(. * {"id": .name, "read_only": false})
+    + map(select(.reader_host) | . * {
+        "id": .name + ":reader", "name": .name + " (reader)", "host": .reader_host, "read_only": true
+      })' "$config") || die "設定ファイルを読み取れない: $config"
+
+query() { yq -p json "$@" <<<"$connections"; }
+
+[[ $(query -o yaml length) != 0 ]] || die "接続が1つもない: $config"
+
+# shellcheck disable=SC2016
+missing=$(query -o yaml '.[] as $c | ("host", "gateway", "user", "ssl_ca")
+  | select($c[.] == null) | "接続 " + $c.name + " に " + . + " が設定されていない"')
+[[ -z $missing ]] || die "設定が足りない: $config"$'\n'"$missing"
+
+mkdir -p "$app_dir"
+tmpdir=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/rds-tabularis.XXXXXX")
+# 起動中の rds-tabularis で共有する。中身は gateway ごとの ssh の制御ソケットとロック。
+shared=${XDG_RUNTIME_DIR:-$app_dir}/rds-tabularis
+mkdir -p "$shared"
+chmod 700 "$shared"
+# mutex はトンネルと設定ファイルの操作中だけ、users は使用中ずっと (共有ロックで) 持つ。
+# 子プロセスに引き継ぐとロックが残り続けるので、起動するときに閉じる。
+exec {mutex}>"$shared/mutex" {users}>"$shared/users"
+
+# shellcheck disable=SC2329 # trap から呼ぶ
+cleanup() {
+  local ctl
+  rm -rf "$tmpdir"
+  flock "$mutex"
+  # 共有ロックを排他ロックに変えられたら、ほかに使っているプロセスはない。
+  if flock -n "$users"; then
+    for ctl in "$shared"/*.ctl; do
+      [[ ! -S $ctl ]] || ssh -S "$ctl" -O exit gateway >/dev/null 2>&1 || rm -f "$ctl"
+    done
+  fi
+}
+trap cleanup EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# id が "rds-mysql:" で始まる接続を、このスクリプトが管理する。
+# 管理対象だけ入れ替え、Tabularis 側で変えた表示設定などは残す。
+# Tabularis の SSH 機能は使わない。接続先が 127.0.0.1 に置き換わり、証明書を検証できないため。
+sync() {
+  local file=$app_dir/connections.json current=$tmpdir/current.json next want
+  want=$(query -o json 'map({
+    "id": "rds-mysql:" + .id,
+    "name": .name,
+    "environment": .environment,
+    "params": {
+      "driver": "mysql", "host": .host, "port": .port,
+      "username": .user, "database": .database, "read_only": .read_only,
+      "use_iam_auth": true, "iam_auto_generate_token": true,
+      "iam_aws_profile": .profile, "iam_aws_region": .region,
+      "ssl_mode": "verify_identity", "ssl_ca": (.ssl_ca | sub("^~/", strenv(HOME) + "/")),
+      "ssh_enabled": false, "save_in_keychain": false
+    }
+  } | del(select(.environment == null) | .environment))') || die "接続の定義を作れなかった"
+  if [[ -s $file ]]; then
+    cp "$file" "$current"
+  else
+    echo '{"groups": [], "connections": []}' >"$current"
+  fi
+  next=$(mktemp "$app_dir/.connections.json.XXXXXX")
+  # shellcheck disable=SC2016
+  if ! WANT=$want yq -p json -o json '
+    (strenv(WANT) | from_json) as $want
+    | (.connections // []) as $old
+    | .connections = (
+        ($old | map(select((.id | test("^rds-mysql:")) | not)))
+        + ($want | map(. as $w | (($old | map(select(.id == $w.id)) | .[0]) // {}) * $w))
+      )' "$current" >"$next"; then
+    rm -f "$next"
+    die "$file を更新できなかった"
+  fi
+  mv "$next" "$file"
+}
+
+# RDS のホスト名を割り当てるループバックアドレス。どのプロセスでも同じになるよう名前から決める。
+address_of() {
+  local sum
+  sum=$(cksum <<<"$1")
+  sum=${sum%% *}
+  echo "127.$((64 + sum % 64)).$((sum / 64 % 256)).$((1 + sum / 16384 % 254))"
+}
+
+# gateway への ssh がなければ起動する。すでにあれば共有する。
+open_gateway() {
+  local gateway=$1 ctl=$shared/$1.ctl alias
+  ! ssh -S "$ctl" -O check "$gateway" >/dev/null 2>&1 || return 0
+  rm -f "$ctl"
+  alias=$(GATEWAY=$gateway query -o yaml \
+    '[.[] | select(.gateway == strenv(GATEWAY)) | .host_key_alias | select(.)] | .[0] // ""')
+  ssh -fN -M -S "$ctl" -o ControlPersist=no -o ForwardAgent=no \
+    ${alias:+-o HostKeyAlias="$alias"} -o ServerAliveInterval=30 \
+    "$gateway" {mutex}>&- {users}>&- >/dev/null 2>"$tmpdir/ssh.log"
+}
+
+# トンネルを張り、RDS のホスト名をその入口に向ける hosts を作る。
+# 本来のホスト名とポートのまま接続させ、証明書のホスト名まで検証できるようにする。
+open_tunnels() {
+  local gateway host port ip failed=
+  cp /etc/hosts "$tmpdir/hosts"
+  while IFS=$'\t' read -r gateway host port <&3; do
+    [[ $gateway != "$failed" ]] || continue
+    ip=$(address_of "$host")
+    echo "$ip $host" >>"$tmpdir/hosts"
+    # 同じ転送がすでにあれば、-O forward は何もせず成功する。
+    if ! open_gateway "$gateway" || ! ssh -S "$shared/$gateway.ctl" -O forward \
+      -L "$ip:$port:$host:$port" "$gateway" >/dev/null 2>"$tmpdir/ssh.log"; then
+      cat "$tmpdir/ssh.log" >&2
+      echo "rds-tabularis: $gateway へのトンネルを開けなかった。この gateway を使う接続は失敗する" >&2
+      failed=$gateway
+    fi
+  done 3< <(query -o yaml '[.[] | .gateway + "\t" + .host + "\t" + .port] | unique | sort | .[]')
+}
+
+flock "$mutex"
+sync
+[[ -z $sync_only ]] || exit 0
+
+command -v bwrap >/dev/null || die "bwrap が見つからない (Gentoo では sys-apps/bubblewrap)"
+
+binds=()
+if [[ -n $mcp ]]; then
+  connections=$(query -o json 'map(select(.mcp == true and .read_only == true))')
+  [[ $(query -o yaml length) != 0 ]] || die "MCP に見せる接続がない。mcp = true と reader_host を設定する: $config"
+  # 許可した接続だけの connections.json を、この MCP サーバーにだけ見せる。
+  # ファイル単位で重ねると、起動中に connections.json が置き換わった時点で外れて全接続が
+  # 見えてしまう。ディレクトリごと重ね、ほかのファイルは元のディレクトリへのリンクにする。
+  mkdir "$tmpdir/app" "$tmpdir/real"
+  for path in "$app_dir"/* "$app_dir"/.[!.]* "$app_dir/ai_activity.jsonl"; do
+    name=${path##*/}
+    [[ $name == *connections.json* ]] || ln -sfn "$tmpdir/real/$name" "$tmpdir/app/$name"
+  done
+  # shellcheck disable=SC2016
+  IDS=$(query -o json 'map("rds-mysql:" + .id)') yq -p json -o json '
+    (strenv(IDS) | from_json) as $ids
+    | .connections |= map(select(.id as $id | $ids | any_c(. == $id)))' \
+    "$app_dir/connections.json" >"$tmpdir/app/connections.json" || die "MCP 用の接続一覧を作れなかった"
+  binds+=(--bind "$app_dir" "$tmpdir/real" --bind "$tmpdir/app" "$app_dir")
+fi
+
+flock -s "$users"
+open_tunnels
+flock -u "$mutex"
+
+# systemd-resolved などより先に hosts を引かせる。差し替えは Tabularis のプロセス内だけに効く。
+sed 's/^hosts:/& files/' /etc/nsswitch.conf >"$tmpdir/nsswitch.conf"
+binds+=(--ro-bind "$tmpdir/hosts" /etc/hosts --ro-bind "$tmpdir/nsswitch.conf" /etc/nsswitch.conf)
+
+# シグナルをすぐ処理できるよう、バックグラウンドで起動して待つ。
+bwrap --die-with-parent --dev-bind / / "${binds[@]}" tabularis "$@" <&0 {mutex}>&- {users}>&- &
+child=$!
+trap 'kill "$child" 2>/dev/null' HUP INT TERM
+rc=0
+wait "$child" || rc=$?
+# シグナルで wait が中断されたときは、終了を待ってから片付ける。
+while kill -0 "$child" 2>/dev/null; do wait "$child" || rc=$?; done
+exit "$rc"
