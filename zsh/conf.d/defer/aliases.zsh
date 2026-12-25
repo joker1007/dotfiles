@@ -73,3 +73,19 @@ alias -g RT="RAILS_ENV=test"
 alias all-ruby="docker run --rm -t rubylang/all-ruby /all-ruby/all-ruby"
 
 alias ebundle="BUNDLE_GEMFILE=Gemfile.ext bundle"
+
+# Claude Code をローカルの ocakd (Anthropic Messages API) に向けて起動する。
+# 環境変数は `ocak connect claude --dry-run` の出力に合わせている。
+# モデルは OCAK_CLAUDE_MODEL で変更できる。
+claude-ocak() {
+  local model="${OCAK_CLAUDE_MODEL:-Qwen4-35B-A3B-ja-clean-IQ4_XS}"
+  ANTHROPIC_BASE_URL=http://127.0.0.1:8090 \
+  ANTHROPIC_AUTH_TOKEN=ocak \
+  ANTHROPIC_MODEL="$model" \
+  ANTHROPIC_DEFAULT_OPUS_MODEL="$model" \
+  ANTHROPIC_DEFAULT_SONNET_MODEL="$model" \
+  ANTHROPIC_DEFAULT_HAIKU_MODEL="$model" \
+  API_TIMEOUT_MS=1800000 \
+  CLAUDE_CODE_MAX_CONTEXT_TOKENS=131072 \
+  claude "$@"
+}
