@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# ollama のモデルの GGUF を ~/models/ollama にリンクし、ocakd から読めるようにする。
+# ollama のモデルの GGUF を ~/models (ocakd のデフォルト) にリンクし、ocakd から読めるようにする。
 # モデル名がリンク名 (ocak のモデル ID) になるので、opencode.json の modelID と揃える。
 # blob を読むには ollama グループに入っている必要がある。
 set -euo pipefail
 
-dest="${OCAK_OLLAMA_MODELS_DIR:-$HOME/models/ollama}"
+dest="${OCAK_MODELS_DIR:-$HOME/models}"
 
 # <ocak のモデル ID> <ollama のモデル>
 models=(
@@ -22,13 +22,18 @@ for entry in "${models[@]}"; do
     echo "skip: $model is not in ollama" >&2
     continue
   fi
+  # ダウンロードした実ファイルは上書きしない
+  if [[ -e $dest/$id.gguf && ! -L $dest/$id.gguf ]]; then
+    echo "skip: $dest/$id.gguf is a regular file" >&2
+    continue
+  fi
   ln -sfn "$blob" "$dest/$id.gguf"
   echo "$id.gguf -> $blob"
 done
 
-# 消えた blob を指すリンクを片付ける
+# 消えた ollama の blob を指すリンクを片付ける (他のリンクには触らない)
 for link in "$dest"/*.gguf; do
-  if [[ -L $link && ! -e $link ]]; then
+  if [[ -L $link && ! -e $link && $(readlink "$link") == */blobs/sha256-* ]]; then
     rm "$link"
     echo "removed dangling link: $link"
   fi
