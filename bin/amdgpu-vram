@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# プロセスごとの VRAM 使用量を fdinfo の amd-requested-vram - amd-evicted-vram から表示する。
+# amdgpu_top が使う drm-memory-vram は、VRAM が逼迫して破棄されたバッファの分が減算されず、
+# 実際より大きくなる (https://gitlab.freedesktop.org/drm/amd/-/work_items/5395)。
+set -euo pipefail
+
+usage() {
+  cat <<'EOS'
+Usage: amdgpu-vram [-a] [-w SEC]
+
+  -a, --all        1 MiB 未満のプロセスも表示する
+  -w, --watch SEC  SEC 秒ごとに更新する
+  -h, --help       このヘルプを表示する
+
+  VRAM      実際の使用量に近い値 (要求量 - 退避量)
+  EVICTED   VRAM に置きたいが、今は追い出されている量
+  REPORTED  カーネルの報告値 (amdgpu_top が表示する値)
+  EXCESS    REPORTED - VRAM。大きいほど報告値がずれている
+
+プロセス間で共有しているバッファは、それぞれのプロセスに計上する。
+他ユーザーのプロセスは root で実行したときだけ表示する。
+EOS
+}
+
+die() { echo "amdgpu-vram: $*" >&2; exit 1; }
+
+min_kib=1024
+interval=
+while (($#)); do
+  case $1 in
+    -a|--all) min_kib=0 ;;
+    -w|--watch)
+      interval=${2:-}
+      [[ $interval =~ ^[0-9]+(\.[0-9]+)?$ && $interval =~ [1-9] ]] || die "$1 には正の秒数を指定する"
+      shift
+      ;;
+    -h|--help) usage; exit 0 ;;
+    *) die "不明な引数: $1 (--help を参照)" ;;
+  esac
+  shift
+done
+
+report() {
+  # 走査中に終了したプロセスや権限のないプロセスは読み飛ばす。
+  { printf '%s\0' /proc/[0-9]*/fdinfo/* |
+      xargs -0 grep -sHE '^(drm-(driver|pdev|client-id|memory-vram)|amd-(requested|evicted)-vram):' || true; } |
+    gawk -v min_kib="$min_kib" '
+      function read_file(path,    line) {
+        if ((getline line < path) <= 0) line = ""
+        close(path)
+        return line
+      }
+      function mib(kib) { return sprintf("%.0f", kib / 1024) }
+      {
+        # /proc/PID/fdinfo/FD:key:<空白>value [KiB]
+        split($0, part, ":")
+        file = part[1]; key = part[2]
+        value = $0
+        sub(/^[^:]*:[^:]*:[ \t]*/, "", value)
+        info[file][key] = value
+      }
+      END {
+        for (file in info) {
+          if (info[file]["drm-driver"] != "amdgpu" || !("amd-requested-vram" in info[file])) continue
+          split(file, path, "/")
+          pid = path[3]
+          gpu = info[file]["drm-pdev"]
+          client = gpu SUBSEP info[file]["drm-client-id"]
+          gpus[gpu] = 1
+          # 複製・継承された fd は同じ client を指すので、最も若い PID に1回だけ計上する。
+          if (!(client in owner) || pid + 0 < owner[client] + 0) {
+            owner[client] = pid
+            requested[client] = info[file]["amd-requested-vram"] + 0
+            evicted[client] = info[file]["amd-evicted-vram"] + 0
+            reported[client] = info[file]["drm-memory-vram"] + 0
+          }
+        }
+        if (!length(gpus)) {
+          print "amdgpu-vram: amdgpu を使っているプロセスが見つからない" > "/dev/stderr"
+          exit 1
+        }
+        for (client in owner) {
+          split(client, id, SUBSEP)
+          pid = owner[client]
+          used[id[1]][pid] += requested[client] - evicted[client]
+          out[id[1]][pid] += evicted[client]
+          rep[id[1]][pid] += reported[client]
+        }
+        PROCINFO["sorted_in"] = "@ind_str_asc"
+        for (gpu in gpus) {
+          dev = "/sys/bus/pci/devices/" gpu
+          printf "%s  VRAM %s / %s MiB\n", gpu,
+            mib(read_file(dev "/mem_info_vram_used") / 1024), mib(read_file(dev "/mem_info_vram_total") / 1024)
+          printf "%8s %8s %8s %8s  %-8s %s\n", "VRAM", "EVICTED", "REPORTED", "EXCESS", "PID", "NAME"
+          sum = sum_out = sum_rep = 0
+          PROCINFO["sorted_in"] = "@val_num_desc"
+          for (pid in used[gpu]) {
+            u = used[gpu][pid]; e = out[gpu][pid]; r = rep[gpu][pid]
+            sum += u; sum_out += e; sum_rep += r
+            if (u < min_kib && e < min_kib && r < min_kib) continue
+            printf "%8s %8s %8s %8s  %-8s %s\n", mib(u), mib(e), mib(r), mib(r - u), pid, read_file("/proc/" pid "/comm")
+          }
+          printf "%8s %8s %8s %8s  %-8s %s\n", mib(sum), mib(sum_out), mib(sum_rep), mib(sum_rep - sum), "", "合計 (MiB)"
+          PROCINFO["sorted_in"] = "@ind_str_asc"
+        }
+      }'
+}
+
+if [[ -z $interval ]]; then
+  report
+  exit
+fi
+
+while :; do
+  screen=$(report) || exit
+  printf '\033[H\033[2J%s\n' "$screen"
+  sleep "$interval"
+done
