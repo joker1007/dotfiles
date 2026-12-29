@@ -6,6 +6,10 @@ onboarding = false
 #                  vesper
 name = "catppuccin"
 
+[terminal]
+# ログインシェルは zsh のままにして、ここで ponsh を指定する
+default_shell = "/home/joker/.local/bin/ponsh"
+
 [ui.toast]
 delivery = "herdr"
 

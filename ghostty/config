@@ -9,6 +9,9 @@ font-feature = -liga
 cursor-style = block
 cursor-style-blink = false
 
+# ログインシェルは zsh のままにして、ここで ponsh を指定する
+command = /home/joker/.local/bin/ponsh
+
 shell-integration-features = no-cursor, ssh-terminfo, ssh-env
 
 gtk-titlebar = false

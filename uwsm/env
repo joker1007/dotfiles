@@ -15,7 +15,4 @@ export EDITOR=nvim
 
 export PATH="$HOME/bin:$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
-# ターミナルなどが起動するシェル。ログインシェルは zsh のままにしておく
-[ -x "$HOME/.local/bin/ponsh" ] && export SHELL="$HOME/.local/bin/ponsh"
-
 # vim: ft=sh
