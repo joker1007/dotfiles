@@ -1,0 +1,50 @@
+# zsh/conf.d/defer/herdr.zsh を移したもの。
+if type herdr > /dev/null 2>&1 && [[ -n $HERDR_ENV && -n $HERDR_TAB_ID ]]; then
+
+  # 40-title.ponsh の window title 機構に sink として乗り、タブ名を window title に追従させる
+  _window_title_set_herdr_tab() {
+    command nohup herdr tab rename "$HERDR_TAB_ID" "$1" > /dev/null 2>&1
+  }
+  _window_title_sinks+=(_window_title_set_herdr_tab)
+
+  # 実行中のコマンドが OSC で更新し続ける title (emerge の進捗表示や nvim など) は
+  # preexec/precmd では拾えないので、コマンド実行中だけ自 pane の terminal_title を
+  # ポーリングしてタブ名に追従させる。herdr は pane への OSC 出力を terminal_title
+  # として追跡しているため、それを読むだけでよい。
+  _HERDR_TITLE_WATCHER_PID=""
+  _HERDR_TITLE_WATCH_INTERVAL=2
+
+  _herdr_title_watcher_loop() {
+    local last="" title
+    while :; do
+      sleep "$_HERDR_TITLE_WATCH_INTERVAL"
+      title=$(command herdr pane get "$HERDR_PANE_ID" 2> /dev/null | command jq -r '.result.pane.terminal_title_stripped // empty') || return
+      [[ -z $title || $title == "$last" ]] && continue
+      last=$title
+      command herdr tab rename "$HERDR_TAB_ID" "$title" > /dev/null 2>&1
+    done
+  }
+
+  _herdr_title_watcher_start() {
+    _herdr_title_watcher_stop
+    # 波括弧ごと標準エラーを捨てるのは、対話シェルが出す「[1] PID」の通知を消すため
+    # (zsh の「&!」に当たる)。
+    { _herdr_title_watcher_loop > /dev/null 2>&1 & } 2> /dev/null
+    _HERDR_TITLE_WATCHER_PID=$!
+    disown
+  }
+
+  _herdr_title_watcher_stop() {
+    if [[ -n $_HERDR_TITLE_WATCHER_PID ]]; then
+      kill "$_HERDR_TITLE_WATCHER_PID" 2> /dev/null
+      _HERDR_TITLE_WATCHER_PID=""
+    fi
+  }
+
+  if type jq > /dev/null 2>&1; then
+    hook add preexec _herdr_title_watcher_start
+    hook add precmd _herdr_title_watcher_stop
+  fi
+fi
+
+# vim: ft=bash

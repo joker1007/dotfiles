@@ -1,0 +1,10 @@
+# zsh/conf.d/defer/zellij.zsh を移したもの。
+if type zellij > /dev/null 2>&1 && [[ -n $ZELLIJ ]]; then
+  # 40-title.ponsh の window title 機構に sink として乗り、タブ名を window title に追従させる
+  _window_title_set_zellij_tab() {
+    command nohup zellij action rename-tab "$1" > /dev/null 2>&1
+  }
+  _window_title_sinks+=(_window_title_set_zellij_tab)
+fi
+
+# vim: ft=bash

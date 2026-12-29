@@ -29,5 +29,9 @@ ln -sf ${PWD}/opencode/cli.json ~/.config/opencode/cli.json
 for plugin in ${PWD}/herdr-plugins/*/; do
   herdr plugin link "${plugin%/}"
 done
+mkdir -p ~/.config/ponsh/local
+ln -sf ${PWD}/ponsh/env.ponsh ~/.config/ponsh/env.ponsh
+ln -sf ${PWD}/ponsh/config.ponsh ~/.config/ponsh/config.ponsh
+ln -sfn ${PWD}/ponsh/conf.d ~/.config/ponsh/conf.d
 mkdir -p ~/.config/ghostty
 ln -sf ${PWD}/ghostty/config ~/.config/ghostty/config

@@ -1,0 +1,41 @@
+# 外部ツールの連携。defer を付けたものは、最初のプロンプトが出てから、キー入力の合間に読まれる
+# (zsh-defer に当たる)。次のコマンドを実行する前と補完の前には必ず読み終わっている。
+#zsh/conf.d/defer の zoxide、navi、google-cloud-sdk、gpg、1password と、
+# sheldon の plugins.toml にあった sdkman に当たる。
+
+# zoxide
+if type zoxide > /dev/null 2>&1; then
+  defer eval-cached zoxide init bash
+  export _ZO_ECHO=1
+fi
+
+# navi (Ctrl-G)
+type navi > /dev/null 2>&1 && defer eval-cached navi widget bash
+
+# Google Cloud SDK (path.bash.inc がするのは PATH に足すことだけ。補完は carapace)
+path prepend ~/google-cloud-sdk/bin
+
+# sdkman
+if [ -s ~/.sdkman/bin/sdkman-init.sh ]; then
+  export SDKMAN_DIR="$HOME/.sdkman"
+  defer source ~/.sdkman/bin/sdkman-init.sh
+fi
+
+# Over SSH, ask for GPG passphrases on this terminal (see bin/pinentry-switch).
+if [[ -n $SSH_CONNECTION ]]; then
+  export GPG_TTY=$(tty)
+  export PINENTRY_USER_DATA=tty
+fi
+
+# 1Password
+if type op > /dev/null 2>&1; then
+  [ -f ~/.config/op/plugins.sh ] && source ~/.config/op/plugins.sh
+  # Over SSH the desktop app's unlock prompt appears on the local display, so
+  # fall back to a manual signin scoped to this shell (opin).
+  if [[ -n $SSH_CONNECTION ]]; then
+    export OP_BIOMETRIC_UNLOCK_ENABLED=false
+    opin() { eval "$(op signin --account my)"; }
+  fi
+fi
+
+# vim: ft=bash

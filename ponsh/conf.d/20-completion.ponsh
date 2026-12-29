@@ -1,0 +1,34 @@
+# zsh/conf.d/defer/00-completion.zsh と generate_completion.zsh に当たる。
+# 補完の出どころは、completer での指定、complete での登録、ponsh 自身 (cd など)、
+# carapace、bash-completion、ファイル名の順。メニューと絞り込みは組み込み (fzf-tab の代わり)。
+# git、aws、uv、zellij、asdf、op、gcloud、herdr などは carapace が答えるので、何も書かなくてよい。
+
+# zsh で指定していたオプションのうち ponsh が受け付けるもの (どれも ponsh の既定どおり)。
+# mark_dirs と magic_equal_subst は ponsh にないので書かない。
+setopt auto_param_slash no_auto_remove_slash auto_menu
+unsetopt menu_complete
+
+# carapace にないコマンド (eix、equery など) は bash-completion に任せる。
+# 読むのに 20 ms ほどかかるので、最初に必要になったときに読む
+# (124 を返すと、ponsh は登録を引き直して補完をやり直す)。
+if [ -r /usr/share/bash-completion/bash_completion ]; then
+  _load_bash_completion() {
+    complete -r -D
+    unset -f _load_bash_completion
+    source /usr/share/bash-completion/bash_completion
+    return 124
+  }
+  complete -D -F _load_bash_completion
+fi
+
+# carapace にないツールが自分で出す bash 用の補完。出力はキャッシュされる。
+type kaf > /dev/null 2>&1 && defer eval-cached kaf completion bash
+type pueue > /dev/null 2>&1 && defer eval-cached pueue completions bash
+
+# Google Cloud SDK の bq と gsutil (zsh では completion.zsh.inc を読んでいた)。
+# gcloud は carapace のほうが速いので、ここでの登録は外す。
+if [ -r ~/google-cloud-sdk/completion.bash.inc ]; then
+  defer -c 'source ~/google-cloud-sdk/completion.bash.inc; complete -r gcloud'
+fi
+
+# vim: ft=bash

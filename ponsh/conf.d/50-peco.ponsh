@@ -1,0 +1,141 @@
+# peco を使うウィジェット。zsh/conf.d/defer/peco.zsh を移したもの。
+# 違いは 2 つ: 履歴は fc でなく history から取る、変数に引用符を付ける。
+# local と代入を分けているのは、コマンド置換の終了コードを local が隠さないようにするため。
+
+# ghq のリポジトリへ移る
+peco-src() {
+  local selected_dir
+  selected_dir=$(ghq list --full-path | peco --query "$LBUFFER")
+  if [ -n "$selected_dir" ]; then
+    BUFFER="cd ${selected_dir}"
+    zle accept-line
+  fi
+  zle clear-screen
+}
+zle -N peco-src
+bindkey '\eg' peco-src
+
+# ブランチ名を挿入する
+peco-git-checkout() {
+  local branch
+  branch=$(git branch -a | peco | tr -d ' ' | sed -e 's/\*//')
+  if [ -n "$branch" ]; then
+    if [[ $branch == *remotes/* ]]; then
+      branch=$(echo "$branch" | awk -v OFS='/' -F'/' '{print $2,$3}')
+    fi
+    BUFFER="${BUFFER}${branch}"
+    zle end-of-line
+  fi
+}
+zle -N peco-git-checkout
+bindkey '\eb' peco-git-checkout
+
+# コミットのハッシュを挿入する
+peco-git-log() {
+  local res
+  res=$(git log --all --graph --oneline --decorate=full -n 300 | peco | awk '{print $2}')
+  if [ -n "$res" ]; then
+    BUFFER="${BUFFER}${res}"
+    zle end-of-line
+  fi
+}
+zle -N peco-git-log
+bindkey '\el' peco-git-log
+
+# 履歴から選ぶ
+peco-history() {
+  local res
+  res=$(history | sed -e 's/^ *[0-9]* *//' | tac | peco --prompt "HISTORY>")
+  if [ -n "$res" ]; then
+    BUFFER=$res
+    zle end-of-line
+  fi
+}
+zle -N peco-history
+bindkey '^r' peco-history
+
+# ファイル名を挿入する
+peco-file() {
+  local res
+  res=$(find . -name "*${1}*" | grep -v "/\." | peco)
+  if [ -n "$res" ]; then
+    BUFFER="${BUFFER}${res}"
+    zle end-of-line
+  fi
+}
+zle -N peco-file
+bindkey '\ef' peco-file
+
+# プロセス ID を挿入する
+peco-ps() {
+  local res
+  res=$(ps aux | peco | awk '{print $2}')
+  if [ -n "$res" ]; then
+    BUFFER="${BUFFER}${res}"
+    zle end-of-line
+  fi
+}
+zle -N peco-ps
+bindkey '\ep' peco-ps
+
+# ssh の接続先を選ぶ
+peco-ssh() {
+  local res
+  res=$(grep "Host " ~/.ssh/config | cut -b 6- | peco)
+  if [ -n "$res" ]; then
+    BUFFER="ssh ${res}"
+    zle end-of-line
+  fi
+}
+zle -N peco-ssh
+bindkey '\es' peco-ssh
+
+# 複数の接続先を xpanes で開く
+peco-ssh-xpanes() {
+  local res
+  res=$(grep "Host " ~/.ssh/config | cut -b 6- | peco | tr '\n' ' ')
+  if [ -n "$res" ]; then
+    BUFFER="xpanes --ssh ${res}"
+    zle end-of-line
+  fi
+}
+zle -N peco-ssh-xpanes
+bindkey '\ex' peco-ssh-xpanes
+
+# bundle の gem を選んで、そのディレクトリへ移る
+cdgem() {
+  local query=$1 gem_name gem_dir
+  gem_name=$(bundle list | sed -e 's/^ *\* *//g' | peco --query="$query" | cut -d' ' -f 1)
+  if [ -n "$gem_name" ]; then
+    gem_dir=$(bundle show "$gem_name")
+    echo "cd to ${gem_dir}"
+    cd "$gem_dir"
+  fi
+}
+
+# Gemfile を選んで、.envrc の BUNDLE_GEMFILE を切り替える (選ばなければ消す)
+swgemfile() {
+  local gemfile
+  gemfile=$(find . -maxdepth 2 \( -name "Gemfile*" -or -name "*.gemfile" \) -not -name "*.lock" | peco)
+  touch .envrc
+  sed -i -e '/BUNDLE_GEMFILE/d' .envrc
+  if [ -n "$gemfile" ]; then
+    echo "export BUNDLE_GEMFILE=${PWD}/${gemfile#./}" >> .envrc
+  fi
+  direnv allow .
+  direnv reload
+}
+alias swg=swgemfile
+
+# rake のタスクを選んで実行する
+peco-rake() {
+  local taskname
+  taskname=$(rake -W | cut -f 1,2 -d' ' | uniq | peco | cut -f 2 -d' ')
+  if [ -n "$taskname" ]; then
+    echo "Execute \"rake $taskname\""
+    rake "$taskname"
+  fi
+}
+alias rp=peco-rake
+
+# vim: ft=bash

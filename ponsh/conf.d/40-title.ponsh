@@ -1,0 +1,66 @@
+# ターミナルの window title (OSC 2) を precmd/preexec で設定する共通機構。
+# zsh/conf.d/defer/title.zsh を移したもの。
+# multiplexer のタブ名も同じ文字列にしたい場合は、41-herdr.ponsh / 42-zellij.ponsh の様に
+# _window_title_sinks へ関数を追加する。sink は $1 に title を受け取る。
+
+_title_current_dir() {
+  if [[ $PWD == "$HOME" ]]; then
+    printf '%s\n' "~"
+  else
+    printf '%s\n' "${PWD##*/}"
+  fi
+}
+
+_title_extract_command_name() {
+  local -a words
+  read -ra words <<< "$1"
+  local cmd=${words[0]}
+
+  if [[ $cmd == sudo ]]; then
+    local i=1
+    while (( i < ${#words[@]} )); do
+      case ${words[i]} in
+        # 引数を取る sudo のオプションは値ごと読み飛ばす
+        -u|-g|-p|-U|-C|-h|-r|-t|-T|--user|--group|--prompt|--other-user|--close-from|--host|--role|--type)
+          (( i += 2 )) ;;
+        -*|*=*) (( i += 1 )) ;;
+        *) break ;;
+      esac
+    done
+    if (( i < ${#words[@]} )); then
+      cmd="sudo ${words[i]}"
+    fi
+  fi
+
+  printf '%s\n' "$cmd"
+}
+
+_window_title_set_osc() {
+  printf '\e]2;%s\a' "$1"
+}
+
+_WINDOW_TITLE_LAST=""
+_window_title_sinks=(_window_title_set_osc)
+
+_window_title_update() {
+  local title=$1
+  [[ $title == "$_WINDOW_TITLE_LAST" ]] && return
+  _WINDOW_TITLE_LAST=$title
+  local sink
+  for sink in "${_window_title_sinks[@]}"; do
+    "$sink" "$title"
+  done
+}
+
+_window_title_precmd() {
+  _window_title_update "$(_title_current_dir)"
+}
+
+_window_title_preexec() {
+  _window_title_update "$(_title_current_dir) - $(_title_extract_command_name "$1")"
+}
+
+hook add precmd _window_title_precmd
+hook add preexec _window_title_preexec
+
+# vim: ft=bash

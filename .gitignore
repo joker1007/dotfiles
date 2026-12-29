@@ -28,3 +28,6 @@ herdr/herdr.sock.agent
 herdr/session-backups/
 herdr/session-snapshots/
 herdr/.*
+
+# このマシンだけの設定。API キーなどを含む
+ponsh/local/

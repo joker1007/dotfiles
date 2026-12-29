@@ -1,0 +1,18 @@
+# zsh/conf.d/sync/bindkey.zsh に当たる。
+# 矢印、Home/End、Delete、Shift-Tab、Ctrl-矢印、Ctrl-Delete、スペース (magic-space)、
+# ^X^E (edit-command-line) は ponsh の既定で同じ束縛になっているので、違うものだけ書く。
+# キーは端末が送るバイト列で書く (terminfo の表は引かない)。
+
+bindkey -e
+
+bindkey '^p' history-beginning-search-backward
+bindkey '^n' history-beginning-search-forward
+
+# [PageUp] / [PageDown]
+bindkey '^[[5~' up-line-or-history
+bindkey '^[[6~' down-line-or-history
+
+# file rename magick
+bindkey '^[m' copy-prev-shell-word
+
+# vim: ft=bash

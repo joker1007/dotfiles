@@ -1,0 +1,77 @@
+# 対話シェルで env.ponsh の次に読まれる。zsh/conf.d/sync/main.zsh に当たる。
+# 続けて conf.d/*.ponsh が名前の順に読まれる。
+
+# vivid の実行に 3 ms ほどかかるので後回しにする (次のコマンドと補完の前には設定されている)。
+if type vivid > /dev/null 2>&1; then
+  defer -c 'export LS_COLORS="$(vivid generate catppuccin-mocha)"'
+fi
+
+WORDCHARS='*?_[]~&;!#$%^(){}<>'
+
+# ---- 履歴 (ponsh の独自形式。~/.zhistory は history import --zsh で取り込む)
+HISTSIZE=50000
+HISTCONTROL=ignoreboth:erasedups
+setopt extended_history hist_expire_dups_first hist_ignore_dups hist_ignore_all_dups
+setopt hist_ignore_space hist_verify share_history
+setopt extended_glob
+
+# rm などは履歴に残さない (zsh の zshaddhistory)。
+_skip_history() {
+  [[ ! $1 =~ ^(rm|rmdir|ls)($|\ ) ]]
+}
+hook add addhistory _skip_history
+
+# ---- Pager
+export LESS="-MRXF --mouse"
+export PAGER="less"
+
+# コマンドラインを $EDITOR で編集
+bindkey '\ee' edit-command-line
+
+# cd したら一覧を出す
+_autols() {
+  eza --group-directories-first --icons
+}
+hook add chpwd _autols
+
+# ---- ディレクトリ移動
+setopt autocd autopushd pushdminus pushdignoredups
+
+abbr -g ...='../..'
+abbr -g ....='../../..'
+abbr -g .....='../../../..'
+abbr -g ......='../../../../..'
+
+alias -- -='cd -'
+alias 1='cd -1'
+alias 2='cd -2'
+alias 3='cd -3'
+alias 4='cd -4'
+alias 5='cd -5'
+alias 6='cd -6'
+alias 7='cd -7'
+alias 8='cd -8'
+alias 9='cd -9'
+
+setopt longlistjobs interactivecomments
+setopt alwaystoend completeinword noflowcontrol
+
+json_post() {
+  local url=$1 method=$2 json=$3
+  curl -v -H "Accept: application/json" -H "Content-type: application/json" -X "$method" -d "$json" "$url"
+}
+
+# bq
+bqj() {
+  local job_id=$1
+  shift
+  bq --format=json show -j "$job_id" | jq "$@"
+}
+
+# direnv
+type direnv > /dev/null 2>&1 && eval-cached direnv hook bash
+
+# プロンプトは starship に描かせる (待たずに入力を受け付け、届いたら差し替える)
+type starship > /dev/null 2>&1 && PONSH_PROMPT=starship
+
+# vim: ft=bash

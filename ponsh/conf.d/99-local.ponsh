@@ -1,0 +1,4 @@
+# このマシンだけの設定 (~/.zshrc.local に当たる)
+[ -s ~/.config/ponsh/local/config.ponsh ] && source ~/.config/ponsh/local/config.ponsh
+
+# vim: ft=bash
