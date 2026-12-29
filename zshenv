@@ -84,6 +84,13 @@ export AWS_EC2_METADATA_DISABLED=true
 export PNPM_HOME="$HOME/.local/share/pnpm"
 path=($PNPM_HOME/bin(N-/) $path)
 
+# man
+# MANPATH が設定されていると、man は PATH から ~/.local/share/man を見つけないので足しておく
+case ":$MANPATH:" in
+  *":$HOME/.local/share/man:"*) ;;
+  *) export MANPATH="$HOME/.local/share/man:$MANPATH" ;;
+esac
+
 [ -s ~/dotfiles/nnn.env.sh ] && source ~/dotfiles/nnn.env.sh
 
 [ -s ~/.zshenv.local ] && source ~/.zshenv.local
