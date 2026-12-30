@@ -104,7 +104,6 @@ hl.config({
     vrr = 0,
     key_press_enables_dpms = true,
     disable_hyprland_logo = true,
-    allow_session_lock_restore = true,
     enable_anr_dialog = false,
     anr_missed_pings = 5,
   },
