@@ -1,0 +1,982 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: gem
+description: RubyGems is a package manager for Ruby
+flags:
+  -C=: run as if gem was started in <PATH> instead of the current working directory
+  -h, --help: ""
+  -v, --version: ""
+completion:
+  flag:
+    C:
+      - $directories
+commands:
+  - name: build
+    description: Build a gem from a gemspec
+    flags:
+      --platform=: Specify the platform of gem to build
+      --force: skip validation of the spec
+      --strict: consider warnings as errors when validating the spec
+      -o, --output=: output gem with the given filename
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        output:
+          - $files
+        config-file:
+          - $files
+      positional:
+        - - $files
+  - name: cert
+    description: Manage RubyGems certificates and signing settings
+    flags:
+      -a, --add=: Add a trusted certificate
+      -l, --list?: List trusted certificates where the subject contains FILTER
+      -r, --remove=: Remove trusted certificates where the subject contains FILTER
+      -b, --build=: Build private key and self-signed certificate for EMAIL_ADDR
+      -C, --certificate=: Signing certificate for --sign
+      -K, --private-key=: Key for --sign or --build
+      -A, --key-algorithm=: Select which key algorithm to use for --build
+      -s, --sign=: Signs CERT with the key from -K and the certificate from -C
+      -d, --days=: Days before the certificate expires
+      -R, --re-sign: Re-signs the certificate from -C with the key from -K
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      --no-verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        add:
+          - $files
+        certificate:
+          - $files
+        private-key:
+          - $files
+        key-algorithm:
+          - RSA
+          - DSA
+          - EC
+        sign:
+          - $files
+        config-file:
+          - $files
+  - name: check
+    description: Check a gem repository for added or missing files
+    flags:
+      -a, --alien: Report "unmanaged" or rogue files in the gem repository
+      --doctor: Clean up uninstalled gems and broken specifications
+      --dry-run: Do not remove files, only report what would be removed
+      --gems: Check installed gems for problems
+      -v, --version=: Specify version of gem to check
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+  - name: cleanup
+    description: Clean up old versions of installed gems
+    flags:
+      -n: Do not uninstall gems
+      -d: Do not uninstall gems
+      --dry-run: Do not uninstall gems
+      -D, --check-development: 'Check development dependencies while uninstalling (default: true)'
+      --user-install: Cleanup in user's home directory instead of GEM_HOME
+      --dryrun: Do not uninstall gems
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - cleanup gemname) ||| $nospace(=:/,)
+  - name: contents
+    description: Display the contents of the installed gems
+    flags:
+      -v, --version=: Specify version of gem to contents
+      --all: Contents for all gems
+      -s, --spec-dir=*: Search for gems under specific paths
+      -l, --lib-only: Only return files in the Gem's lib_dirs
+      --no-lib-only: ""
+      --prefix: ""
+      --no-prefix: Don't include installed path prefix
+      --show-install-dir: ""
+      --no-show-install-dir: Show only the gem install dir
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      --no-verbose: ""
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        spec-dir:
+          - $uniquelist(,)
+          - $directories
+        config-file:
+          - $files
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - contents gemname) ||| $nospace(=:/,)
+  - name: dependency
+    description: Show the dependencies of an installed gem
+    flags:
+      -v, --version=: Specify version of gem to dependency
+      --platform=: Specify the platform of gem to dependency
+      --prerelease: Allow prerelease versions of a gem
+      --no-prerelease: Allow prerelease versions of a gem
+      -R, --reverse-dependencies: Include reverse dependencies in the output
+      --no-reverse-dependencies: Include reverse dependencies in the output
+      --pipe: Pipe Format (name --version ver)
+      -u, --update-sources: Update local source cache
+      --no-update-sources: Update local source cache
+      -l, --local: Restrict operations to the LOCAL domain
+      -r, --remote: Restrict operations to the REMOTE domain
+      -b, --both: Allow LOCAL and REMOTE operations
+      -B, --bulk-threshold=: Threshold for switching to bulk synchronization (default 1000)
+      --clear-sources: Clear the gem sources
+      -s, --source=: Append URL to list of remote gem sources
+      -p, --http-proxy?: Use HTTP proxy for remote operations
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      --no-verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+  - name: environment
+    description: Display information about the RubyGems environment
+    flags:
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+      positional:
+        - - "home\tdisplay the path where gems are installed"
+          - "path\tdisplay path used to search for gems"
+          - "user_gemhome\tdisplay the path where gems are installed when --user-install is given"
+          - "version\tdisplay the gem format version"
+          - "remotesources\tdisplay the remote gem servers"
+          - "platform\tdisplay the supported gem platforms"
+          - "credentials\tdisplay the path where credentials are stored"
+  - name: exec
+    description: Run a command from a gem
+    parsing: non-interspersed
+    flags:
+      -v, --version=: Specify version of gem to exec
+      --prerelease: Allow prerelease versions of a gem to be installed
+      --no-prerelease: Allow prerelease versions of a gem to be installed
+      -g, --gem=: run the executable from the given gem
+      --conservative: Prefer the most recent installed version, rather than the latest version overall
+      -s, --source=: Append URL to list of remote gem sources
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      --no-verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        gem:
+          - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem gem exec_ command args) ||| $nospace(=:/,)
+        config-file:
+          - $files
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gem _choice_command - exec_ command args) ||| $nospace(=:/,)
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash gem _choice_command_args - exec_ command args) ||| $nospace(=:/,)
+  - name: fetch
+    description: Download a gem and place it in the current directory
+    flags:
+      -v, --version=: Specify version of gem to fetch
+      --platform=: Specify the platform of gem to fetch
+      --prerelease: Allow prerelease versions of a gem
+      --no-prerelease: Allow prerelease versions of a gem
+      --suggestions: Suggest alternates when gems are not found
+      --no-suggestions: Suggest alternates when gems are not found
+      -B, --bulk-threshold=: Threshold for switching to bulk synchronization (default 1000)
+      -p, --http-proxy?: Use HTTP proxy for remote operations
+      --no-http-proxy: Use HTTP proxy for remote operations
+      -s, --source=: Append URL to list of remote gem sources
+      --clear-sources: Clear the gem sources
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      --no-verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+  - name: generate_index
+    aliases:
+      - generate-index
+    description: Generates the index files for a gem server directory
+    flags:
+      -d, --directory=: repository base dir containing gems subdir
+      --modern: Generate indexes for RubyGems (always true)
+      --compact: Generate compact index files
+      --update: Update modern and compact indices with gems added since the last update
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        directory:
+          - $directories
+        config-file:
+          - $files
+  - name: info
+    description: Show information for the given gem
+    flags:
+      -i, --installed: Check for installed gem
+      -I: Equivalent to --no-installed
+      -v, --version=: Specify version of gem to info for use with --installed
+      --versions: Display only gem names
+      -a, --all: Display all gem versions
+      -e, --exact: Name of gem(s) to query on matches the provided STRING
+      --prerelease: Display prerelease versions
+      -u, --update-sources: Update local source cache
+      -l, --local: Restrict operations to the LOCAL domain
+      -r, --remote: Restrict operations to the REMOTE domain
+      -b, --both: Allow LOCAL and REMOTE operations
+      -B, --bulk-threshold=: Threshold for switching to bulk synchronization (default 1000)
+      --clear-sources: Clear the gem sources
+      -s, --source=: Append URL to list of remote gem sources
+      -p, --http-proxy?: Use HTTP proxy for remote operations
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - info gemname) ||| $nospace(=:/,)
+  - name: install
+    description: Install a gem into the local repository
+    flags:
+      --platform=: Specify the platform of gem to install
+      -v, --version=: Specify version of gem to install
+      --prerelease: Allow prerelease versions of a gem to be installed
+      --default: Add the gem's full specification to specifications/default and extract only its bin
+      -u, --update-sources: Update local source cache
+      -i, --install-dir=: Gem repository directory to get installed gems
+      -n, --bindir=: Directory where executables will be placed when the gem is installed
+      -j, --build-jobs=: Specify the number of jobs to pass to make when installing gems with native extensions
+      --document=: Generate documentation for installed gems List the documentation types you wish to generate
+      --build-root=: Temporary installation root
+      --vendor: Install gem into the vendor directory
+      -N, --no-document: Disable documentation generation
+      -E, --env-shebang: Rewrite the shebang line on installed scripts to use /usr/bin/env
+      -f, --force: Force gem to install, bypassing dependency checks
+      -w, --wrappers: Use bin wrappers for executables Not available on dosish platforms
+      -P, --trust-policy=: Specify gem trust policy
+      --ignore-dependencies: Do not install any required dependent gems
+      --format-executable: Make installed executable names match Ruby
+      --user-install: Install in user's home directory instead of GEM_HOME
+      --development: Install additional development dependencies
+      --development-all: Install development dependencies for all gems (including dev deps themselves)
+      --conservative: Don't attempt to upgrade gems already meeting version requirement
+      --minimal-deps: Don't upgrade any dependencies that already meet version requirements
+      --post-install-message: Print post install message
+      -g, --file?: Read from a gem dependencies API file and install the listed gems
+      --without=*: Omit the named groups (comma separated) when installing from a gem dependencies file
+      --explain: Rather than install the gems, indicate which would be installed
+      --lock: Create a lock file (when used with -g/--file)
+      --suggestions: Suggest alternates when gems are not found
+      --target-rbconfig?: rbconfig.rb for the deployment target platform
+      -l, --local: Restrict operations to the LOCAL domain
+      -r, --remote: Restrict operations to the REMOTE domain
+      -b, --both: Allow LOCAL and REMOTE operations
+      -B, --bulk-threshold=: Threshold for switching to bulk synchronization (default 1000)
+      --clear-sources: Clear the gem sources
+      -s, --source=: Append URL to list of remote gem sources
+      -p, --http-proxy?: Use HTTP proxy for remote operations
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        install-dir:
+          - $directories
+        bindir:
+          - $directories
+        document:
+          - rdoc
+          - ri
+        build-root:
+          - $directories
+        trust-policy:
+          - NoSecurity
+          - AlmostNoSecurity
+          - LowSecurity
+          - MediumSecurity
+          - HighSecurity
+        file:
+          - $files
+        target-rbconfig:
+          - $files
+        config-file:
+          - $files
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - install gemname) ||| $nospace(=:/,)
+  - name: list
+    description: Display local gems whose name matches REGEXP
+    flags:
+      -i, --installed: Check for installed gem
+      -I: Equivalent to --no-installed
+      -v, --version=: Specify version of gem to list for use with --installed
+      -d, --details: Display detailed information of gem(s)
+      --versions: Display only gem names
+      -a, --all: Display all gem versions
+      -e, --exact: Name of gem(s) to query on matches the provided STRING
+      --prerelease: Display prerelease versions
+      -u, --update-sources: Update local source cache
+      -l, --local: Restrict operations to the LOCAL domain
+      -r, --remote: Restrict operations to the REMOTE domain
+      -b, --both: Allow LOCAL and REMOTE operations
+      -B, --bulk-threshold=: Threshold for switching to bulk synchronization (default 1000)
+      --clear-sources: Clear the gem sources
+      -s, --source=: Append URL to list of remote gem sources
+      -p, --http-proxy?: Use HTTP proxy for remote operations
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+  - name: lock
+    description: Generate a lockdown list of gems
+    flags:
+      -s, --strict: fail if unable to satisfy a dependency
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - lock gemname_version) ||| $nospace(=:/,)
+  - name: mirror
+    description: Mirror all gem files (requires rubygems-mirror)
+    flags:
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+  - name: open
+    description: Open gem sources in editor
+    flags:
+      -e, --editor=: Prepends COMMAND to gem path
+      -v, --version=: Opens specific gem version
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        editor:
+          - $(bash ~/.config/carapace/argc/run.bash gem _choice_command editor open gemname) ||| $nospace(=:/,)
+        config-file:
+          - $files
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - open gemname) ||| $nospace(=:/,)
+  - name: outdated
+    description: Display all gems that need updates
+    flags:
+      --platform=: Specify the platform of gem to outdated
+      -u, --update-sources: Update local source cache
+      -l, --local: Restrict operations to the LOCAL domain
+      -r, --remote: Restrict operations to the REMOTE domain
+      -b, --both: Allow LOCAL and REMOTE operations
+      -B, --bulk-threshold=: Threshold for switching to bulk synchronization (default 1000)
+      --clear-sources: Clear the gem sources
+      -s, --source=: Append URL to list of remote gem sources
+      -p, --http-proxy?: Use HTTP proxy for remote operations
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+  - name: owner
+    description: Manage gem owners of a gem on the push server
+    flags:
+      -k, --key=: Use the given API key from
+      --otp=: Digit code for multifactor authentication You can also use the environment variable GEM_HOST_OTP_CODE
+      -a, --add=*: Add an owner by user identifier
+      -r, --remove=*: Remove an owner by user identifier
+      --host=: Use another gemcutter-compatible host (e.g. https://rubygems.org)
+      -p, --http-proxy?: Use HTTP proxy for remote operations
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - owner gem) ||| $nospace(=:/,)
+  - name: pristine
+    description: Restores installed gems to pristine condition from files located in the gem cache
+    flags:
+      --all: Restore all installed gems to pristine condition
+      --skip=: used on --all, skip if name == gem_name
+      --extensions: Restore gems with extensions in addition to regular gems
+      --no-extensions: Restore gems with extensions in addition to regular gems
+      --only-missing-extensions: Only restore gems with missing extensions
+      --only-executables: Only restore executables
+      --only-plugins: Only restore plugins
+      -E, --env-shebang: Rewrite executables with a shebang of /usr/bin/env
+      --no-env-shebang: Rewrite executables with a shebang of /usr/bin/env
+      -i, --install-dir=: Gem repository to get gems restored
+      -n, --bindir=: Directory where executables are located
+      -v, --version=: Specify version of gem to restore to pristine condition
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      --no-verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        install-dir:
+          - $directories
+        bindir:
+          - $directories
+        config-file:
+          - $files
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - pristine gemname) ||| $nospace(=:/,)
+  - name: push
+    description: Push a gem up to the gem server
+    flags:
+      -k, --key=: Use the given API key from
+      --otp=: Digit code for multifactor authentication You can also use the environment variable GEM_HOST_OTP_CODE
+      --host=: Push to another gemcutter-compatible host (e.g. https://rubygems.org)
+      --attestation=: Push with sigstore attestations
+      -p, --http-proxy?: Use HTTP proxy for remote operations
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        attestation:
+          - $files
+        config-file:
+          - $files
+      positional:
+        - - $files
+  - name: rdoc
+    description: Generates RDoc for pre-installed gems
+    flags:
+      --all: Generate RDoc/RI documentation for all installed gems
+      --rdoc: Generate RDoc HTML
+      --no-rdoc: Generate RDoc HTML
+      --ri: Generate RI data
+      --no-ri: Generate RI data
+      --overwrite: Overwrite installed documents
+      --no-overwrite: Overwrite installed documents
+      -v, --version=: Specify version of gem to rdoc
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      --no-verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - rdoc gemname) ||| $nospace(=:/,)
+  - name: rebuild
+    description: Attempt to reproduce a build of a gem
+    flags:
+      --diff: If the files don't match, compare them using diffoscope
+      --force: Skip validation of the spec
+      --strict: Consider warnings as errors when validating the spec
+      --source=: Specify the source to download the gem from
+      --original=: Specify a local file to compare against (instead of downloading it)
+      --gemspec=: Specify the name of the gemspec file
+      -C=: Run as if gem build was started in <PATH> instead of the current working directory
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      --no-verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        original:
+          - $files
+        gemspec:
+          - $files
+        C:
+          - $directories
+        config-file:
+          - $files
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - rebuild gem_name gem_version) ||| $nospace(=:/,)
+        - - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem_version - rebuild gem_name gem_version) ||| $nospace(=:/,)
+  - name: search
+    description: Display remote gems whose name matches REGEXP
+    flags:
+      -i, --installed: Check for installed gem
+      -I: Equivalent to --no-installed
+      -v, --version=: Specify version of gem to search for use with --installed
+      -d, --details: Display detailed information of gem(s)
+      --versions: Display only gem names
+      -a, --all: Display all gem versions
+      -e, --exact: Name of gem(s) to query on matches the provided STRING
+      --prerelease: Display prerelease versions
+      -u, --update-sources: Update local source cache
+      -l, --local: Restrict operations to the LOCAL domain
+      -r, --remote: Restrict operations to the REMOTE domain
+      -b, --both: Allow LOCAL and REMOTE operations
+      -B, --bulk-threshold=: Threshold for switching to bulk synchronization (default 1000)
+      --clear-sources: Clear the gem sources
+      -s, --source=: Append URL to list of remote gem sources
+      -p, --http-proxy?: Use HTTP proxy for remote operations
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+  - name: server
+    description: Starts up a web server that hosts the RDoc (requires rubygems-server)
+    flags:
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+  - name: signin
+    description: Sign in to any gemcutter-compatible host
+    flags:
+      --host=: Push to another gemcutter-compatible host
+      --otp=: Digit code for multifactor authentication You can also use the environment variable GEM_HOST_OTP_CODE
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+  - name: signout
+    description: Sign out from all the current sessions
+    flags:
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      --no-verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+  - name: sources
+    description: Manage the sources and cache file RubyGems uses to search for gems
+    flags:
+      -a, --add=: Add source
+      --append=*: Append source (can be used multiple times)
+      --prepend=*: Prepend source (can be used multiple times)
+      -l, --list: List sources
+      -r, --remove=: Remove source
+      -c, --clear-all: Remove all sources (clear the cache)
+      -u, --update: Update source cache
+      -f, --force: Do not show any confirmation prompts and behave as if 'yes' was always answered
+      -p, --http-proxy?: Use HTTP proxy for remote operations
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        remove:
+          - $(bash ~/.config/carapace/argc/run.bash gem _choice_source remove sources) ||| $nospace(=:/,)
+        config-file:
+          - $files
+  - name: specification
+    description: Display gem specification (in yaml)
+    flags:
+      -v, --version=: Specify version of gem to examine
+      --platform=: Specify the platform of gem to specification
+      --prerelease: Allow prerelease versions of a gem
+      --no-prerelease: Allow prerelease versions of a gem
+      --all: Output specifications for all versions of the gem
+      --ruby: Output ruby format
+      --yaml: Output YAML format
+      --marshal: Output Marshal format
+      -u, --update-sources: Update local source cache
+      --no-update-sources: Update local source cache
+      -l, --local: Restrict operations to the LOCAL domain
+      -r, --remote: Restrict operations to the REMOTE domain
+      -b, --both: Allow LOCAL and REMOTE operations
+      -B, --bulk-threshold=: Threshold for switching to bulk synchronization (default 1000)
+      --clear-sources: Clear the gem sources
+      -s, --source=: Append URL to list of remote gem sources
+      -p, --http-proxy?: Use HTTP proxy for remote operations
+      --no-http-proxy: Use HTTP proxy for remote operations
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      --no-verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - specification gem_or_file field) ||| $nospace(=:/,)
+        - []
+  - name: stale
+    description: List gems along with access times
+    flags:
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      --no-verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+  - name: uninstall
+    description: Uninstall gems from the local repository
+    flags:
+      -a, --all: Uninstall all matching versions
+      -I, --ignore-dependencies: Ignore dependency requirements while uninstalling
+      -D, --check-development: 'Check development dependencies while uninstalling (default: false)'
+      -x, --executables: Uninstall applicable executables without confirmation
+      -i, --install-dir=: Directory to uninstall gem from
+      -n, --bindir=: Directory to remove executables from
+      --user-install: Uninstall from user's home directory in addition to GEM_HOME
+      --format-executable: Assume executable names match Ruby's prefix and suffix
+      --force: Uninstall all versions of the named gems ignoring dependencies
+      --abort-on-dependent: Prevent uninstalling gems that are depended on by other gems
+      -v, --version=: Specify version of gem to uninstall
+      --platform=: Specify the platform of gem to uninstall
+      --vendor: Uninstall gem from the vendor directory
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        install-dir:
+          - $directories
+        bindir:
+          - $directories
+        config-file:
+          - $files
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - uninstall gemname) ||| $nospace(=:/,)
+  - name: unpack
+    description: Unpack an installed gem to the current directory
+    flags:
+      --target=: target directory for unpacking
+      --spec: unpack the gem specification
+      -v, --version=: Specify version of gem to unpack
+      -P, --trust-policy=: Specify gem trust policy
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        target:
+          - $directories
+        trust-policy:
+          - NoSecurity
+          - AlmostNoSecurity
+          - LowSecurity
+          - MediumSecurity
+          - HighSecurity
+        config-file:
+          - $files
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - unpack gemname) ||| $nospace(=:/,)
+  - name: update
+    description: Update installed gems to the latest version
+    flags:
+      --system?: Update the RubyGems system software
+      --platform=: Specify the platform of gem to update
+      --prerelease: Allow prerelease versions of a gem as update targets
+      --no-prerelease: Allow prerelease versions of a gem as update targets
+      --default: Add the gem's full specification to specifications/default and extract only its bin
+      -u, --update-sources: Update local source cache
+      --no-update-sources: Update local source cache
+      -i, --install-dir=: Gem repository directory to get installed gems
+      -n, --bindir=: Directory where executables will be placed when the gem is installed
+      -j, --build-jobs=: Specify the number of jobs to pass to make when installing gems with native extensions
+      --document=: Generate documentation for installed gems List the documentation types you wish to generate
+      --build-root=: Temporary installation root
+      --vendor: Install gem into the vendor directory
+      -N, --no-document: Disable documentation generation
+      -E, --env-shebang: Rewrite the shebang line on installed scripts to use /usr/bin/env
+      --no-env-shebang: Rewrite the shebang line on installed scripts to use /usr/bin/env
+      -f, --force: Force gem to install, bypassing dependency checks
+      --no-force: Force gem to install, bypassing dependency checks
+      -w, --wrappers: Use bin wrappers for executables Not available on dosish platforms
+      --no-wrappers: Use bin wrappers for executables Not available on dosish platforms
+      -P, --trust-policy=: Specify gem trust policy
+      --ignore-dependencies: Do not install any required dependent gems
+      --format-executable: Make installed executable names match Ruby
+      --no-format-executable: Make installed executable names match Ruby
+      --user-install: Install in user's home directory instead of GEM_HOME
+      --no-user-install: Install in user's home directory instead of GEM_HOME
+      --development: Install additional development dependencies
+      --development-all: Install development dependencies for all gems (including dev deps themselves)
+      --conservative: Don't attempt to upgrade gems already meeting version requirement
+      --minimal-deps: Don't upgrade any dependencies that already meet version requirements
+      --no-minimal-deps: Don't upgrade any dependencies that already meet version requirements
+      --post-install-message: Print post install message
+      --no-post-install-message: Print post install message
+      -g, --file?: Read from a gem dependencies API file and install the listed gems
+      --without=*: Omit the named groups (comma separated) when installing from a gem dependencies file
+      --explain: Rather than install the gems, indicate which would be installed
+      --lock: Create a lock file (when used with -g/--file)
+      --no-lock: Create a lock file (when used with -g/--file)
+      --suggestions: Suggest alternates when gems are not found
+      --no-suggestions: Suggest alternates when gems are not found
+      --target-rbconfig?: rbconfig.rb for the deployment target platform
+      -l, --local: Restrict operations to the LOCAL domain
+      -r, --remote: Restrict operations to the REMOTE domain
+      -b, --both: Allow LOCAL and REMOTE operations
+      -B, --bulk-threshold=: Threshold for switching to bulk synchronization (default 1000)
+      --clear-sources: Clear the gem sources
+      -s, --source=: Append URL to list of remote gem sources
+      -p, --http-proxy?: Use HTTP proxy for remote operations
+      --no-http-proxy: Use HTTP proxy for remote operations
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      --no-verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        install-dir:
+          - $directories
+        bindir:
+          - $directories
+        document:
+          - rdoc
+          - ri
+        build-root:
+          - $directories
+        trust-policy:
+          - NoSecurity
+          - AlmostNoSecurity
+          - LowSecurity
+          - MediumSecurity
+          - HighSecurity
+        file:
+          - $files
+        target-rbconfig:
+          - $files
+        config-file:
+          - $files
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - update gemname) ||| $nospace(=:/,)
+  - name: which
+    description: Find the location of a library file you can require
+    flags:
+      -a, --all: show all matching files
+      -g, --gems-first: search gems before non-gems
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - which file) ||| $nospace(=:/,)
+  - name: yank
+    description: Remove a pushed gem from the index
+    flags:
+      -v, --version=: Specify version of gem to remove
+      --platform=: Specify the platform of gem to remove
+      --otp=: Digit code for multifactor authentication You can also use the environment variable GEM_HOST_OTP_CODE
+      --host=: Yank from another gemcutter-compatible host (e.g. https://rubygems.org)
+      -k, --key=: Use the given API key from
+      -h, --help: Get help on this command
+      -V, --verbose: Set the verbose level of output
+      -q, --quiet: Silence command progress meter
+      --silent: Silence RubyGems output
+      --config-file=: Use this config file instead of default
+      --backtrace: Show stack backtrace on errors
+      --debug: Turn on Ruby debugging
+      --norc: Avoid loading any .gemrc file
+    completion:
+      flag:
+        config-file:
+          - $files
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gem _choice_gem - yank gem) ||| $nospace(=:/,)

@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: zstd
+description: Compress or decompress the INPUT file(s); reads from STDIN if INPUT is - or not provided
+flags:
+  -o=: Write output to a single file, OUTPUT
+  -k, --keep: Preserve INPUT file(s)
+  --rm: Remove INPUT file(s) after successful (de)compression
+  -d, --decompress: Perform decompression
+  -D=: Use DICT as the dictionary for compression or decompression
+  -f, --force: Disable input and output checks
+  -h: Display short usage and exit
+  -H, --help: Display full help and exit
+  -V, --version: Display the program version and exit
+  -c, --stdout: Write to STDOUT (even if it is a console) and keep the INPUT file(s)
+  -v, --verbose*: Enable verbose output; pass multiple times to increase verbosity
+  -q, --quiet*: Suppress warnings; pass twice to suppress errors
+  --trace=: Log tracing information to LOG
+  --progress: Forcibly show/hide the progress counter
+  --no-progress: Forcibly show/hide the progress counter
+  -r: Operate recursively on directories
+  --filelist=: Read a list of files to operate on from LIST
+  --output-dir-flat=: Store processed files in DIR
+  --output-dir-mirror=: Store processed files in DIR, respecting original directory structure
+  --asyncio: Use asynchronous IO
+  --no-asyncio: Use asynchronous IO
+  --check: Add XXH64 integrity checksums during compression
+  --no-check: Add XXH64 integrity checksums during compression
+  --ultra: Enable levels beyond 19, up to 22; requires more memory
+  --fast=: Use to very fast compression levels
+  --adapt: Dynamically adapt compression level to I/O conditions
+  --long=: 'Enable long distance matching with window log #'
+  --patch-from=: Use REF as the reference point for Zstandard's diff engine
+  -T=: 'Spawn # compression threads'
+  --single-thread: Share a single thread for I/O and compression (slightly different than -T1)
+  --auto-threads=: Use physical/logical cores when using -T0
+  -B=: 'Set job size to #'
+  --rsyncable: Compress using a rsync-friendly method (-B sets block size)
+  --exclude-compressed: Only compress files that are not already compressed
+  --stream-size=: Specify size of streaming input from STDIN
+  --size-hint=: 'Optimize compression parameters for streaming input of approximately size #'
+  --target-compressed-block-size=: 'Generate compressed blocks of approximately # size'
+  --no-dictID: Don't write dictID into the header (dictionary compression only)
+  --compress-literals: Force (un)compressed literals
+  --no-compress-literals: Force (un)compressed literals
+  --row-match-finder: Explicitly enable/disable the fast, row-based matchfinder for the 'greedy', 'lazy', and 'lazy2' strategies
+  --no-row-match-finder: Explicitly enable/disable the fast, row-based matchfinder for the 'greedy', 'lazy', and 'lazy2' strategies
+  --format=: Compress files to the .zst format
+  --mmap-dict: Memory-map dictionary file rather than mallocing and loading all at once
+  --no-mmap-dict: Memory-map dictionary file rather than mallocing and loading all at once
+  -l: Print information about Zstandard-compressed files
+  --test: Test compressed file integrity
+  -M=: 'Set the memory usage limit to # megabytes'
+  --sparse: Enable sparse mode
+  --no-sparse: Enable sparse mode
+  --pass-through: Pass through uncompressed files as-is
+  --no-pass-through: Pass through uncompressed files as-is
+  --train: Create a dictionary from a training set of files
+  --train-cover=: Use the cover algorithm (with optional arguments)
+  --train-fastcover=: Use the fast cover algorithm (with optional arguments)
+  --train-legacy=: 'Use the legacy algorithm with selectivity #'
+  --maxdict=: 'Limit dictionary to specified size #'
+  --dictID=: 'Force dictionary ID to #'
+  -b=: 'Perform benchmarking with compression level #'
+  -e=: 'Test all compression levels up to #; starting level is -b#'
+  -i=: 'Set the minimum evaluation to time # seconds'
+  -S: Output one benchmark result per input file
+  --priority=: Set process priority to real-time
+completion:
+  flag:
+    o:
+      - $files
+    D:
+      - $files
+    trace:
+      - $files
+    filelist:
+      - $files
+    output-dir-flat:
+      - $directories
+    output-dir-mirror:
+      - $directories
+    patch-from:
+      - $files
+    auto-threads:
+      - "physical\tUse physical cores when -T0 is given"
+      - "logical\tUse logical cores when -T0 is given"
+    format:
+      - zstd
+      - gzip
+      - xz
+      - lzma
+      - lz4
+    priority:
+      - rt
+  positionalany:
+    - $files

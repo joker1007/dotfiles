@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: lsof
+description: list open files
+flags:
+  -?: These two equivalent options select a usage (help) output list
+  -h: These two equivalent options select a usage (help) output list
+  -a: causes list selection options to be ANDed, as described above
+  -A=: is available on systems configured for AFS whose AFS kernel code is implemented via dynamic modules
+  -b: causes lsof to avoid kernel functions that might block - lstat(2), readlink(2), and stat(2)
+  -c=*: selects the listing of files for processes executing the command that begins with the characters of c.
+  -C: disables the reporting of any path name components from the kernel's name cache
+  -d=*: specifies a list of file descriptors (FDs) to exclude from or include in the output listing
+  -D=: directs lsof's use of the device cache file
+  -e=: exempts the file system whose path name is s from being subjected to kernel function calls that might block
+  -E: +E specifies that Linux pipe, Linux UNIX socket, Linux INET(6) socket closed in a local host, Linux pseudoterminal files, POSIX Message Queueue implementation in Linux, and Linux eventfd should be displayed with endpoint information and the files of the endpoints should also be displayed
+  -f?: f by itself clarifies how path name arguments are to be interpreted
+  -F?: specifies a character list, f, that selects the fields to be output for processing by another program, and the character that terminates each output field
+  -g=*: excludes or selects the listing of files for the processes whose optional process group IDentification (PGID) numbers are in the comma-separated set s.
+  -H: directs lsof to print human readable sizes, e.g. 123.4K 456.7M
+  -J: selects JSON output mode
+  -j: selects JSON Lines output mode
+  -i?*: selects the listing of files any of whose Internet address matches the address specified in i.
+  -K=: selects the listing of tasks (threads) of processes, on dialects where task (thread) reporting is supported
+  -k=: specifies a kernel name list file, k, in place of /vmunix, /mach, etc.
+  -l: inhibits the conversion of user ID numbers to login names
+  -L?: enables (+) or disables (-) the listing of file link counts, where they are available - e.g., they aren't available for sockets, or most FIFOs and pipes
+  -m?: specifies an alternate kernel memory file or activates mount table supplement processing
+  -M: Enables (+) or disables (-) the reporting of portmapper registrations for local TCP, UDP and UDPLITE ports, where port mapping is supported
+  -n: inhibits the conversion of network numbers to host names for network files
+  -N: selects the listing of NFS files
+  -o?: directs lsof to display file offset at all times
+  -O: directs lsof to bypass the strategy it uses to avoid being blocked by some kernel operations - i.e., doing them in forked child processes
+  -p=*: excludes or selects the listing of files for the processes whose optional process IDentification (PID) numbers are in the comma-separated set s.
+  -P: inhibits the conversion of port numbers to port names for network files (the mapping is commonly learned from /etc/services)
+  -Q: ignore failed search terms
+  -r?: puts lsof in repeat mode
+  -R: directs lsof to list the Parent Process IDentification number in the PPID column
+  -s=: s alone directs lsof to display file size at all times
+  -S?: specifies an optional time-out seconds value for kernel functions - lstat(2), readlink(2), and stat(2) - that might otherwise deadlock
+  -T?: controls the reporting of some TCP/TPI information, also reported by netstat(1), following the network addresses
+  -t: produce terse output comprising only process identifiers (without a header), so that it is easy to use programmatically
+  -u=*: selects the listing of files for the user whose login names or user ID numbers are in the comma-separated set s.
+  -U: selects the listing of UNIX domain socket files
+  -v: selects the listing of lsof version information
+  -V: directs lsof to indicate the items it was asked to list and failed to find - command names, file names, Internet addresses or files, login names, NFS files, PIDs, PGIDs, and UIDs
+  -w: Enables (+) or disables (-) the suppression of warning messages
+  -x?: may accompany the +d and +D options to direct their processing to cross over symbolic links and|or file system mount points encountered when scanning the directory (+d) or directory tree (+D)
+  -X: This is a dialect-specific option
+  -z?*: specifies how Solaris 10 and higher zone information is to be handled
+  -Z?*: specifies how SELinux security contexts are to be handled
+  -help: Print help
+  -version: Print version
+completion:
+  flag:
+    A:
+      - $files
+    c:
+      - $(bash ~/.config/carapace/argc/run.bash lsof _choice_process c lsof names) ||| $nospace(=:/,)
+    d:
+      - $uniquelist(,)
+      - $(bash ~/.config/carapace/argc/run.bash lsof _choice_fd d lsof names) ||| $nospace(=:/,)
+    D:
+      - "?\treport device cache file paths"
+      - "b\tbuild the device cache file"
+      - "i\tignore the device cache file"
+      - "r\tread the device cache file"
+      - "u\tread and update the device cache file"
+    e:
+      - $files
+    g:
+      - $uniquelist(,)
+      - $(bash ~/.config/carapace/argc/run.bash lsof _choice_pgid g lsof names) ||| $nospace(=:/,)
+    K:
+      - i
+    k:
+      - $files
+    p:
+      - $uniquelist(,)
+      - $(bash ~/.config/carapace/argc/run.bash lsof _choice_pid p lsof names) ||| $nospace(=:/,)
+    s:
+      - $(bash ~/.config/carapace/argc/run.bash lsof _choice_protocol_state s lsof names) ||| $nospace(=:/,)
+    u:
+      - $uniquelist(,)
+      - $(bash ~/.config/carapace/argc/run.bash lsof _choice_user u lsof names) ||| $nospace(=:/,)
+  positionalany:
+    - $files

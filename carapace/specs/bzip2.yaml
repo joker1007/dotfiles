@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: bzip2
+description: A block-sorting file compressor
+flags:
+  -h, --help: Print this message
+  -d, --decompress: Force decompression
+  -z, --compress: Force compression
+  -k, --keep: Keep (don't delete) input files
+  -f, --force: Overwrite existing output files
+  -t, --test: Test compressed file integrity
+  -c, --stdout: Output to standard out
+  -q, --quiet: Suppress noncritical error messages
+  -v, --verbose*: Be verbose (a 2nd -v gives more)
+  -L, --license: Display software version & license
+  -V, --version: Display software version & license
+  -s, --small: Use less memory (at most 2500k)
+  "-1": Set block size to 100k .. 900k
+  "-2": Set block size to 100k .. 900k
+  "-3": Set block size to 100k .. 900k
+  "-4": Set block size to 100k .. 900k
+  "-5": Set block size to 100k .. 900k
+  "-6": Set block size to 100k .. 900k
+  "-7": Set block size to 100k .. 900k
+  "-8": Set block size to 100k .. 900k
+  "-9": Set block size to 100k .. 900k
+  --fast: Alias for -1
+  --best: Alias for -9
+completion:
+  positionalany:
+    - $files

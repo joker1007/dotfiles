@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: xxd
+description: xxd - make a hex dump or do the reverse
+flags:
+  -a: 'Toggle autoskip: A single ''*'' replaces NUL-lines'
+  -autoskip: 'Toggle autoskip: A single ''*'' replaces NUL-lines'
+  -b: Switch to bits (binary digits) dump, rather than hex dump
+  -bits: Switch to bits (binary digits) dump, rather than hex dump
+  -c=: Format <cols> octets per line
+  -cols=: Format <cols> octets per line
+  -C: Capitalize variable names in C include file style, when using -i
+  -capitalize: Capitalize variable names in C include file style, when using -i
+  -d: show offset in decimal instead of hex
+  -E: Change the character encoding in the righthand column from ASCII to EBCDIC
+  -EBCDIC: Change the character encoding in the righthand column from ASCII to EBCDIC
+  -e: Switch to little-endian hex dump
+  -g=: Separate the output of every <bytes> bytes (two hex characters or eight bit digits each) by a whitespace
+  -groupsize=: Separate the output of every <bytes> bytes (two hex characters or eight bit digits each) by a whitespace
+  -h: Print a summary of available commands and exit
+  -help: Print a summary of available commands and exit
+  -i: Output in C include file style
+  -include: Output in C include file style
+  -l=: Stop after writing <len> octets
+  -len=: Stop after writing <len> octets
+  -n=: Override the variable name output when -i is used
+  -name=: Override the variable name output when -i is used
+  -o=: Add <offset> to the displayed file position
+  -p: Output in PostScript continuous hex dump style
+  -ps: Output in PostScript continuous hex dump style
+  -postscript: Output in PostScript continuous hex dump style
+  -plain: Output in PostScript continuous hex dump style
+  -r: 'Reverse operation: convert (or patch) hex dump into binary'
+  -revert: 'Reverse operation: convert (or patch) hex dump into binary'
+  -R=: In the output the hex-value and the value are both colored with the same color depending on the hex-value
+  -s=: Start at <seek> bytes absolute (or relative) infile offset
+  -u: Use upper-case hex letters
+  -v: Show version string
+  -version: Show version string
+completion:
+  flag:
+    R:
+      - never
+      - always
+      - auto
+  positional:
+    - - $files
+    - - $files

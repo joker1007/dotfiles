@@ -1,0 +1,496 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: bundle
+description: Bundler manages an application's dependencies through its entire life across many machines systematically and repeatably
+flags:
+  --no-color: Print all output without color
+  -r, --retry=: Specify the number of times you wish to attempt network commands
+  -V, --verbose: Print out additional logging information
+  -h, --help: Print help
+  --version: Print version
+commands:
+  - name: install
+    description: Install the dependencies specified in your Gemfile
+    flags:
+      --cooldown=: Only consider gem versions published at least number days ago when resolving
+      --force: Force reinstalling every gem, even if already installed
+      --redownload: Force reinstalling every gem, even if already installed
+      --full-index: Bundler will not call Rubygems' API endpoint (default) but download and cache a (currently big) index file of all gems
+      --gemfile=: The location of the Gemfile(5) which Bundler should use
+      -j, --jobs=: The maximum number of parallel download and install jobs
+      --local: Do not attempt to connect to rubygems.org
+      --lockfile=: The location of the lockfile which Bundler should use
+      --prefer-local: Force using locally installed gems, or gems already present in Rubygems cache or in vendor/cache, when resolving, even if newer versions are available remotely
+      --no-cache: Do not update the cache in vendor/cache with the newly bundled gems
+      --no-lock: Do not create a lockfile
+      --quiet: Do not print progress information to the standard output
+      --retry?: Retry failed network or git requests for number times
+      --standalone=:
+        description: Makes a bundle that can work without depending on Rubygems or Bundler at runtime
+        nargs: -1
+      --trust-policy=: Apply the Rubygems security policy policy, where policy is one of HighSecurity, MediumSecurity, LowSecurity, AlmostNoSecurity, or NoSecurity
+      --target-rbconfig=: Path to rbconfig.rb for the deployment target platform
+      -h, --help: Print help
+    completion:
+      flag:
+        gemfile:
+          - $files
+        lockfile:
+          - $files
+        standalone:
+          - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_group standalone install) ||| $nospace(=:/,)
+        trust-policy:
+          - HighSecurity
+          - MediumSecurity
+          - LowSecurity
+          - AlmostNoSecurity
+          - NoSecurity
+        target-rbconfig:
+          - $files
+  - name: update
+    description: Update dependencies to their latest versions
+    flags:
+      --all: Update all gems specified in Gemfile
+      -g, --group=: Only update the gems in the specified group
+      --source=: The name of a :git or :path source used in the Gemfile(5)
+      --local: Do not attempt to fetch gems remotely and use the gem cache instead
+      --ruby: Update the locked version of Ruby to the current version of Ruby
+      --bundler?: Update the locked version of bundler
+      --force: Force reinstalling every gem, even if already installed
+      --redownload: Force reinstalling every gem, even if already installed
+      --full-index: Fall back to using the single-file index of all gems
+      --gemfile=: Use the specified gemfile instead of [Gemfile(5)][Gemfile(5)]
+      -j, --jobs=: Specify the number of jobs to run in parallel
+      --retry?: Retry failed network or git requests for number times
+      --quiet: Only output warnings and errors
+      --patch: Prefer updating only to next patch version
+      --minor: Prefer updating only to next minor version
+      --major: Prefer updating to latest major version (default)
+      --pre: Always choose the highest allowed version, regardless of prerelease status
+      --strict: Do not allow any gem to be updated past latest --patch | --minor | --major
+      --conservative: Use bundle install conservative update behavior and do not allow indirect dependencies to be updated
+      --cooldown=: Only consider gem versions published at least number days ago when resolving
+      -h, --help: Print help
+    completion:
+      flag:
+        group:
+          - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_group group update gems) ||| $nospace(=:/,)
+        source:
+          - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_source source update gems) ||| $nospace(=:/,)
+        gemfile:
+          - $files
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_gem - update gems) ||| $nospace(=:/,)
+  - name: cache
+    aliases:
+      - package
+      - pack
+    description: Package your needed .gem files into your application
+    flags:
+      --all-platforms: Include gems for all platforms present in the lockfile, not only the current one
+      --cache-path=: Specify a different cache path than the default (vendor/cache)
+      --cooldown=: Only consider gem versions published at least number days ago when resolving before caching
+      --gemfile=: Use the specified gemfile instead of Gemfile
+      --no-install: Don't install the gems, only update the cache
+      --quiet: Only output warnings and errors
+      -h, --help: Print help
+    completion:
+      flag:
+        cache-path:
+          - $files
+        gemfile:
+          - $files
+  - name: exec
+    description: Execute a command in the context of the bundle
+    parsing: non-interspersed
+    flags:
+      --gemfile=: Use the specified gemfile instead of [Gemfile(5)][Gemfile(5)]
+      -h, --help: Print help
+    completion:
+      flag:
+        gemfile:
+          - $files
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash bundle _choice_command_args - exec_ command) ||| $nospace(=:/,)
+  - name: config
+    description: Specify and read configuration options for Bundler
+    flags:
+      -h, --help: ""
+    commands:
+      - name: list
+        description: Executing bundle config list will print a list of all bundler configuration for the current bundle, and where that configuration was set
+        flags:
+          -h, --help: ""
+      - name: get
+        description: Executing bundle config get <name> will print the value of that configuration setting, and all locations where it was set
+        flags:
+          --local: Get configuration from configuration file for the local application, namely, <project_root>/.bundle/config, or $BUNDLE_APP_CONFIG/config if BUNDLE_APP_CONFIG is set
+          --global: Get configuration from configuration file global to all bundles executed as the current user, namely, from ~/.bundle/config
+          -h, --help: Print help
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_config_name - config::get name) ||| $nospace(=:/,)
+      - name: set
+        description: Executing bundle config set <name> <value> defaults to setting local configuration if executing from within a local application, otherwise it will set global configuration
+        flags:
+          --local: Executing bundle config set --local <name> <value> will set that configuration in the directory for the local application
+          --global: Executing bundle config set --global <name> <value> will set that configuration to the value specified for all bundles executed as the current user
+          -h, --help: Print help
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_config_name - config::set_ name value) ||| $nospace(=:/,)
+            - []
+      - name: unset
+        description: Executing bundle config unset <name> will delete the configuration in both local and global sources
+        flags:
+          --local: Executing bundle config unset --local <name> will delete the configuration only from the local application
+          --global: Executing bundle config unset --global <name> will delete the configuration only from the user configuration
+          -h, --help: Print help
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_config_name - config::unset name) ||| $nospace(=:/,)
+  - name: add
+    description: Add gem to the Gemfile and run bundle install
+    flags:
+      -v, --version=: Specify version requirements(s) for the added gem
+      -g, --group=*: Specify the group(s) for the added gem
+      -s, --source=: Specify the source for the added gem
+      -r, --require=: Adds require path to gem
+      --path=: Specify the file system path for the added gem
+      --git=: Specify the git source for the added gem
+      --github=: Specify the github source for the added gem
+      --branch=: Specify the git branch for the added gem
+      --ref=: Specify the git ref for the added gem
+      --glob=: Specify the location of a dependency's .gemspec, expanded within Ruby (single quotes recommended)
+      --quiet: Do not print progress information to the standard output
+      --skip-install: Adds the gem to the Gemfile but does not install it
+      --optimistic: Adds optimistic declaration of version
+      --strict: Adds strict declaration of version
+      --cooldown=: Only consider gem versions published at least number days ago when resolving
+      -h, --help: Print help
+    completion:
+      flag:
+        group:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_group group add gem_name) ||| $nospace(=:/,)
+        path:
+          - $files
+  - name: binstubs
+    description: Generate binstubs for executables in a gem
+    flags:
+      --force: Overwrite existing binstubs if they exist
+      --standalone: Makes binstubs that can work without depending on Rubygems or Bundler at runtime
+      --shebang=: Specify a different shebang executable name than the default (default 'ruby')
+      --all: Create binstubs for all gems in the bundle
+      --all-platforms: Install binstubs for all platforms
+      -h, --help: Print help
+    completion:
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_gem - binstubs gem_name) ||| $nospace(=:/,)
+  - name: check
+    description: Verifies if dependencies are satisfied by installed gems
+    flags:
+      --dry-run: Locks the [Gemfile(5)][Gemfile(5)] before running the command
+      --gemfile=: Use the specified gemfile instead of the [Gemfile(5)][Gemfile(5)]
+      -h, --help: Print help
+    completion:
+      flag:
+        gemfile:
+          - $files
+  - name: show
+    description: Shows all the gems in your bundle, or the path to a gem
+    flags:
+      --paths: List the paths of all gems that are required by your [Gemfile(5)][Gemfile(5)], sorted by gem name
+      -h, --help: Print help
+    completion:
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_gem - show gem) ||| $nospace(=:/,)
+  - name: info
+    description: Given a gem name present in your bundle, print the basic information about it such as homepage, version, path and summary
+    flags:
+      --path: Print the path of the given gem
+      --version: Print gem version
+      -h, --help: Print help
+    completion:
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_gem - info gem_name) ||| $nospace(=:/,)
+  - name: list
+    description: List all the gems in the bundle
+    flags:
+      --name-only: Print only the name of each gem
+      --paths: Print the path to each gem in the bundle
+      --without-group=:
+        description: A space-separated list of groups of gems to skip during printing
+        nargs: -1
+      --only-group=:
+        description: A space-separated list of groups of gems to print
+        nargs: -1
+      --format=: Format output ('json' is the only supported format)
+      -h, --help: Print help
+    completion:
+      flag:
+        without-group:
+          - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_group without_group list) ||| $nospace(=:/,)
+        only-group:
+          - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_group only_group list) ||| $nospace(=:/,)
+        format:
+          - json
+  - name: licenses
+    description: Print the license of all gems in the bundle
+    flags:
+      -h, --help: ""
+  - name: fund
+    description: Lists information about gems seeking funding assistance
+    flags:
+      -g, --group=: Fetch funding information for a specific group
+      -h, --help: Print help
+    completion:
+      flag:
+        group:
+          - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_group group fund) ||| $nospace(=:/,)
+  - name: outdated
+    description: List installed gems with newer versions available
+    flags:
+      --local: Do not attempt to fetch gems remotely and use the gem cache instead
+      --pre: Check for newer pre-release gems
+      --source=: Check against a specific source
+      --filter-strict: Only list newer versions allowed by your Gemfile requirements, also respecting conservative update flags (--patch, --minor, --major)
+      --strict: Only list newer versions allowed by your Gemfile requirements, also respecting conservative update flags (--patch, --minor, --major)
+      --update-strict: Strict conservative resolution, do not allow any gem to be updated past latest --patch | --minor | --major
+      --parseable: Use minimal formatting for more parseable output
+      --porcelain: Use minimal formatting for more parseable output
+      --group=: List gems from a specific group
+      --groups: List gems organized by groups
+      --minor: Prefer updating only to next minor version
+      --major: Prefer updating to latest major version (default)
+      --patch: Prefer updating only to next patch version
+      --filter-major: Only list major newer versions
+      --filter-minor: Only list minor newer versions
+      --filter-patch: Only list patch newer versions
+      --only-explicit: Only list gems specified in your Gemfile, not their dependencies
+      --cooldown=: Annotate (rather than hide) versions that are still inside the cooldown window of number days
+      -h, --help: Print help
+    completion:
+      flag:
+        source:
+          - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_source source outdated gem) ||| $nospace(=:/,)
+        group:
+          - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_group group outdated gem) ||| $nospace(=:/,)
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_gem - outdated gem) ||| $nospace(=:/,)
+  - name: console
+    description: Open an IRB session with the bundle pre-loaded
+    flags:
+      -h, --help: ""
+    completion:
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_group - console group) ||| $nospace(=:/,)
+  - name: open
+    description: Open an installed gem in the editor
+    flags:
+      --path?: Specify GEM source relative path to open
+      -h, --help: Print help
+    completion:
+      flag:
+        path:
+          - $files
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_gem - open gem) ||| $nospace(=:/,)
+  - name: lock
+    description: Creates / Updates a lockfile without installing
+    flags:
+      --update=: Ignores the existing lockfile
+      --bundler?: Update the locked version of bundler
+      --local: Do not attempt to connect to rubygems.org
+      --print: Prints the lockfile to STDOUT instead of writing to the file system
+      --lockfile=: The path where the lockfile should be written to
+      --full-index: Fall back to using the single-file index of all gems
+      --gemfile=: Use the specified gemfile instead of [Gemfile(5)][Gemfile(5)]
+      --add-checksums: Add checksums to the lockfile
+      --add-platform=: Add a new platform to the lockfile, re-resolving for the addition of that platform
+      --remove-platform=: Remove a platform from the lockfile
+      --normalize-platforms: Normalize lockfile platforms
+      --patch: If updating, prefer updating only to next patch version
+      --minor: If updating, prefer updating only to next minor version
+      --major: If updating, prefer updating to latest major version (default)
+      --pre: If updating, always choose the highest allowed version, regardless of prerelease status
+      --strict: If updating, do not allow any gem to be updated past latest --patch | --minor | --major
+      --conservative: If updating, use bundle install conservative update behavior and do not allow shared dependencies to be updated
+      --cooldown=: Only consider gem versions published at least number days ago when resolving
+      -h, --help: Print help
+    completion:
+      flag:
+        update:
+          - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_gem update lock) ||| $nospace(=:/,)
+        lockfile:
+          - $files
+        gemfile:
+          - $files
+        add-platform:
+          - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_platform add_platform lock) ||| $nospace(=:/,)
+        remove-platform:
+          - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_platform remove_platform lock) ||| $nospace(=:/,)
+  - name: init
+    description: Generates a Gemfile into the current working directory
+    flags:
+      --gemspec=: Use the specified .gemspec to create the [Gemfile(5)][Gemfile(5)]
+      --gemfile=: Use the specified name for the gemfile instead of Gemfile
+      -h, --help: Print help
+    completion:
+      flag:
+        gemspec:
+          - $files
+        gemfile:
+          - $files
+  - name: gem
+    description: Generate a project skeleton for creating a rubygem
+    flags:
+      --exe: Specify that Bundler should create a binary executable (as exe/GEM_NAME) in the generated rubygem project
+      --bin: Specify that Bundler should create a binary executable (as exe/GEM_NAME) in the generated rubygem project
+      -b: Specify that Bundler should create a binary executable (as exe/GEM_NAME) in the generated rubygem project
+      --no-exe: Do not create a binary (overrides --exe specified in the global config)
+      --coc: Add a CODE_OF_CONDUCT.md file to the root of the generated project
+      --no-coc: Do not create a CODE_OF_CONDUCT.md (overrides --coc specified in the global config)
+      --changelog: Add a CHANGELOG.md file to the root of the generated project
+      --no-changelog: Do not create a CHANGELOG.md (overrides --changelog specified in the global config)
+      --ext=: Add boilerplate for C, Go (currently go-gem-wrapper https://github.com/ruby-go-gem/go-gem-wrapper based) or Rust (currently magnus https://docs.rs/magnus based) extension code to the generated project
+      --no-ext: Do not add extension code (overrides --ext specified in the global config)
+      --git: Initialize a git repo inside your library
+      --github-username=: Fill in GitHub username on README so that you don't have to do it manually
+      --mit: Add an MIT license to a LICENSE.txt file in the root of the generated project
+      --no-mit: Do not create a LICENSE.txt (overrides --mit specified in the global config)
+      -t, --test=: Specify the test framework that Bundler should use when generating the project
+      --no-test: Do not use a test framework (overrides --test specified in the global config)
+      --ci=: Specify the continuous integration service that Bundler should use when generating the project
+      --no-ci: Do not use a continuous integration service (overrides --ci specified in the global config)
+      --linter=: Specify the linter and code formatter that Bundler should add to the project's development dependencies
+      --no-linter: Do not add a linter (overrides --linter specified in the global config)
+      -e, --edit=: Open the resulting GEM_NAME.gemspec in EDIT, or the default editor if not specified
+      --bundle: Run bundle install after creating the gem
+      --no-bundle: Do not run bundle install after creating the gem
+      -h: Print help
+      -help: Print help
+    completion:
+      flag:
+        ext:
+          - c
+          - go
+          - rust
+        test:
+          - minitest
+          - rspec
+          - test-unit
+        ci:
+          - circle
+          - github
+          - gitlab
+        linter:
+          - rubocop
+          - standard
+  - name: platform
+    description: Displays platform compatibility information
+    flags:
+      --ruby: It will display the ruby directive information, so you don't have to parse it from the Gemfile(5)
+      -h, --help: Print help
+  - name: clean
+    description: Cleans up unused gems in your bundler directory
+    flags:
+      --dry-run: Print the changes, but do not clean the unused gems
+      --force: Forces cleaning up unused gems even if Bundler is configured to use globally installed gems
+      -h, --help: Print help
+  - name: pristine
+    description: Restores installed gems to their pristine condition
+    flags:
+      -h, --help: ""
+  - name: doctor
+    description: Checks the bundle for common problems
+    flags:
+      --quiet: Only output warnings and errors
+      --gemfile=: The location of the Gemfile(5) which Bundler should use
+      --ssl: Diagnose common SSL problems when connecting to https://rubygems.org
+      -h, --help: Print help
+    completion:
+      flag:
+        gemfile:
+          - $files
+    commands:
+      - name: diagnose
+        description: Checks your Gemfile and gem environment for common problems
+        flags:
+          --quiet: Only output warnings and errors
+          --gemfile=: The location of the Gemfile(5) which Bundler should use
+          --ssl: Diagnose common SSL problems when connecting to https://rubygems.org
+          -h, --help: Print help
+        completion:
+          flag:
+            gemfile:
+              - $files
+      - name: ssl
+        description: If you've experienced issues related to SSL certificates and/or TLS versions while connecting to https://rubygems.org, this command can help troubleshoot common problems
+        flags:
+          --host=: Perform the diagnostic on HOST
+          --tls-version=: Specify the TLS version when opening the connection to HOST
+          --verify-mode=: Specify the TLS verify mode when opening the connection to HOST
+          -h, --help: Print help
+        completion:
+          flag:
+            tls-version:
+              - "1.1"
+              - "1.2"
+            verify-mode:
+              - CLIENT_ONCE
+              - FAIL_IF_NO_PEER_CERT
+              - NONE
+              - PEER
+  - name: env
+    description: Print information about the environment Bundler is running under
+    flags:
+      -h, --help: ""
+  - name: issue
+    description: Get help reporting Bundler issues
+    flags:
+      -h, --help: ""
+  - name: remove
+    description: Removes gems from the Gemfile
+    flags:
+      -h, --help: ""
+    completion:
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_gem - remove gem) ||| $nospace(=:/,)
+  - name: plugin
+    description: Manage Bundler plugins
+    flags:
+      -h, --help: ""
+    commands:
+      - name: install
+        description: Install the given plugin(s)
+        flags:
+          --source=: Install the plugin gem from a specific source, rather than from globally configured sources
+          --version=: Specify a version of the plugin gem to install via --version
+          --git=: Install the plugin gem from a Git repository
+          --branch=: When you specify --git, you can use --branch to use
+          --ref=: When you specify --git, you can use --ref to specify any tag, or commit hash (revision) to use
+          --path=: Install the plugin gem from a local path
+          -h, --help: Print help
+        completion:
+          flag:
+            path:
+              - $files
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_plugin - plugin::install plugins) ||| $nospace(=:/,)
+      - name: uninstall
+        description: Uninstall the plugin(s) specified in PLUGINS
+        flags:
+          --all: Uninstall all the installed plugins
+          -h, --help: Print help
+        completion:
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash bundle _choice_bundle_plugin - plugin::uninstall plugins) ||| $nospace(=:/,)
+      - name: list
+        description: List the installed plugins and available commands
+        flags:
+          -h, --help: ""
+  - name: version
+    description: Prints Bundler version information
+    flags:
+      -h, --help: ""

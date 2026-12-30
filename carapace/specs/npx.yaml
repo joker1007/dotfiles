@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: npx
+description: Run a command from a local or remote npm package
+parsing: non-interspersed
+flags:
+  --package=*: The package or packages to install for [npm exec](/commands/npm-exec)
+  -c, --call=: Optional companion option for npm exec, npx that allows for
+  -w, --workspace=*: Enable running a command in the context of the configured workspaces of the
+  --workspaces: Set to true to run the command in the context of **all** configured
+  --include-workspace-root: Include the workspace root when workspaces are enabled for a command
+  --allow-scripts=*: Comma-separated list of packages whose install-time lifecycle scripts
+  --strict-allow-scripts: If true, turn the install-script policy from a warning into a hard
+  --dangerously-allow-all-scripts: If true, bypass the allowScripts policy entirely and run every
+  -h, --help: Print help
+  -V, --version: Print version
+completion:
+  flag:
+    package:
+      - $(bash ~/.config/carapace/argc/run.bash npx _choice_package package npx pkg args) ||| $nospace(=:/,)
+    allow-scripts:
+      - $uniquelist(,)
+      - $(bash ~/.config/carapace/argc/run.bash npx _choice_dependency allow_scripts npx pkg args) ||| $nospace(=:/,)
+  positional:
+    - - $(bash ~/.config/carapace/argc/run.bash npx _choice_package - npx pkg args) ||| $nospace(=:/,)
+  positionalany:
+    - $(bash ~/.config/carapace/argc/run.bash npx _choice_package_args - npx pkg args) ||| $nospace(=:/,)

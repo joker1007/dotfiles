@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: socat
+description: Multipurpose relay (SOcket CAT)
+flags:
+  -V: Print version and available feature information to stdout, and exit
+  -h: Print a help text to stdout describing command line options and available address types, and exit
+  -?: Print a help text to stdout describing command line options and available address types, and exit
+  -hh: Like -h, plus a list of the short names of all available address options
+  -hhh: Like -hh, plus a list of all available address option names
+  -d*: Without this option, only fatal, error, and warning messages are printed; applying this option also prints notice messages
+  -d0: With this option, only fatal and error messages are printed; this restores the behaviour of socat up to version 1.7.4
+  -dd: Prints fatal, error, warning, and notice messages
+  -d2: Prints fatal, error, warning, and notice messages
+  -ddd: Prints fatal, error, warning, notice, and info messages
+  -d3: Prints fatal, error, warning, notice, and info messages
+  -dddd: Prints fatal, error, warning, notice, info, and debug messages
+  -d4: Prints fatal, error, warning, notice, info, and debug messages
+  -D: Logs information about file descriptors before starting the transfer phase
+  --experimental: New features that are not well tested or are subject to change in the future must be explicitly enabled using this option
+  -ly?: Writes messages to syslog instead of stderr; severity as defined with -d option
+  -lf=: Writes messages to <logfile> [filename] instead of stderr
+  -ls: Writes messages to stderr (this is the default)
+  -lp=: Overrides the program name printed in error messages and used for constructing environment variable names
+  -lu: Extends the timestamp of error messages to microsecond resolution
+  -lm?: Mixed log mode
+  -lh: Adds hostname to log messages
+  -v: Writes the transferred data not only to their target streams, but also to stderr
+  -x: Writes the transferred data not only to their target streams, but also to stderr
+  -r=: Dumps the raw (binary) data flowing from left to right address to the given file
+  -R=: Dumps the raw (binary) data flowing from right to left address to the given file
+  -b=: Sets the data transfer block <size> [size_t]
+  -s: By default, socat terminates when an error occurred to prevent the process from running when some option could not be applied
+  -S=: Changes the set of signals that are caught by socat just for printing an log message
+  -t=: When one channel has reached EOF (that is not ignored through option (ignoreoef, the write part of the other channel is shut down
+  -T=: 'Total inactivity timeout: when socat is already in the transfer loop and nothing has happened for <timeout> [timeval] seconds (no data arrived, no interrupt occurred...) then it terminates'
+  -u: Uses unidirectional mode
+  -U: Uses unidirectional mode in reverse direction
+  -g: During address option parsing, don’t check if the option is considered useful in the given address environment
+  -L=: If lockfile exists, exits with error
+  -W=: If lockfile exists, waits until it disappears
+  "-4": Use IP version 4 in case the addresses do not implicitly or explicitly specify a version
+  "-6": Use IP version 6 in case the addresses do not implicitly or explicitly specify a version
+  "-0": Do not prefer a particular IP version; this lets passive addresses (LISTEN, RECV, ...) serve both versions on some platforms (not BSD)
+  --statistics: Logs transfer statistics (bytes and blocks counters for both directions) before terminating socat
+  -help: Print help
+  -version: Print version
+completion:
+  flag:
+    ly:
+      - kern
+      - user
+      - mail
+      - daemon
+      - auth
+      - syslog
+      - lpr
+      - news
+      - uucp
+      - cron
+      - authpriv
+      - ftp
+      - local0
+      - local1
+      - local2
+      - local3
+      - local4
+      - local5
+      - local6
+      - local7
+    lf:
+      - $files
+    lm:
+      - kern
+      - user
+      - mail
+      - daemon
+      - auth
+      - syslog
+      - lpr
+      - news
+      - uucp
+      - cron
+      - authpriv
+      - ftp
+      - local0
+      - local1
+      - local2
+      - local3
+      - local4
+      - local5
+      - local6
+      - local7
+    r:
+      - $files
+    R:
+      - $files
+    L:
+      - $files
+    W:
+      - $files
+  positional:
+    - - $(bash ~/.config/carapace/argc/run.bash socat _choice_socat_address - socat address address2) ||| $nospace(=:/,)
+    - - $(bash ~/.config/carapace/argc/run.bash socat _choice_socat_address - socat address address2) ||| $nospace(=:/,)

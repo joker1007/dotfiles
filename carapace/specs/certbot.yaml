@@ -1,0 +1,504 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: certbot
+description: Certbot can obtain and install HTTPS/TLS/SSL certificates
+flags:
+  -h, --help: show this help message and exit
+  -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+  -v, --verbose*: This flag can be used multiple times to incrementally increase the verbosity of output, e.g. -vvv
+  --max-log-backups=: Specifies the maximum number of backup logs that should be kept by Certbot's built in log rotation
+  -n, --non-interactive: Run without ever asking for user input
+  --noninteractive: Run without ever asking for user input
+  --force-interactive: Force Certbot to be interactive even if it detects it's not being run in a terminal
+  -d, --domains=*: Domain names to include
+  --domain=*: Domain names to include
+  --ip-address=*: IP addresses to include
+  --eab-kid=: 'Key Identifier for External Account Binding (default: None)'
+  --eab-hmac-key=: 'HMAC key for External Account Binding (default: None)'
+  --eab-hmac-alg=: 'HMAC algorithm for External Account Binding (default: HS256)'
+  --cert-name=: Certificate name to apply
+  --dry-run: Perform a test run against the Let's Encrypt staging server, obtaining test (invalid) certificates but not saving them to disk
+  --debug-challenges: After setting up challenges, wait for user input before submitting to CA
+  --required-profile=: Request the given profile name from the ACME server
+  --preferred-profile=: Request the given profile name from the ACME server, or fallback to default
+  --preferred-chain=: Set the preferred certificate chain
+  --preferred-challenges=*: A sorted, comma delimited list of the preferred challenge to use during authorization with the most preferred challenge listed first (Eg, "dns" or "http,dns")
+  --issuance-timeout=: This option specifies how long (in seconds) Certbot will wait for the server to issue a certificate
+  --user-agent=: Set a custom user agent string for the client
+  --user-agent-comment=: Add a comment to the default user agent string
+  --keep-until-expiring: If the requested certificate matches an existing certificate, always keep the existing one until it is due for renewal (for the 'run' subcommand this means reinstall the existing certificate)
+  --keep: If the requested certificate matches an existing certificate, always keep the existing one until it is due for renewal (for the 'run' subcommand this means reinstall the existing certificate)
+  --reinstall: If the requested certificate matches an existing certificate, always keep the existing one until it is due for renewal (for the 'run' subcommand this means reinstall the existing certificate)
+  --expand: If an existing certificate is a strict subset of the requested names, always expand and replace it with the additional names
+  --version: show program's version number and exit
+  --force-renewal: If a certificate already exists for the requested domains, renew it now, regardless of whether it is near expiry
+  --renew-by-default: If a certificate already exists for the requested domains, renew it now, regardless of whether it is near expiry
+  --renew-with-new-domains: If a certificate already exists for the requested certificate name but does not match the requested domains, renew it now, regardless of whether it is near expiry
+  --reuse-key: When renewing, use the same private key as the existing certificate
+  --no-reuse-key: When renewing, do not use the same private key as the existing certificate
+  --new-key: When renewing or replacing a certificate, generate a new private key, even if --reuse-key is set on the existing certificate
+  --allow-subset-of-names: When performing domain validation, do not consider it a failure if authorizations can not be obtained for a strict subset of the requested domains
+  --agree-tos: 'Agree to the ACME Subscriber Agreement (default: Ask)'
+  --duplicate: 'Allow making a certificate lineage that duplicates an existing one (both can be renewed in parallel) (default: False)'
+  -q, --quiet: Silence all output except errors
+  --rsa-key-size=: Size of the RSA key
+  --key-type=: Type of generated private key
+  --elliptic-curve=: The SECG elliptic curve name to use
+  --must-staple: Adds the OCSP Must-Staple extension to the certificate
+  --redirect: Automatically redirect all HTTP traffic to HTTPS for the newly authenticated vhost
+  --no-redirect: Do not automatically redirect all HTTP traffic to HTTPS for the newly authenticated vhost
+  --hsts: Add the Strict-Transport-Security header to every HTTP response
+  --uir: 'Add the "Content-Security-Policy: upgrade-insecure-requests" header to every HTTP response'
+  --staple-ocsp: Enables OCSP Stapling
+  --strict-permissions: 'Require that all configuration files are owned by the current user; only needed if your config is somewhere unsafe like /tmp/ (default: False)'
+  --auto-hsts: 'Gradually increasing max-age value for HTTP Strict Transport Security security header (default: False)'
+  --run-deploy-hooks: When performing a test run using --dry-run or reconfigure, run any applicable deploy hooks
+  --test-cert: 'Use the Let''s Encrypt staging server to obtain or revoke test (invalid) certificates; equivalent to --server https://acme-staging-v02.api.letsencrypt.org/directory (default: False)'
+  --staging: 'Use the Let''s Encrypt staging server to obtain or revoke test (invalid) certificates; equivalent to --server https://acme-staging-v02.api.letsencrypt.org/directory (default: False)'
+  --debug: 'Show tracebacks in case of errors (default: False)'
+  --no-verify-ssl: Disable verification of the ACME server's certificate
+  --http-01-port=: Port used in the http-01 challenge
+  --http-01-address=: The address the server listens to during http-01 challenge
+  --https-port=: Port used to serve HTTPS
+  --break-my-certs: 'Be willing to replace or renew valid certificates with invalid (testing/staging) certificates (default: False)'
+  --cert-path=: 'Path to where certificate is saved (with certonly --csr), installed from, or revoked (default: None)'
+  --key-path=: 'Path to private key for certificate installation or revocation (if account key is missing) (default: None)'
+  --fullchain-path=: Accompanying path to a full certificate chain (certificate plus chain)
+  --chain-path=: Accompanying path to a certificate chain
+  --config-dir=: Configuration directory
+  --work-dir=: Working directory
+  --logs-dir=: Logs directory
+  --server=: ACME Directory Resource URI
+  --configurator=: Name of the plugin that is both an authenticator and an installer
+  -a, --authenticator=: Authenticator plugin name
+  -i, --installer=: Installer plugin name (also used to find domains)
+  --apache: 'Obtain and install certificates using Apache (default: False)'
+  --nginx: 'Obtain and install certificates using Nginx (default: False)'
+  --standalone: Obtain certificates using a "standalone" webserver
+  --manual: 'Provide laborious manual instructions for obtaining a certificate (default: False)'
+  --webroot: Obtain certificates by placing files in a webroot directory
+  --dns-cloudflare: Obtain certificates using a DNS TXT record (if you are using Cloudflare for DNS)
+  --dns-digitalocean: Obtain certificates using a DNS TXT record (if you are using DigitalOcean for DNS)
+  --dns-dnsimple: Obtain certificates using a DNS TXT record (if you are using DNSimple for DNS)
+  --dns-dnsmadeeasy: Obtain certificates using a DNS TXT record (if you are using DNS Made Easy for DNS)
+  --dns-gehirn: Obtain certificates using a DNS TXT record (if you are using Gehirn Infrastructure Service for DNS)
+  --dns-google: Obtain certificates using a DNS TXT record (if you are using Google Cloud DNS)
+  --dns-linode: Obtain certificates using a DNS TXT record (if you are using Linode for DNS)
+  --dns-luadns: Obtain certificates using a DNS TXT record (if you are using LuaDNS for DNS)
+  --dns-nsone: Obtain certificates using a DNS TXT record (if you are using NS1 for DNS)
+  --dns-ovh: Obtain certificates using a DNS TXT record (if you are using OVH for DNS)
+  --dns-rfc2136: Obtain certificates using a DNS TXT record (if you are using BIND for DNS)
+  --dns-route53: Obtain certificates using a DNS TXT record (if you are using Route53 for DNS)
+  --dns-sakuracloud: Obtain certificates using a DNS TXT record (if you are using Sakura Cloud for DNS)
+completion:
+  flag:
+    config:
+      - $files
+    cert-name:
+      - $(bash ~/.config/carapace/argc/run.bash certbot _choice_cert_name cert_name certbot) ||| $nospace(=:/,)
+    required-profile:
+      - $files
+    preferred-profile:
+      - $files
+    preferred-challenges:
+      - $uniquelist(,)
+      - http
+      - dns
+      - http-01
+      - dns-01
+    key-type:
+      - rsa
+      - ecdsa
+    cert-path:
+      - $files
+    key-path:
+      - $files
+    fullchain-path:
+      - $files
+    chain-path:
+      - $files
+    config-dir:
+      - $directories
+    work-dir:
+      - $directories
+    logs-dir:
+      - $directories
+    configurator:
+      - $(bash ~/.config/carapace/argc/run.bash certbot _choice_plugin configurator certbot) ||| $nospace(=:/,)
+    authenticator:
+      - $(bash ~/.config/carapace/argc/run.bash certbot _choice_plugin authenticator certbot) ||| $nospace(=:/,)
+    installer:
+      - $(bash ~/.config/carapace/argc/run.bash certbot _choice_plugin installer certbot) ||| $nospace(=:/,)
+commands:
+  - name: run
+    description: Obtain & install a certificate in your current webserver
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      -n, --non-interactive: Run without ever asking for user input
+      --noninteractive: Run without ever asking for user input
+      --force-interactive: Force Certbot to be interactive even if it detects it is not being run in a terminal
+      -d, --domains=*: Domain names to include
+      --domain=*: Domain names to include
+      --eab-kid=: 'Key Identifier for External Account Binding (default: None)'
+      --eab-hmac-key=: 'HMAC key for External Account Binding (default: None)'
+      --eab-hmac-alg=: 'HMAC algorithm for External Account Binding (default: HS256)'
+      --cert-name=: Certificate name to apply
+      --keep-until-expiring: If the requested certificate matches an existing certificate, always keep the existing one until it is due for renewal (for the 'run' subcommand this means reinstall the existing certificate)
+      --keep: If the requested certificate matches an existing certificate, always keep the existing one until it is due for renewal (for the 'run' subcommand this means reinstall the existing certificate)
+      --reinstall: If the requested certificate matches an existing certificate, always keep the existing one until it is due for renewal (for the 'run' subcommand this means reinstall the existing certificate)
+      -q, --quiet: Silence all output except errors
+      --test-cert: 'Use the Let''s Encrypt staging server to obtain or revoke test (invalid) certificates; equivalent to --server https://acme-staging-v02.api.letsencrypt.org/directory (default: False)'
+      --staging: 'Use the Let''s Encrypt staging server to obtain or revoke test (invalid) certificates; equivalent to --server https://acme-staging-v02.api.letsencrypt.org/directory (default: False)'
+      --debug-challenges: After setting up challenges, wait for user input before submitting to CA
+      --required-profile=: Request the given profile name from the ACME server
+      --preferred-profile=: Request the given profile name from the ACME server, or fallback to default
+      --preferred-chain=: Set the preferred certificate chain
+      --issuance-timeout=: This option specifies how long (in seconds) Certbot will wait for the server to issue a certificate
+      --deploy-hook=: Command to be run in a shell once for each successfully issued certificate, including on subsequent renewals
+      --apache: 'Obtain and install certificates using Apache (default: False)'
+      --nginx: 'Obtain and install certificates using Nginx (default: False)'
+    completion:
+      flag:
+        config:
+          - $files
+        cert-name:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_cert_name cert_name run) ||| $nospace(=:/,)
+        required-profile:
+          - $files
+        preferred-profile:
+          - $files
+  - name: certonly
+    description: Obtain or renew a certificate, but do not install it
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      -n, --non-interactive: Run without ever asking for user input
+      --noninteractive: Run without ever asking for user input
+      --force-interactive: Force Certbot to be interactive even if it detects it's not being run in a terminal
+      -d, --domains=*: Domain names to include
+      --domain=*: Domain names to include
+      --ip-address=*: IP addresses to include
+      --eab-kid=: 'Key Identifier for External Account Binding (default: None)'
+      --eab-hmac-key=: 'HMAC key for External Account Binding (default: None)'
+      --eab-hmac-alg=: 'HMAC algorithm for External Account Binding (default: HS256)'
+      --cert-name=: Certificate name to apply
+      --dry-run: Perform a test run against the Let's Encrypt staging server, obtaining test (invalid) certificates but not saving them to disk
+      --run-deploy-hooks: When performing a test run using --dry-run or reconfigure, run any applicable deploy hooks
+      --keep-until-expiring: If the requested certificate matches an existing certificate, always keep the existing one until it is due for renewal (for the 'run' subcommand this means reinstall the existing certificate)
+      --keep: If the requested certificate matches an existing certificate, always keep the existing one until it is due for renewal (for the 'run' subcommand this means reinstall the existing certificate)
+      --reinstall: If the requested certificate matches an existing certificate, always keep the existing one until it is due for renewal (for the 'run' subcommand this means reinstall the existing certificate)
+      --allow-subset-of-names: When performing domain validation, do not consider it a failure if authorizations can not be obtained for a strict subset of the requested domains
+      -q, --quiet: Silence all output except errors
+      --debug-challenges: After setting up challenges, wait for user input before submitting to CA
+      --required-profile=: Request the given profile name from the ACME server
+      --preferred-profile=: Request the given profile name from the ACME server, or fallback to default
+      --preferred-chain=: Set the preferred certificate chain
+      --preferred-challenges=*: A sorted, comma delimited list of the preferred challenge to use during authorization with the most preferred challenge listed first (Eg, "dns" or "http,dns")
+      --issuance-timeout=: This option specifies how long (in seconds) Certbot will wait for the server to issue a certificate
+      --deploy-hook=: Command to be run in a shell once for each successfully issued certificate, including on subsequent renewals
+      --csr=: Path to a Certificate Signing Request (CSR) in DER or PEM format
+      --cert-path=: 'Path to where certificate is saved (with certonly --csr), installed from, or revoked (default: ./cert.pem)'
+      --apache: 'Obtain and install certificates using Apache (default: False)'
+      --nginx: 'Obtain and install certificates using Nginx (default: False)'
+      --standalone: Obtain certificates using a "standalone" webserver
+      --manual: 'Provide laborious manual instructions for obtaining a certificate (default: False)'
+      --webroot: Obtain certificates by placing files in a webroot directory
+      --dns-cloudflare: Obtain certificates using a DNS TXT record (if you are using Cloudflare for DNS)
+      --dns-digitalocean: Obtain certificates using a DNS TXT record (if you are using DigitalOcean for DNS)
+      --dns-dnsimple: Obtain certificates using a DNS TXT record (if you are using DNSimple for DNS)
+      --dns-dnsmadeeasy: Obtain certificates using a DNS TXT record (if you are using DNS Made Easy for DNS)
+      --dns-gehirn: Obtain certificates using a DNS TXT record (if you are using Gehirn Infrastructure Service for DNS)
+      --dns-google: Obtain certificates using a DNS TXT record (if you are using Google Cloud DNS)
+      --dns-linode: Obtain certificates using a DNS TXT record (if you are using Linode for DNS)
+      --dns-luadns: Obtain certificates using a DNS TXT record (if you are using LuaDNS for DNS)
+      --dns-nsone: Obtain certificates using a DNS TXT record (if you are using NS1 for DNS)
+      --dns-ovh: Obtain certificates using a DNS TXT record (if you are using OVH for DNS)
+      --dns-rfc2136: Obtain certificates using a DNS TXT record (if you are using BIND for DNS)
+      --dns-route53: Obtain certificates using a DNS TXT record (if you are using Route53 for DNS)
+      --dns-sakuracloud: Obtain certificates using a DNS TXT record (if you are using Sakura Cloud for DNS)
+    completion:
+      flag:
+        config:
+          - $files
+        cert-name:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_cert_name cert_name certonly) ||| $nospace(=:/,)
+        required-profile:
+          - $files
+        preferred-profile:
+          - $files
+        preferred-challenges:
+          - $uniquelist(,)
+          - http
+          - dns
+          - http-01
+          - dns-01
+        csr:
+          - $files
+        cert-path:
+          - $files
+  - name: renew
+    description: Renew all previously obtained certificates that are near expiry
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      --cert-name=: Certificate name to apply
+      --dry-run: Perform a test run against the Let's Encrypt staging server, obtaining test (invalid) certificates but not saving them to disk
+      --run-deploy-hooks: When performing a test run using --dry-run or reconfigure, run any applicable deploy hooks
+      --force-renewal: If a certificate already exists for the requested domains, renew it now, regardless of whether it is near expiry
+      --renew-by-default: If a certificate already exists for the requested domains, renew it now, regardless of whether it is near expiry
+      --allow-subset-of-names: When performing domain validation, do not consider it a failure if authorizations can not be obtained for a strict subset of the requested domains
+      -q, --quiet: Silence all output except errors
+      --required-profile=: Request the given profile name from the ACME server
+      --preferred-profile=: Request the given profile name from the ACME server, or fallback to default
+      --preferred-chain=: Set the preferred certificate chain
+      --preferred-challenges=*: A sorted, comma delimited list of the preferred challenge to use during authorization with the most preferred challenge listed first (Eg, "dns" or "http,dns")
+      --pre-hook=: Command to be run in a shell before obtaining any certificates
+      --post-hook=: Command to be run in a shell after attempting to obtain/renew certificates
+      --deploy-hook=: Command to be run in a shell once for each successfully issued certificate, including on subsequent renewals
+      --disable-hook-validation: Ordinarily the commands specified for --pre-hook/--post-hook/--deploy-hook will be checked for validity, to see if the programs being run are in the $PATH, so that mistakes can be caught early, even when the hooks aren't being run just yet
+      --no-directory-hooks: Disable running executables found in Certbot's hook directories
+      --disable-renew-updates: Disable automatic updates to your server configuration that would otherwise be done by the selected installer plugin, and triggered when the user executes "certbot renew", regardless of if the certificate is renewed
+      --no-autorenew: Disable auto renewal of certificates
+    completion:
+      flag:
+        config:
+          - $files
+        cert-name:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_cert_name cert_name renew) ||| $nospace(=:/,)
+        required-profile:
+          - $files
+        preferred-profile:
+          - $files
+        preferred-challenges:
+          - $uniquelist(,)
+          - http
+          - dns
+          - http-01
+          - dns-01
+  - name: enhance
+    description: Add security enhancements to your existing configuration
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      -n, --non-interactive: Run without ever asking for user input
+      --noninteractive: Run without ever asking for user input
+      --force-interactive: Force Certbot to be interactive even if it detects it's not being run in a terminal
+      -d, --domains=*: Domain names to include
+      --domain=*: Domain names to include
+      --cert-name=: Certificate name to apply
+      --redirect: Automatically redirect all HTTP traffic to HTTPS for the newly authenticated vhost
+      --hsts: Add the Strict-Transport-Security header to every HTTP response
+      --uir: 'Add the "Content-Security-Policy: upgrade-insecure-requests" header to every HTTP response'
+      --auto-hsts: 'Gradually increasing max-age value for HTTP Strict Transport Security security header (default: False)'
+    completion:
+      flag:
+        config:
+          - $files
+        cert-name:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_cert_name cert_name enhance) ||| $nospace(=:/,)
+  - name: certificates
+    description: Display information about certificates you have from Certbot
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      -d, --domains=*: Domain names to include
+      --domain=*: Domain names to include
+      --ip-address=*: IP addresses to include
+      --cert-name=: Certificate name to apply
+    completion:
+      flag:
+        config:
+          - $files
+        cert-name:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_cert_name cert_name certificates) ||| $nospace(=:/,)
+  - name: revoke
+    description: Revoke a certificate (supply --cert-name or --cert-path)
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      --test-cert: 'Use the Let''s Encrypt staging server to obtain or revoke test (invalid) certificates; equivalent to --server https://acme-staging-v02.api.letsencrypt.org/directory (default: False)'
+      --staging: 'Use the Let''s Encrypt staging server to obtain or revoke test (invalid) certificates; equivalent to --server https://acme-staging-v02.api.letsencrypt.org/directory (default: False)'
+      --reason=: Specify reason for revoking certificate
+      --delete-after-revoke: Delete certificates after revoking them, along with all previous and later versions of those certificates
+      --no-delete-after-revoke: Do not delete certificates after revoking them
+      --cert-path=: 'Path to where certificate is saved (with certonly --csr), installed from, or revoked (default: None)'
+      --cert-name=: ""
+      --key-path=: 'Path to private key for certificate installation or revocation (if account key is missing) (default: None)'
+    completion:
+      flag:
+        config:
+          - $files
+        reason:
+          - unspecified
+          - keycompromise
+          - affiliationchanged
+          - superseded
+          - cessationofoperation
+        cert-path:
+          - $files
+        cert-name:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_cert_name cert_name revoke) ||| $nospace(=:/,)
+        key-path:
+          - $files
+  - name: delete
+    description: Delete a certificate (supply --cert-name)
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      --cert-name=: Certificate name to apply
+    completion:
+      flag:
+        config:
+          - $files
+        cert-name:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_cert_name cert_name delete) ||| $nospace(=:/,)
+  - name: reconfigure
+    description: Update a certificate's configuration (supply --cert-name)
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      --cert-name=: Certificate name to apply
+      --run-deploy-hooks: When performing a test run using --dry-run or reconfigure, run any applicable deploy hooks
+      --pre-hook=: Command to be run in a shell before obtaining any certificates
+      --post-hook=: Command to be run in a shell after attempting to obtain/renew certificates
+      --deploy-hook=: Command to be run in a shell once for each successfully issued certificate, including on subsequent renewals
+      -a, --authenticator=: Authenticator plugin name
+      -i, --installer=: Installer plugin name (also used to find domains)
+      --webroot: Obtain certificates by placing files in a webroot directory
+    completion:
+      flag:
+        config:
+          - $files
+        cert-name:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_cert_name cert_name reconfigure) ||| $nospace(=:/,)
+        authenticator:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_plugin authenticator reconfigure) ||| $nospace(=:/,)
+        installer:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_plugin installer reconfigure) ||| $nospace(=:/,)
+  - name: register
+    description: Create an ACME account
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      --force-interactive: Force Certbot to be interactive even if it detects it's not being run in a terminal
+      --eab-kid=: 'Key Identifier for External Account Binding (default: None)'
+      --eab-hmac-key=: 'HMAC key for External Account Binding (default: None)'
+      --eab-hmac-alg=: 'HMAC algorithm for External Account Binding (default: HS256)'
+      -m, --email=*: Email used for registration and recovery contact
+      --eff-email: 'Share your e-mail address with EFF (default: Ask)'
+      --no-eff-email: 'Don''t share your e-mail address with EFF (default: Ask)'
+    completion:
+      flag:
+        config:
+          - $files
+  - name: unregister
+    description: Deactivate an ACME account
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      -m, --email=*: Email used for registration and recovery contact
+      --account=: 'Account ID to use (default: None)'
+    completion:
+      flag:
+        config:
+          - $files
+  - name: update_account
+    aliases:
+      - update-account
+    description: Update an ACME account
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      -m, --email=*: Email used for registration and recovery contact
+      --eff-email: 'Share your e-mail address with EFF (default: Ask)'
+      --no-eff-email: 'Don''t share your e-mail address with EFF (default: Ask)'
+    completion:
+      flag:
+        config:
+          - $files
+  - name: show_account
+    aliases:
+      - show-account
+    description: Display account details
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      --server=: ACME Directory Resource URI
+    completion:
+      flag:
+        config:
+          - $files
+  - name: install
+    description: Options for modifying how a certificate is deployed
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      --cert-path=: 'Path to where certificate is saved (with certonly --csr), installed from, or revoked (default: None)'
+      --key-path=: 'Path to private key for certificate installation or revocation (if account key is missing) (default: None)'
+      --fullchain-path=: Accompanying path to a full certificate chain (certificate plus chain)
+      --chain-path=: Accompanying path to a certificate chain
+      --apache: 'Obtain and install certificates using Apache (default: False)'
+      --nginx: 'Obtain and install certificates using Nginx (default: False)'
+    completion:
+      flag:
+        config:
+          - $files
+        cert-path:
+          - $files
+        key-path:
+          - $files
+        fullchain-path:
+          - $files
+        chain-path:
+          - $files
+  - name: rollback
+    description: Options for rolling back server configuration changes
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      --checkpoints=: Revert configuration N number of checkpoints
+    completion:
+      flag:
+        config:
+          - $files
+  - name: plugins
+    description: Options for the plugins subcommand
+    flags:
+      -h, --help: show this help message and exit
+      -c, --config=: 'path to config file (default: /etc/letsencrypt/cli.ini and ~/.config/letsencrypt/cli.ini)'
+      --init: Initialize plugins
+      --prepare: Initialize and prepare plugins
+      --authenticators: Limit to authenticator plugins only
+      --installers: Limit to installer plugins only
+      --configurator=: Name of the plugin that is both an authenticator and an installer
+      -a, --authenticator=: Authenticator plugin name
+      -i, --installer=: Installer plugin name (also used to find domains)
+      --apache: 'Obtain and install certificates using Apache (default: False)'
+      --nginx: 'Obtain and install certificates using Nginx (default: False)'
+      --standalone: Obtain certificates using a "standalone" webserver
+      --manual: 'Provide laborious manual instructions for obtaining a certificate (default: False)'
+      --webroot: Obtain certificates by placing files in a webroot directory
+      --dns-cloudflare: Obtain certificates using a DNS TXT record (if you are using Cloudflare for DNS)
+      --dns-digitalocean: Obtain certificates using a DNS TXT record (if you are using DigitalOcean for DNS)
+      --dns-dnsimple: Obtain certificates using a DNS TXT record (if you are using DNSimple for DNS)
+      --dns-dnsmadeeasy: Obtain certificates using a DNS TXT record (if you are using DNS Made Easy for DNS)
+      --dns-gehirn: Obtain certificates using a DNS TXT record (if you are using Gehirn Infrastructure Service for DNS)
+      --dns-google: Obtain certificates using a DNS TXT record (if you are using Google Cloud DNS)
+      --dns-linode: Obtain certificates using a DNS TXT record (if you are using Linode for DNS)
+      --dns-luadns: Obtain certificates using a DNS TXT record (if you are using LuaDNS for DNS)
+      --dns-nsone: Obtain certificates using a DNS TXT record (if you are using NS1 for DNS)
+      --dns-ovh: Obtain certificates using a DNS TXT record (if you are using OVH for DNS)
+      --dns-rfc2136: Obtain certificates using a DNS TXT record (if you are using BIND for DNS)
+      --dns-route53: Obtain certificates using a DNS TXT record (if you are using Route53 for DNS)
+      --dns-sakuracloud: Obtain certificates using a DNS TXT record (if you are using Sakura Cloud for DNS)
+    completion:
+      flag:
+        config:
+          - $files
+        configurator:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_plugin configurator plugins) ||| $nospace(=:/,)
+        authenticator:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_plugin authenticator plugins) ||| $nospace(=:/,)
+        installer:
+          - $(bash ~/.config/carapace/argc/run.bash certbot _choice_plugin installer plugins) ||| $nospace(=:/,)

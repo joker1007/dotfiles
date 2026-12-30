@@ -1,0 +1,922 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: meson
+description: a high productivity build system
+flags:
+  -h, --help: show this help message and exit
+  -V, --version: Print version
+commands:
+  - name: setup
+    description: Configure the project
+    flags:
+      -h, --help: Show help message and exit
+      --prefix=: Installation prefix
+      --bindir=: 'Executable directory (default: bin)'
+      --datadir=: 'Data file directory (default: share)'
+      --includedir=: 'Header file directory (default: include)'
+      --infodir=: 'Info page directory (default: share/info)'
+      --libdir=: 'Library directory (default: lib/x86_64-linux-gnu)'
+      --licensedir=: 'Licenses directory (default: )'
+      --libexecdir=: 'Library executable directory (default: libexec)'
+      --localedir=: 'Locale data directory (default: share/locale)'
+      --localstatedir=: 'Localstate data directory (default: var)'
+      --mandir=: 'Manual page directory (default: share/man)'
+      --sbindir=: 'System executable directory (default: sbin)'
+      --sharedstatedir=: 'Architecture-independent data directory (default: com)'
+      --sysconfdir=: 'Sysconf data directory (default: etc)'
+      --auto-features=: 'Override value of all ''auto'' features (default: auto)'
+      --backend=: 'Backend to use (default: ninja)'
+      --genvslite=: 'Setup multiple buildtype-suffixed ninja-backend build directories, and a [builddir]_vs containing a Visual Studio meta-backend with multiple configurations that calls into them (default: vs2022)'
+      --buildtype=: 'Build type to use (default: debug)'
+      --debug: Enable debug symbols and other information
+      --default-library=: 'Default library type (default: shared)'
+      --default-both-libraries=: 'Default library type for both_libraries (default: shared)'
+      --errorlogs: Whether to print the logs from failing tests
+      --install-umask=: 'Default umask to apply on permissions of installed files (default: 0o22)'
+      --layout=: 'Build directory layout (default: mirror)'
+      --namingscheme=: 'How target file names are formed (default: classic)'
+      --optimization=: 'Optimization level (default: 0)'
+      --prefer-static: Whether to try static linking before shared linking
+      --stdsplit: Split stdout and stderr in test logs
+      --strip: Strip targets on install
+      --unity=: 'Unity build (default: off)'
+      --unity-size=: 'Unity block size (default: 4)'
+      --warnlevel=: 'Compiler warning level to use (default: 1)'
+      --werror: Treat warnings as errors
+      --wrap-mode=: 'Wrap mode (default: default)'
+      --force-fallback-for=: 'Force fallback for those subprojects (default: [])'
+      --vsenv: Activate Visual Studio environment
+      --os2-emxomf: Use OMF format on OS/2
+      --pkgconfig.relocatable: Generate pkgconfig files as relocatable
+      --python.bytecompile=: 'Whether to compile bytecode (default: 0)'
+      --python.install-env=: 'Which python environment to use (default: prefix)'
+      --python.platlibdir=: 'Directory for site-specific, platform-specific files (default: )'
+      --python.purelibdir=: 'Directory for site-specific, non-platform-specific files (default: )'
+      --python.build-config=: 'Config file containing the build details for the target Python installation (default: )'
+      --pkg-config-path=: 'List of additional paths for pkg-config to search (just for host machine, default: [])'
+      --build.pkg-config-path=: 'List of additional paths for pkg-config to search (just for build machine, default: [])'
+      --cmake-prefix-path=: 'List of additional prefixes for cmake to search (just for host machine, default: [])'
+      --build.cmake-prefix-path=: 'List of additional prefixes for cmake to search (just for build machine, default: [])'
+      -D=*: Set the value of an option, can be used several times
+      --native-file=: File containing overrides for native compilation environment
+      --cross-file=: File describing cross compilation environment
+      -v, --version: Show program's version number and exit
+      --fatal-meson-warnings: Make all Meson warnings fatal
+      --reconfigure: Set options and reconfigure the project
+      --wipe: Wipe build directory and reconfigure using previous command line options
+      --clearcache: Clear cached state (e.g. found dependencies)
+    completion:
+      flag:
+        prefix:
+          - $files
+        bindir:
+          - $directories
+        datadir:
+          - $directories
+        includedir:
+          - $directories
+        infodir:
+          - $directories
+        libdir:
+          - $directories
+        licensedir:
+          - $directories
+        libexecdir:
+          - $directories
+        localedir:
+          - $directories
+        localstatedir:
+          - $directories
+        mandir:
+          - $directories
+        sbindir:
+          - $directories
+        sharedstatedir:
+          - $directories
+        sysconfdir:
+          - $directories
+        auto-features:
+          - enabled
+          - disabled
+          - auto
+        backend:
+          - ninja
+          - vs
+          - vs2010
+          - vs2012
+          - vs2013
+          - vs2015
+          - vs2017
+          - vs2019
+          - vs2022
+          - vs2026
+          - xcode
+          - none
+        genvslite:
+          - vs2022
+          - vs2026
+        buildtype:
+          - plain
+          - debug
+          - debugoptimized
+          - release
+          - minsize
+          - custom
+        default-library:
+          - shared
+          - static
+          - both
+        default-both-libraries:
+          - shared
+          - static
+          - auto
+        layout:
+          - mirror
+          - flat
+        namingscheme:
+          - platform
+          - classic
+        optimization:
+          - plain
+          - "0"
+          - g
+          - "1"
+          - "2"
+          - "3"
+          - s
+        unity:
+          - on
+          - off
+          - subprojects
+        warnlevel:
+          - "0"
+          - "1"
+          - "2"
+          - "3"
+          - everything
+        wrap-mode:
+          - default
+          - nofallback
+          - nodownload
+          - forcefallback
+          - nopromote
+        force-fallback-for:
+          - $(bash ~/.config/carapace/argc/run.bash meson _choice_source_subproject force_fallback_for setup builddir sourcedir) ||| $nospace(=:/,)
+        python.install-env:
+          - auto
+          - prefix
+          - system
+          - venv
+        python.platlibdir:
+          - $directories
+        python.purelibdir:
+          - $directories
+        python.build-config:
+          - $files
+        pkg-config-path:
+          - $files
+        build.pkg-config-path:
+          - $files
+        cmake-prefix-path:
+          - $files
+        build.cmake-prefix-path:
+          - $files
+        D:
+          - $(bash ~/.config/carapace/argc/run.bash meson _choice_configure_define D setup builddir sourcedir) ||| $nospace(=:/,)
+        native-file:
+          - $files
+        cross-file:
+          - $files
+      positional:
+        - - $directories
+        - - $directories
+  - name: configure
+    description: Change project options
+    flags:
+      -h, --help: show this help message and exit
+      --prefix=: 'Installation prefix (default:'
+      --bindir=: 'Executable directory (default: bin)'
+      --datadir=: 'Data file directory (default: share)'
+      --includedir=: 'Header file directory (default: include)'
+      --infodir=: 'Info page directory (default: share/info)'
+      --libdir=: 'Library directory (default: lib/x86_64-linux-gnu)'
+      --licensedir=: 'Licenses directory (default: )'
+      --libexecdir=: 'Library executable directory (default: libexec)'
+      --localedir=: 'Locale data directory (default: share/locale)'
+      --localstatedir=: 'Localstate data directory (default: var)'
+      --mandir=: 'Manual page directory (default: share/man)'
+      --sbindir=: 'System executable directory (default: sbin)'
+      --sharedstatedir=: 'Architecture-independent data directory (default: com)'
+      --sysconfdir=: 'Sysconf data directory (default: etc)'
+      --auto-features=: 'Override value of all ''auto'' features (default: auto)'
+      --backend=: 'Backend to use (default: ninja)'
+      --genvslite=: 'Setup multiple buildtype-suffixed ninja-backend build directories, and a [builddir]_vs containing a Visual Studio meta-backend with multiple configurations that calls into them (default: vs2022)'
+      --buildtype=: 'Build type to use (default: debug)'
+      --debug: Enable debug symbols and other information
+      --default-library=: 'Default library type (default: shared)'
+      --default-both-libraries=: 'Default library type for both_libraries (default: shared)'
+      --errorlogs: Whether to print the logs from failing tests
+      --install-umask=: 'Default umask to apply on permissions of installed files (default: 0o22)'
+      --layout=: 'Build directory layout (default: mirror)'
+      --namingscheme=: 'How target file names are formed (default: classic)'
+      --optimization=: 'Optimization level (default: 0)'
+      --prefer-static: Whether to try static linking before shared linking
+      --stdsplit: Split stdout and stderr in test logs
+      --strip: Strip targets on install
+      --unity=: 'Unity build (default: off)'
+      --unity-size=: 'Unity block size (default: 4)'
+      --warnlevel=: 'Compiler warning level to use (default: 1)'
+      --werror: Treat warnings as errors
+      --wrap-mode=: 'Wrap mode (default: default)'
+      --force-fallback-for=: 'Force fallback for those subprojects (default: [])'
+      --vsenv: Activate Visual Studio environment
+      --os2-emxomf: Use OMF format on OS/2
+      --pkgconfig.relocatable: Generate pkgconfig files as relocatable
+      --python.bytecompile=: 'Whether to compile bytecode (default: 0)'
+      --python.install-env=: 'Which python environment to use (default: prefix)'
+      --python.platlibdir=: 'Directory for site-specific, platform-specific files (default: )'
+      --python.purelibdir=: 'Directory for site-specific, non-platform-specific files (default: )'
+      --python.allow-limited-api: Whether to allow use of the Python Limited API
+      --python.build-config=: 'Config file containing the build details for the target Python installation (default: )'
+      --pkg-config-path=: 'List of additional paths for pkg-config to search (just for host machine, default: [])'
+      --build.pkg-config-path=: 'List of additional paths for pkg-config to search (just for build machine, default: [])'
+      --cmake-prefix-path=: 'List of additional prefixes for cmake to search (just for host machine, default: [])'
+      --build.cmake-prefix-path=: 'List of additional prefixes for cmake to search (just for build machine, default: [])'
+      -D=*: Set the value of an option, can be used several times to set multiple options
+      --clearcache: Clear cached state (e.g. found dependencies)
+      --no-pager: Do not redirect output to a pager
+      -U=: Remove a subproject option
+    completion:
+      flag:
+        prefix:
+          - $files
+        bindir:
+          - $directories
+        datadir:
+          - $directories
+        includedir:
+          - $directories
+        infodir:
+          - $directories
+        libdir:
+          - $directories
+        licensedir:
+          - $directories
+        libexecdir:
+          - $directories
+        localedir:
+          - $directories
+        localstatedir:
+          - $directories
+        mandir:
+          - $directories
+        sbindir:
+          - $directories
+        sharedstatedir:
+          - $directories
+        sysconfdir:
+          - $directories
+        auto-features:
+          - enabled
+          - disabled
+          - auto
+        backend:
+          - ninja
+          - vs
+          - vs2010
+          - vs2012
+          - vs2013
+          - vs2015
+          - vs2017
+          - vs2019
+          - vs2022
+          - vs2026
+          - xcode
+          - none
+        genvslite:
+          - vs2022
+          - vs2026
+        buildtype:
+          - plain
+          - debug
+          - debugoptimized
+          - release
+          - minsize
+          - custom
+        default-library:
+          - shared
+          - static
+          - both
+        default-both-libraries:
+          - shared
+          - static
+          - auto
+        layout:
+          - mirror
+          - flat
+        namingscheme:
+          - platform
+          - classic
+        optimization:
+          - plain
+          - "0"
+          - g
+          - "1"
+          - "2"
+          - "3"
+          - s
+        unity:
+          - on
+          - off
+          - subprojects
+        warnlevel:
+          - "0"
+          - "1"
+          - "2"
+          - "3"
+          - everything
+        wrap-mode:
+          - default
+          - nofallback
+          - nodownload
+          - forcefallback
+          - nopromote
+        force-fallback-for:
+          - $(bash ~/.config/carapace/argc/run.bash meson _choice_subproject force_fallback_for configure builddir) ||| $nospace(=:/,)
+        python.install-env:
+          - auto
+          - prefix
+          - system
+          - venv
+        python.platlibdir:
+          - $directories
+        python.purelibdir:
+          - $directories
+        python.build-config:
+          - $files
+        pkg-config-path:
+          - $files
+        build.pkg-config-path:
+          - $files
+        cmake-prefix-path:
+          - $files
+        build.cmake-prefix-path:
+          - $files
+        D:
+          - $(bash ~/.config/carapace/argc/run.bash meson _choice_configure_define D configure builddir) ||| $nospace(=:/,)
+        U:
+          - $(bash ~/.config/carapace/argc/run.bash meson _choice_configure_unset U configure builddir) ||| $nospace(=:/,)
+      positional:
+        - - $directories
+  - name: dist
+    description: Generate release archive
+    flags:
+      -h, --help: show this help message and exit
+      -C=: directory to cd into before running
+      --allow-dirty: Allow even when repository contains uncommitted changes
+      --formats=*: Comma separated list of archive types to create
+      --include-subprojects: Include source code of subprojects that have been used for the build
+      --no-tests: Do not build and test generated packages
+      -j, --num-processes=: How many parallel processes to use (e.g. for compilation and testing)
+    completion:
+      flag:
+        C:
+          - $directories
+        formats:
+          - $uniquelist(,)
+          - xztar
+          - bztar
+          - gztar
+          - zip
+  - name: install
+    description: Install the project
+    flags:
+      -h, --help: show this help message and exit
+      -C=: directory to cd into before running
+      --no-rebuild: Do not rebuild before installing
+      --only-changed: Only overwrite files that are older than the copied file
+      -q, --quiet: Do not print every file that was installed
+      --destdir=: Sets or overrides DESTDIR environment
+      -n, --dry-run: Doesn't actually install, but print logs
+      --skip-subprojects=: Do not install files from given subprojects
+      --tags=: Install only targets having one of the given tags
+      --strip: Strip targets even if strip option was not set during configure
+    completion:
+      flag:
+        C:
+          - $directories
+        destdir:
+          - $directories
+        skip-subprojects:
+          - $(bash ~/.config/carapace/argc/run.bash meson _choice_subproject skip_subprojects install) ||| $nospace(=:/,)
+        tags:
+          - $(bash ~/.config/carapace/argc/run.bash meson _choice_install_tag tags install) ||| $nospace(=:/,)
+  - name: introspect
+    description: Introspect project
+    flags:
+      -h, --help: show this help message and exit
+      --ast: Dump the AST of the meson file
+      --benchmarks: List all benchmarks
+      --buildoptions: List all build options
+      --buildsystem-files: List files that make up the build system
+      --compilers: List used compilers
+      --dependencies: List external dependencies
+      --scan-dependencies: Scan for dependencies used in the meson.build file
+      --installed: List all installed files and directories
+      --install-plan: List all installed files and directories with their details
+      --machines: Information about host, build, and target machines
+      --projectinfo: Information about projects
+      --targets: List top level targets
+      --tests: List all unit tests
+      --backend=: The backend to use for the --buildoptions introspection
+      -a, --all: Print all available information
+      -i, --indent: Enable pretty printed JSON
+      -f, --force-object-output: Always use the new JSON format for multiple entries (for 0 and 1 introspection commands)
+    completion:
+      flag:
+        backend:
+          - ninja
+          - none
+          - vs
+          - vs2010
+          - vs2012
+          - vs2013
+          - vs2015
+          - vs2017
+          - vs2019
+          - vs2022
+          - vs2026
+          - xcode
+      positional:
+        - - $directories
+  - name: init
+    description: Create a new project
+    flags:
+      -h, --help: show this help message and exit
+      -C=: directory to cd into before running
+      -n, --name=: project name
+      -e, --executable=: executable name
+      -d, --deps=*: dependencies, comma-separated
+      -l, --language=: project language
+      -b, --build: build after generation
+      --builddir=: directory for build
+      -f, --force: force overwrite of existing files and directories
+      --type=: project type
+      --version=: project version
+    completion:
+      flag:
+        C:
+          - $directories
+        language:
+          - c
+          - cpp
+          - cs
+          - cuda
+          - d
+          - fortran
+          - java
+          - objc
+          - objcpp
+          - rust
+          - vala
+        builddir:
+          - $directories
+        type:
+          - executable
+          - library
+      positionalany:
+        - $files
+  - name: test
+    description: Run tests
+    flags:
+      -h, --help: show this help message and exit
+      -k, --maxfail=: Number of failing tests before aborting the test run
+      --repeat=: Number of times to run the tests
+      --no-rebuild: Do not rebuild before running tests
+      --gdb: Run test under gdb
+      --gdb-path=: 'Path to the gdb binary (default: gdb)'
+      -i, --interactive: Run tests with interactive input/output
+      --list: List available tests
+      --wrapper=: wrapper to run tests with (e.g. Valgrind)
+      -C=: directory to cd into before running
+      --suite=: Only run tests belonging to the given suite
+      --no-suite=: Do not run tests belonging to the given suite
+      --exclude=: Exclude tests with the given name
+      --no-stdsplit: Do not split stderr and stdout in test logs
+      --print-errorlogs: Whether to print failing tests' logs
+      --benchmark: Run benchmarks instead of tests
+      --logbase=: Base name for log file
+      -j, --num-processes=: How many parallel processes to use
+      -v, --verbose: Do not redirect stdout and stderr
+      -q, --quiet: Produce less output to the terminal
+      -t, --timeout-multiplier=: Define a multiplier for test timeout, for example when running tests in particular conditions they might take more time to execute
+      --setup=: Which test setup to use
+      --test-args=: Arguments to pass to the specified test(s) or all tests
+      --max-lines=: Maximum number of lines to show from a long test log
+      --slice=: Split tests into NUM_SLICES slices and execute slice SLICE
+    completion:
+      flag:
+        gdb-path:
+          - $files
+        wrapper:
+          - $(bash ~/.config/carapace/argc/run.bash meson _choice_command wrapper test_ args) ||| $nospace(=:/,)
+        C:
+          - $directories
+        suite:
+          - $(bash ~/.config/carapace/argc/run.bash meson _choice_test_suite suite test_ args) ||| $nospace(=:/,)
+        no-suite:
+          - $(bash ~/.config/carapace/argc/run.bash meson _choice_test_suite no_suite test_ args) ||| $nospace(=:/,)
+        exclude:
+          - $(bash ~/.config/carapace/argc/run.bash meson _choice_test_name exclude test_ args) ||| $nospace(=:/,)
+        logbase:
+          - $files
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash meson _choice_test_name - test_ args) ||| $nospace(=:/,)
+  - name: wrap
+    description: Wrap tools
+    flags:
+      -h, --help: show this help message and exit
+    commands:
+      - name: list
+        description: show all available projects
+        flags:
+          -h, --help: show this help message and exit
+          --allow-insecure: Allow insecure server connections
+      - name: search
+        description: search the db by name
+        flags:
+          -h, --help: show this help message and exit
+          --allow-insecure: Allow insecure server connections
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash meson _choice_wrap_project - wrap::search name) ||| $nospace(=:/,)
+      - name: install
+        description: install the specified project
+        flags:
+          -h, --help: show this help message and exit
+          --allow-insecure: Allow insecure server connections
+        completion:
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash meson _choice_wrap_project - wrap::install name) ||| $nospace(=:/,)
+      - name: update
+        description: Update wrap files from WrapDB (Since 0.63.0)
+        flags:
+          -h, --help: show this help message and exit
+          --force: Update wraps that does not seems to come from WrapDB
+          --sourcedir=: Path to source directory
+          --types=*: Comma-separated list of subproject types
+          -j, --num-processes=: How many parallel processes to use (Since 0.59.0)
+          --allow-insecure: Allow insecure server connections
+        completion:
+          flag:
+            sourcedir:
+              - $directories
+            types:
+              - $uniquelist(,)
+              - file
+              - git
+              - hg
+              - svn
+              - redirect
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash meson _choice_source_subproject - wrap::update pattern) ||| $nospace(=:/,)
+      - name: info
+        description: show available versions of a project
+        flags:
+          -h, --help: show this help message and exit
+          --allow-insecure: Allow insecure server connections
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash meson _choice_wrap_project - wrap::info name) ||| $nospace(=:/,)
+      - name: status
+        description: show installed and available versions of your projects
+        flags:
+          -h, --help: show this help message and exit
+          --allow-insecure: Allow insecure server connections
+      - name: promote
+        description: bring a subsubproject up to the master project
+        flags:
+          -h, --help: ""
+        completion:
+          positional:
+            - - $files
+      - name: update-db
+        description: Update list of projects available in WrapDB (Since 0.61.0)
+        flags:
+          -h, --help: show this help message and exit
+          --allow-insecure: Allow insecure server connections
+  - name: subprojects
+    description: Manage subprojects
+    flags:
+      -h, --help: show this help message and exit
+    commands:
+      - name: update
+        description: Update all subprojects from wrap files
+        flags:
+          -h, --help: show this help message and exit
+          --rebase: Rebase your branch on top of wrap's revision
+          --reset: Checkout wrap's revision and hard reset to that commit
+          --sourcedir=: Path to source directory
+          --types=*: Comma-separated list of subproject types
+          -j, --num-processes=: How many parallel processes to use
+          --allow-insecure: Allow insecure server connections
+        completion:
+          flag:
+            sourcedir:
+              - $directories
+            types:
+              - $uniquelist(,)
+              - file
+              - git
+              - hg
+              - svn
+              - redirect
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash meson _choice_source_subproject - subprojects::update pattern) ||| $nospace(=:/,)
+      - name: checkout
+        description: Checkout a branch (git only)
+        flags:
+          -h, --help: show this help message and exit
+          -b: Create a new branch
+          --sourcedir=: Path to source directory
+          --types=*: Comma-separated list of subproject types
+          -j, --num-processes=: How many parallel processes to use (Since 0.59.0)
+          --allow-insecure: Allow insecure server connections
+        completion:
+          flag:
+            sourcedir:
+              - $directories
+            types:
+              - $uniquelist(,)
+              - file
+              - git
+              - hg
+              - svn
+              - redirect
+          positional:
+            - []
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash meson _choice_source_subproject - subprojects::checkout branch_name pattern) ||| $nospace(=:/,)
+      - name: download
+        description: Ensure subprojects are fetched, even if not in use
+        flags:
+          -h, --help: Show this help message and exit
+          --sourcedir=: Path to source directory
+          --types=*: Comma-separated list of subproject types
+          -j, --num-processes=: How many parallel processes to use (Since 0.59.0)
+          --allow-insecure: Allow insecure server connections
+        completion:
+          flag:
+            sourcedir:
+              - $directories
+            types:
+              - $uniquelist(,)
+              - file
+              - git
+              - hg
+              - svn
+              - redirect
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash meson _choice_source_subproject - subprojects::download pattern) ||| $nospace(=:/,)
+      - name: foreach
+        description: Execute a command in each subproject directory
+        parsing: non-interspersed
+        flags:
+          -h, --help: show this help message and exit
+          --sourcedir=: Path to source directory
+          --types=*: Comma-separated list of subproject types
+          -j, --num-processes=: How many parallel processes to use (Since 0.59.0)
+          --allow-insecure: Allow insecure server connections
+          --filter=: 'Patterns of subprojects to operate on (default: all)'
+        completion:
+          flag:
+            sourcedir:
+              - $directories
+            types:
+              - $uniquelist(,)
+              - file
+              - git
+              - hg
+              - svn
+              - redirect
+            filter:
+              - $(bash ~/.config/carapace/argc/run.bash meson _choice_source_subproject filter subprojects::foreach command) ||| $nospace(=:/,)
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash meson _choice_command_args - subprojects::foreach command) ||| $nospace(=:/,)
+      - name: purge
+        description: Remove all wrap-based subproject artifacts
+        flags:
+          -h, --help: Show this help message and exit
+          --sourcedir=: Path to source directory
+          --types=*: Comma-separated list of subproject types
+          -j, --num-processes=: How many parallel processes to use (Since 0.59.0)
+          --allow-insecure: Allow insecure server connections
+          --include-cache: Remove the package cache as well
+          --confirm: Confirm the removal of subproject artifacts
+        completion:
+          flag:
+            sourcedir:
+              - $directories
+            types:
+              - $uniquelist(,)
+              - file
+              - git
+              - hg
+              - svn
+              - redirect
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash meson _choice_source_subproject - subprojects::purge pattern) ||| $nospace(=:/,)
+      - name: packagefiles
+        description: Manage the packagefiles overlay
+        flags:
+          -h, --help: show this help message and exit
+          --sourcedir=: Path to source directory
+          --types=*: Comma-separated list of subproject types
+          -j, --num-processes=: How many parallel processes to use (Since 0.59.0)
+          --allow-insecure: Allow insecure server connections
+          --apply: Apply packagefiles to the subproject
+          --save: Save packagefiles from the subproject
+        completion:
+          flag:
+            sourcedir:
+              - $directories
+            types:
+              - $uniquelist(,)
+              - file
+              - git
+              - hg
+              - svn
+              - redirect
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash meson _choice_source_subproject - subprojects::packagefiles pattern) ||| $nospace(=:/,)
+  - name: rewrite
+    description: Modify the project definition
+    flags:
+      -h, --help: Show this help message and exit
+      -s, --sourcedir=: Path to source directory
+      -V, --verbose: Enable verbose output
+      -S, --skip-errors: Skip errors instead of aborting
+    completion:
+      flag:
+        sourcedir:
+          - $directories
+    commands:
+      - name: target
+        aliases:
+          - tgt
+        description: Modify a target
+        flags:
+          -h, --help: show this help message and exit
+          -s, --subdir=: Subdirectory of the new target (only for the "add_target" action)
+          --type=: Type of the target to add (only for the "add_target" action)
+        completion:
+          flag:
+            subdir:
+              - $directories
+            type:
+              - both_libraries
+              - executable
+              - jar
+              - library
+              - shared_library
+              - shared_module
+              - static_library
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash meson _choice_rewrite_target - rewrite::target target action sources) ||| $nospace(=:/,)
+            - - add
+              - rm
+              - add_target
+              - rm_target
+              - add_extra_files
+              - rm_extra_files
+              - info
+      - name: kwargs
+        description: Modify keyword arguments
+        flags:
+          -h, --help: show this help message and exit
+        completion:
+          positional:
+            - - set
+              - delete
+              - add
+              - remove
+              - remove_regex
+              - info
+            - - dependency
+              - target
+              - project
+            - - $(bash ~/.config/carapace/argc/run.bash meson _choice_rewrite_id - rewrite::kwargs action function_type id kwargs) ||| $nospace(=:/,)
+      - name: default-options
+        aliases:
+          - def
+        description: Modify the project default options
+        flags:
+          -h, --help: ""
+        completion:
+          positional:
+            - - set
+              - delete
+      - name: command
+        aliases:
+          - cmd
+        description: Execute a JSON array of commands
+        flags:
+          -h, --help: show this help message and exit
+  - name: compile
+    description: Build the project
+    flags:
+      -h, --help: Show this help message and exit
+      --clean: Clean the build directory
+      -C=: directory to cd into before running
+      -j, --jobs=: The number of worker jobs to run (if supported)
+      -l, --load-average=: The system load average to try to maintain (if supported)
+      -v, --verbose: Show more verbose output
+      --ninja-args=: Arguments to pass to ninja (applied only on ninja backend)
+      --vs-args=: Arguments to pass to msbuild (applied only on vs backend)
+      --xcode-args=: Arguments to pass to xcodebuild (applied only on xcode backend)
+    completion:
+      flag:
+        C:
+          - $directories
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash meson _choice_compile_target - compile target) ||| $nospace(=:/,)
+  - name: devenv
+    description: Run commands in developer environment
+    parsing: non-interspersed
+    flags:
+      -h, --help: show this help message and exit
+      -C=: Path to build directory
+      -w, --workdir=: 'Directory to cd into before running (default: builddir, Since 1.0.0)'
+      --dump?: Only print required environment (Since 0.62.0) Takes an optional file path (Since 1.1.0)
+      --dump-format=: Format used with --dump (Since 1.1.0)
+    completion:
+      flag:
+        C:
+          - $directories
+        workdir:
+          - $directories
+        dump:
+          - $files
+        dump-format:
+          - sh
+          - export
+          - vscode
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash meson _choice_command_args - devenv command) ||| $nospace(=:/,)
+  - name: env2mfile
+    description: Convert current environment to a cross or native file
+    flags:
+      -h, --help: show this help and exit
+      --cross: Generate a cross compilation file
+      --native: Generate a native compilation file
+      --android: Generate cross files for Android toolchains
+      --debarch=: The dpkg architecture to generate
+      --gccsuffix=: A particular gcc version suffix if necessary
+      -o=: The output file or directory (for Android)
+      --use-for-build: Use _FOR_BUILD envvars
+      --system=: Define system for cross compilation
+      --subsystem=: Define subsystem for cross compilation
+      --kernel=: Define kernel for cross compilation
+      --cpu=: Define cpu for cross compilation
+      --cpu-family=: Define cpu family for cross compilation
+      --endian=: Define endianness for cross compilation
+    completion:
+      flag:
+        o:
+          - $files
+        endian:
+          - big
+          - little
+  - name: reprotest
+    description: Test if project builds reproducibly
+    flags:
+      -h, --help: show this help message and exit
+      --intermediaries: Check intermediate files
+    completion:
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash meson _choice_reprotest_mesonargs - reprotest mesonargs) ||| $nospace(=:/,)
+  - name: format
+    aliases:
+      - fmt
+    description: Format meson source file
+    flags:
+      -h, --help: show this help message and exit
+      -q, --check-only: silently exit with 1 if files would be modified by meson format
+      -d, --check-diff: exit with 1 and show diff if files would be modified by meson format
+      -i, --inplace: format files in-place
+      -r, --recursive: recurse subdirs (requires --check-only, --check-diff or --inplace option)
+      -s, --subprojects: recurse subprojects (requires --recursive)
+      -c, --configuration=: read configuration from meson.format
+      -e, --editor-config: try to read configuration from .editorconfig
+      -o, --output=: output file (implies having exactly one input)
+      --source-file-path=: path to use, when reading from stdin
+    completion:
+      flag:
+        configuration:
+          - $files
+        output:
+          - $files
+        source-file-path:
+          - $files
+      positionalany:
+        - $files

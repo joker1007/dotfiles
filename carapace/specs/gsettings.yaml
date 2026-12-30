@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: gsettings
+description: GSettings configuration tool
+flags:
+  --version: ""
+  --schemadir=: ""
+  -h, --help: ""
+completion:
+  flag:
+    schemadir:
+      - $directories
+commands:
+  - name: list-schemas
+    description: List the installed (non-relocatable) schemas
+    flags:
+      --schemadir=: A directory to search for additional schemas
+      --print-paths: ""
+      -h, --help: Print help
+    completion:
+      flag:
+        schemadir:
+          - $directories
+  - name: list-relocatable-schemas
+    description: List the installed relocatable schemas
+    flags:
+      --schemadir=: A directory to search for additional schemas
+      -h, --help: Print help
+    completion:
+      flag:
+        schemadir:
+          - $directories
+  - name: list-keys
+    description: List the keys in SCHEMA
+    flags:
+      --schemadir=: A directory to search for additional schemas
+      -h, --help: Print help
+    completion:
+      flag:
+        schemadir:
+          - $directories
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_schema - list-keys schema) ||| $nospace(=:/,)
+  - name: list-children
+    description: List children of a schema
+    flags:
+      -h, --help: ""
+    completion:
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_schema - list-children schema) ||| $nospace(=:/,)
+  - name: list-recursively
+    description: List keys and values, recursively
+    flags:
+      --schemadir=: A directory to search for additional schemas
+      -h, --help: Print help
+    completion:
+      flag:
+        schemadir:
+          - $directories
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_schema - list-recursively schema) ||| $nospace(=:/,)
+  - name: range
+    description: Query the range of valid values for KEY
+    flags:
+      --schemadir=: A directory to search for additional schemas
+      -h, --help: Print help
+    completion:
+      flag:
+        schemadir:
+          - $directories
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_schema - range schema key) ||| $nospace(=:/,)
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_key - range schema key) ||| $nospace(=:/,)
+  - name: describe
+    description: Query the description for KEY
+    flags:
+      --schemadir=: A directory to search for additional schemas
+      -h, --help: Print help
+    completion:
+      flag:
+        schemadir:
+          - $directories
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_schema - describe schema key) ||| $nospace(=:/,)
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_key - describe schema key) ||| $nospace(=:/,)
+  - name: get
+    description: Get the value of a key
+    flags:
+      --schemadir=: A directory to search for additional schemas
+      -h, --help: Print help
+    completion:
+      flag:
+        schemadir:
+          - $directories
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_schema - get schema key) ||| $nospace(=:/,)
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_key - get schema key) ||| $nospace(=:/,)
+  - name: set
+    description: Set the value of KEY to VALUE
+    flags:
+      --schemadir=: A directory to search for additional schemas
+      -h, --help: Print help
+    completion:
+      flag:
+        schemadir:
+          - $directories
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_schema - set_ schema key value) ||| $nospace(=:/,)
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_key - set_ schema key value) ||| $nospace(=:/,)
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_value - set_ schema key value) ||| $nospace(=:/,)
+  - name: reset
+    description: Reset KEY to its default value
+    flags:
+      --schemadir=: A directory to search for additional schemas
+      -h, --help: Print help
+    completion:
+      flag:
+        schemadir:
+          - $directories
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_schema - reset schema key) ||| $nospace(=:/,)
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_key - reset schema key) ||| $nospace(=:/,)
+  - name: reset-recursively
+    description: Reset all keys in SCHEMA to their defaults
+    flags:
+      --schemadir=: A directory to search for additional schemas
+      -h, --help: Print help
+    completion:
+      flag:
+        schemadir:
+          - $directories
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_schema - reset-recursively schema) ||| $nospace(=:/,)
+  - name: writable
+    description: Check if KEY is writable
+    flags:
+      --schemadir=: A directory to search for additional schemas
+      -h, --help: Print help
+    completion:
+      flag:
+        schemadir:
+          - $directories
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_schema - writable schema key) ||| $nospace(=:/,)
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_key - writable schema key) ||| $nospace(=:/,)
+  - name: monitor
+    description: Watch for changes
+    flags:
+      --schemadir=: A directory to search for additional schemas
+      -h, --help: Print help
+    completion:
+      flag:
+        schemadir:
+          - $directories
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_schema - monitor schema key) ||| $nospace(=:/,)
+        - - $(bash ~/.config/carapace/argc/run.bash gsettings _choice_key - monitor schema key) ||| $nospace(=:/,)

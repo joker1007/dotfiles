@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: pnx
+description: Run a package in a temporary environment
+parsing: non-interspersed
+flags:
+  -v, --version: Print the pnpm version
+  --package=*: The package to install before running the command
+  --allow-build=*: Package names allowed to run lifecycle (build) scripts during the dlx install
+  -c, --shell-mode: Run the command inside of a shell
+  --cpu=*: CPU architectures whose platform-tagged optional dependencies the dlx install should keep
+  --os=: Operating systems whose platform-tagged optional dependencies the dlx install should keep
+  --libc=: libc families whose platform-tagged optional dependencies the dlx install should keep
+  -y, --yes: Automatically answer yes to prompts
+  --env-file=*: Load environment variables from a dotenv-style file before running
+  -C, --dir=: Set working directory
+  --store-dir=: Directory in which the package store is created
+  --state-dir=: Directory in which pnpm persists machine-local state
+  --npmrc-auth-file=: Path to an .npmrc to read auth settings from, overriding the default ~/.npmrc
+  --userconfig=: Path to an .npmrc to read auth settings from, overriding the default ~/.npmrc
+  --ignore-workspace: Run as if the project were standalone, ignoring any pnpm-workspace.yaml above it
+  --workspace-packages=*: Glob patterns selecting the workspace's projects, overriding the packages field of pnpm-workspace.yaml
+  --registry=: Base URL of the npm registry to resolve and fetch packages from
+  --https-proxy=: Proxy for HTTPS registry and tarball requests
+  --http-proxy=: Proxy for HTTP registry and tarball requests
+  --no-proxy=: Hosts that bypass configured proxies
+  --color?: Force colored output
+  --reporter=: Reporter output format
+  --loglevel=: What level of logs to print
+  --no-progress: Disable dependency and download progress output
+  --stream: Stream a recursive command's script output as it arrives, one prefixed line at a time
+  --aggregate-output: Hold each script's streamed output until the script exits, then print it as one block
+  --use-stderr: Divert the reporter's output to stderr, leaving stdout for the command's own result
+  -r, --recursive: Run the command for every project in the workspace instead of only the project in --dir
+  -F, --filter=*: Select which workspace projects to run on
+  --filter-prod=: Like --filter, but follow only production dependencies when selecting projects
+  -w, --workspace-root: Run the command on the root workspace project
+  --fail-if-no-match: Exit with code 1 when the --filter / --filter-prod selectors match no workspace project
+  --no-fail-if-no-match: 'Let a command run over an empty selection, overriding a failIfNoMatch: true setting'
+  --include-workspace-root: Also run a recursive command on the root workspace project, which run / exec / add / test otherwise leave out
+  --no-include-workspace-root: 'Leave the root workspace project out of a recursive command, overriding an includeWorkspaceRoot: true setting'
+  --test-pattern=: Glob patterns naming test files, used by the [since] --filter selector to decide which changes count
+  --changed-files-ignore-pattern=: Glob patterns of changed files that the [since] --filter selector should ignore
+  --sort: Keep recursive workspace projects sorted topologically
+  --no-sort: Run recursive workspace projects in workspace order
+  --reverse: Process recursive workspace projects in reverse order
+  --workspace-concurrency=: Maximum number of workspace projects to process in parallel, or Infinity for no limit
+  --parallel: Run scripts in every selected workspace project concurrently, disregarding topological sorting
+  -h, --help: Print help (see a summary with '-h')
+completion:
+  flag:
+    package:
+      - $(bash ~/.config/carapace/argc/run.bash pnx _choice_exec package pnx command args) ||| $nospace(=:/,)
+    libc:
+      - glibc
+      - musl
+    env-file:
+      - $files
+    dir:
+      - $directories
+    store-dir:
+      - $directories
+    state-dir:
+      - $directories
+    npmrc-auth-file:
+      - $files
+    userconfig:
+      - $files
+    reporter:
+      - "default\tRich visual output: a progress line, a packages diff, lifecycle output, and a Done in ... summary"
+      - "append-only\tLike default but forces the append-only rendering even on a TTY — one line per update, no cursor movement"
+      - "ndjson\tNewline-delimited JSON on stderr"
+      - "silent\tNo progress output"
+    loglevel:
+      - silent
+      - error
+      - warn
+      - info
+      - debug
+    filter:
+      - $(bash ~/.config/carapace/argc/run.bash pnx _choice_workspace filter pnx command args) ||| $nospace(=:/,)
+    filter-prod:
+      - $(bash ~/.config/carapace/argc/run.bash pnx _choice_workspace filter_prod pnx command args) ||| $nospace(=:/,)
+    changed-files-ignore-pattern:
+      - $files
+  positional:
+    - - $(bash ~/.config/carapace/argc/run.bash pnx _choice_exec - pnx command args) ||| $nospace(=:/,)
+  positionalany:
+    - $(bash ~/.config/carapace/argc/run.bash pnx _choice_exec_args - pnx command args) ||| $nospace(=:/,)

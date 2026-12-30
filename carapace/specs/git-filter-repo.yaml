@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: git-filter-repo
+description: Rewrite (or analyze) repository history
+flags:
+  --analyze: Analyze repository history and create a report that may be useful in determining what to filter in a subsequent run
+  --report-dir=: Directory to write report, defaults to GIT_DIR/filter_repo/analysis,refuses to run if exists, --force delete existing dir first
+  --invert-paths: Invert the selection of files from the specified --path-{match,glob,regex} options below, i.e. only select files matching none of those options
+  --path-match=*: Exact paths (files or directories) to include in filtered history
+  --path=*: Exact paths (files or directories) to include in filtered history
+  --path-glob=*: Glob of paths to include in filtered history
+  --path-regex=*: Regex of paths to include in filtered history
+  --use-base-name: Match on file base name instead of full path from the top of the repo
+  --path-rename=*: Path to rename; if filename or directory matches OLD_NAME rename to NEW_NAME
+  --path-rename-match=*: Path to rename; if filename or directory matches OLD_NAME rename to NEW_NAME
+  --paths-from-file=: Specify several path filtering and renaming directives, one per line
+  --subdirectory-filter=: Only look at history that touches the given subdirectory and treat that directory as the project root
+  --to-subdirectory-filter=: Treat the project root as if it were under DIRECTORY
+  --replace-text=: A file with expressions that, if found, will be replaced
+  --strip-blobs-bigger-than=: Strip blobs (files) bigger than specified size (e.g. '5M', '2G', etc)
+  --strip-blobs-with-ids=: Read git object ids from each line of the given file, and strip all of them from history
+  --tag-rename=:
+    description: Rename tags starting with OLD to start with NEW
+    nargs: 2
+  --replace-message=: A file with expressions that, if found in commit or tag messages, will be replaced
+  --preserve-commit-hashes: By default, since commits are rewritten and thus gain new hashes, references to old commit hashes in commit messages are replaced with new commit hashes (abbreviated to the same length as the old reference)
+  --preserve-commit-encoding: Do not reencode commit messages into UTF-8
+  --mailmap=: Use specified mailmap file (see git-shortlog(1) for details on the format) when rewriting author, committer, and tagger names and emails
+  --use-mailmap: 'Same as: ''--mailmap .mailmap'''
+  --replace-refs=: How to handle replace refs (see git-replace(1))
+  --prune-empty=: Whether to prune empty commits
+  --prune-degenerate=: Since merge commits are needed for history topology, they are typically exempt from pruning
+  --no-ff: Even if the first parent is or becomes an ancestor of another parent, do not prune it
+  --filename-callback=: Python code body for processing filenames; see CALLBACKS sections below
+  --file-info-callback=: Python code body for processing file and metadata; see CALLBACKS sections below
+  --message-callback=: Python code body for processing messages (both commit messages and tag messages); see CALLBACKS section below
+  --name-callback=: Python code body for processing names of people; see CALLBACKS section below
+  --email-callback=: Python code body for processing emails addresses; see CALLBACKS section below
+  --refname-callback=: Python code body for processing refnames; see CALLBACKS section below
+  --blob-callback=: Python code body for processing blob objects; see CALLBACKS section below
+  --commit-callback=: Python code body for processing commit objects; see CALLBACKS section below
+  --tag-callback=: Python code body for processing tag objects
+  --reset-callback=: Python code body for processing reset objects; see CALLBACKS section below
+  --sensitive-data-removal: This rewrite is intended to remove sensitive data from a repository
+  --sdr: This rewrite is intended to remove sensitive data from a repository
+  --no-fetch: By default, --sensitive-data-removal will trigger a mirror-like fetch of all refs from origin, discarding local changes, but ensuring that _all_ fetchable refs that hold on to the sensitve data are rewritten
+  --source=: Git repository to read from
+  --target=: Git repository to overwrite with filtered history
+  --date-order: Processes commits in commit timestamp order
+  -h, --help: Show this help message and exit
+  --version: Display filter-repo's version and exit
+  --proceed: Avoid triggering the no-arguments-specified check
+  -f, --force: Rewrite repository history even if the current repo does not look like a fresh clone
+  --partial: Do a partial history rewrite, resulting in the mixture of old and new history
+  --no-gc: Do not run 'git gc' after filtering
+  --refs=:
+    description: Limit history rewriting to the specified refs
+    nargs: -1
+  --dry-run: Do not change the repository
+  --debug: Print additional information about operations being performed and commands being run
+  --stdin: Instead of running git fast-export and filtering its output, filter the fast-export stream from stdin
+  --quiet: Pass --quiet to other git commands called
+completion:
+  flag:
+    report-dir:
+      - $files
+    path-match:
+      - $files
+    path:
+      - $files
+    paths-from-file:
+      - $files
+    subdirectory-filter:
+      - $directories
+    to-subdirectory-filter:
+      - $directories
+    replace-text:
+      - $files
+    strip-blobs-with-ids:
+      - $files
+    replace-message:
+      - $files
+    mailmap:
+      - $files
+    replace-refs:
+      - delete-no-add
+      - delete-and-add
+      - update-no-add
+      - update-or-add
+      - update-and-add
+      - old-default
+    prune-empty:
+      - always
+      - auto
+      - never
+    prune-degenerate:
+      - always
+      - auto
+      - never
+    filename-callback:
+      - $files
+    file-info-callback:
+      - $files
+    message-callback:
+      - $files
+    name-callback:
+      - $files
+    email-callback:
+      - $files
+    refname-callback:
+      - $files
+    blob-callback:
+      - $files
+    commit-callback:
+      - $files
+    tag-callback:
+      - $files
+    reset-callback:
+      - $files
+    refs:
+      - $(bash ~/.config/carapace/argc/run.bash git-filter-repo _choice_refs refs git-filter-repo) ||| $nospace(=:/,)

@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: protoc
+description: 'Parse PROTO_FILES and generate output based on the options given:'
+flags:
+  -I, --proto_path=*: Specify the directory in which to search for imports
+  --version: Show version info and exit
+  -h, --help: Show this text and exit
+  --encode=: Read a text-format message of the given type from standard input and write it in binary to standard output
+  --deterministic_output: When using --encode, ensure map fields are deterministically ordered
+  --unsafe_allow_out_dir_escape: Allow output files to use ".." to escape the output directory
+  --decode=: Read a binary message of the given type from standard input and write it in text format to standard output
+  --decode_raw: Read an arbitrary protocol message from standard input and write the raw tag/value pairs in text format to standard output
+  --descriptor_set_in=: Specifies a delimited list of FILES each containing a FileDescriptorSet (a protocol buffer defined in descriptor.proto)
+  -o, --descriptor_set_out=: Writes a FileDescriptorSet (a protocol buffer, defined in descriptor.proto) containing all of the input files to FILE
+  --include_imports: When using --descriptor_set_out, also include all dependencies of the input files in the set, so that the set is self-contained
+  --include_source_info: When using --descriptor_set_out, do not strip SourceCodeInfo from the FileDescriptorProto
+  --retain_options: When using --descriptor_set_out, do not strip any options from the FileDescriptorProto
+  --dependency_out=: Write a dependency output file in the format expected by make
+  --error_format=: Set the format in which to print errors
+  --fatal_warnings: Make warnings be fatal (similar to -Werr in gcc)
+  --print_free_field_numbers: Print the free field numbers of the messages defined in the given proto files
+  --enable_codegen_trace: Enables tracing which parts of protoc are responsible for what codegen output
+  --direct_dependencies=*: A colon delimited list of imports that are allowed to be used in "import" declarations, when explictily provided
+  --option_dependencies=*: A colon delimited list of imports that are allowed to be used in "import option" declarations, when explicitly provided
+  --notices: Show notice file and exit
+  --plugin=: Specifies a plugin executable to use
+  --cpp_out=: Generate C++ header and source
+  --csharp_out=: Generate C# source file
+  --java_out=: Generate Java source file
+  --kotlin_out=: Generate Kotlin file
+  --objc_out=: Generate Objective-C header and source
+  --php_out=: Generate PHP source file
+  --pyi_out=: Generate python pyi stub
+  --python_out=: Generate Python source file
+  --rbs_out=: Generate RBS type definition
+  --ruby_out=: Generate Ruby source file
+  --rust_out=: Generate Rust sources
+completion:
+  flag:
+    proto_path:
+      - $files
+    descriptor_set_in:
+      - $files
+    descriptor_set_out:
+      - $files
+    dependency_out:
+      - $files
+    error_format:
+      - "gcc\tthe default"
+      - "msvs\tMicrosoft Visual Studio format"
+    cpp_out:
+      - $directories
+    csharp_out:
+      - $directories
+    java_out:
+      - $directories
+    kotlin_out:
+      - $directories
+    objc_out:
+      - $directories
+    php_out:
+      - $directories
+    pyi_out:
+      - $directories
+    python_out:
+      - $directories
+    rbs_out:
+      - $directories
+    ruby_out:
+      - $directories
+    rust_out:
+      - $directories
+  positionalany:
+    - $files

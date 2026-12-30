@@ -1,0 +1,715 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: ast-grep
+description: Search and Rewrite code at large scale using AST pattern
+flags:
+  -c, --config=: Path to ast-grep root config, default is sgconfig.yml
+  --custom-languages=: 'Control how sgconfig.yml handles native custom language libraries (default: ignore)'
+  -h, --help: Print help (see a summary with '-h')
+  -V, --version: Print version
+completion:
+  flag:
+    config:
+      - $files
+    custom-languages:
+      - "allow\tLoad native custom language libraries for this invocation"
+      - "ignore\tSkip native custom language libraries without reporting an error"
+      - "trust\tLoad native custom language libraries and remember this project"
+      - "revoke\tForget this project and ignore its native custom language libraries"
+commands:
+  - name: run
+    description: Run one time search or rewrite in command line
+    flags:
+      -p, --pattern=: AST pattern to match
+      --selector=: AST kind to extract sub-part of pattern to match
+      --strictness=: The strictness of the pattern
+      -k, --kind=: AST kind to match
+      -r, --rewrite=: String to replace the matched AST node
+      -l, --lang=: The language of the pattern
+      --debug-query=: Print query pattern's tree-sitter AST
+      -c, --config=: Path to ast-grep root config, default is sgconfig.yml
+      --follow: Follow symbolic links
+      --custom-languages=: 'Control how sgconfig.yml handles native custom language libraries (default: ignore)'
+      --no-ignore=*: Do not respect hidden file system or ignore files (.gitignore, .ignore, etc.)
+      --stdin: Enable search code from StdIn
+      --globs=*: Include or exclude file paths
+      -j, --threads=: Set the approximate number of threads to use
+      -i, --interactive: Start interactive edit session
+      -U, --update-all: Apply all rewrite without confirmation if true
+      --files-with-matches: Print only the paths with at least one match and suppress match contents
+      --json=: Output matches in structured JSON
+      --color=: Controls output color
+      --inspect=: Inspect information for file/rule discovery and scanning
+      -A, --after=: Show NUM lines after each match
+      -B, --before=: Show NUM lines before each match
+      -C, --context=: Show NUM lines around each match
+      --heading=: Controls whether to print the file name as heading
+      -h, --help: Print help (see a summary with '-h')
+    completion:
+      flag:
+        strictness:
+          - "cst\tMatch all nodes exactly"
+          - "smart\tMatch all nodes except source trivial nodes"
+          - "ast\tMatch only ast nodes"
+          - "relaxed\tMatch ast nodes except comments"
+          - "signature\tMatch ast nodes except comments, without text"
+          - "template\tSimilar to smart but match text only, node kinds are ignored"
+        lang:
+          - bash
+          - c
+          - cpp
+          - cc
+          - c++
+          - csharp
+          - cs
+          - css
+          - elixir
+          - ex
+          - go
+          - golang
+          - haskell
+          - hs
+          - hcl
+          - html
+          - java
+          - javascript
+          - js
+          - jsx
+          - json
+          - kotlin
+          - kt
+          - lua
+          - markdown
+          - md
+          - nix
+          - php
+          - python
+          - py
+          - ruby
+          - rb
+          - rust
+          - rs
+          - scala
+          - solidity
+          - sol
+          - swift
+          - typescript
+          - ts
+          - tsx
+          - yaml
+          - yml
+          - zig
+        debug-query:
+          - "pattern\tPrint the query parsed in Pattern format"
+          - "ast\tPrint the query in tree-sitter AST format, only named nodes are shown"
+          - "cst\tPrint the query in tree-sitter CST format, both named and unnamed nodes are shown"
+          - "sexp\tPrint the query in S-expression format"
+        config:
+          - $files
+        custom-languages:
+          - "allow\tLoad native custom language libraries for this invocation"
+          - "ignore\tSkip native custom language libraries without reporting an error"
+          - "trust\tLoad native custom language libraries and remember this project"
+          - "revoke\tForget this project and ignore its native custom language libraries"
+        no-ignore:
+          - "hidden\tSearch hidden files and directories"
+          - "dot\tDon't respect .ignore files"
+          - "exclude\tDon't respect ignore files that are manually configured for the repository such as git's '.git/info/exclude'"
+          - "global\tDon't respect ignore files that come from \"global\" sources such as git's core.excludesFile configuration option (which defaults to"
+          - "parent\tDon't respect ignore files (.gitignore, .ignore, etc.) in parent directories"
+          - "vcs\tDon't respect version control ignore files (.gitignore, etc.)"
+        json:
+          - "pretty\tPrints the matches as a pretty-printed JSON array, with indentation and line breaks"
+          - "stream\tPrints each match as a separate JSON object, followed by a newline character"
+          - "compact\tPrints the matches as a single-line JSON array, without any whitespace"
+        color:
+          - "auto\tTry to use colors, but don't force the issue"
+          - "always\tTry very hard to emit colors"
+          - "ansi\tAnsi is like Always, except it never tries to use anything other than emitting ANSI color codes"
+          - "never\tNever emit colors"
+        inspect:
+          - "nothing\tDo not show any tracing information"
+          - "summary\tShow summary about how many files are scanned and skipped"
+          - "entity\tShow per-file/per-rule tracing information"
+        heading:
+          - "auto\tPrint heading for terminal tty but not for piped output"
+          - "always\tAlways print heading regardless of output type"
+          - "never\tNever print heading regardless of output type"
+      positionalany:
+        - $files
+  - name: scan
+    description: Scan and rewrite code by configuration
+    flags:
+      -r, --rule=: Scan the codebase with the single rule located at the path RULE_FILE
+      --inline-rules=: Scan the codebase with a rule defined by the provided RULE_TEXT
+      --format=: Output warning/error messages in different formats
+      --report-style=: ""
+      --include-metadata: Include rule metadata in the json output
+      --filter=: Scan the codebase with rules with ids matching REGEX
+      --min-severity=: Set the minimum severity of rules to scan
+      -c, --config=: Path to ast-grep root config, default is sgconfig.yml
+      --error=*:
+        description: Set rule severity to error
+        nargs: -1
+      --custom-languages=: 'Control how sgconfig.yml handles native custom language libraries (default: ignore)'
+      --warning=*:
+        description: Set rule severity to warning
+        nargs: -1
+      --info=*:
+        description: Set rule severity to info
+        nargs: -1
+      --hint=*:
+        description: Set rule severity to hint
+        nargs: -1
+      --off=*:
+        description: Turn off rule
+        nargs: -1
+      --follow: Follow symbolic links
+      --no-ignore=*: Do not respect hidden file system or ignore files (.gitignore, .ignore, etc.)
+      --stdin: Enable search code from StdIn
+      --globs=*: Include or exclude file paths
+      -j, --threads=: Set the approximate number of threads to use
+      -i, --interactive: Start interactive edit session
+      -U, --update-all: Apply all rewrite without confirmation if true
+      --files-with-matches: Print only the paths with at least one match and suppress match contents
+      --json=: Output matches in structured JSON
+      --color=: Controls output color
+      --inspect=: Inspect information for file/rule discovery and scanning
+      -A, --after=: Show NUM lines after each match
+      -B, --before=: Show NUM lines before each match
+      -C, --context=: Show NUM lines around each match
+      --max-results=: Show at most NUM results and stop running once the limit is reached
+      -h, --help: Print help (see a summary with '-h')
+    completion:
+      flag:
+        rule:
+          - $files
+        format:
+          - github
+          - sarif
+        report-style:
+          - "rich\tOutput a richly formatted diagnostic, with source code previews"
+          - "medium\tOutput a condensed diagnostic, with a line number, severity, message and notes (if any)"
+          - "short\tOutput a short diagnostic, with a line number, severity, and message"
+        min-severity:
+          - error
+          - warning
+          - info
+          - hint
+          - off
+        config:
+          - $files
+        custom-languages:
+          - "allow\tLoad native custom language libraries for this invocation"
+          - "ignore\tSkip native custom language libraries without reporting an error"
+          - "trust\tLoad native custom language libraries and remember this project"
+          - "revoke\tForget this project and ignore its native custom language libraries"
+        no-ignore:
+          - "hidden\tSearch hidden files and directories"
+          - "dot\tDon't respect .ignore files"
+          - "exclude\tDon't respect ignore files that are manually configured for the repository such as git's '.git/info/exclude'"
+          - "global\tDon't respect ignore files that come from \"global\" sources such as git's core.excludesFile configuration option"
+          - "parent\tDon't respect ignore files (.gitignore, .ignore, etc.) in parent directories"
+          - "vcs\tDon't respect version control ignore files (.gitignore, etc.)"
+        json:
+          - "pretty\tPrints the matches as a pretty-printed JSON array, with indentation and line breaks"
+          - "stream\tPrints each match as a separate JSON object, followed by a newline character"
+          - "compact\tPrints the matches as a single-line JSON array, without any whitespace"
+        color:
+          - "auto\tTry to use colors, but don't force the issue"
+          - "always\tTry very hard to emit colors"
+          - "ansi\tAnsi is like Always, except it never tries to use anything other than emitting ANSI color codes"
+          - "never\tNever emit colors"
+        inspect:
+          - "nothing\tDo not show any tracing information"
+          - "summary\tShow summary about how many files are scanned and skipped"
+          - "entity\tShow per-file/per-rule tracing information"
+      positionalany:
+        - $files
+  - name: test
+    description: Test ast-grep rules
+    flags:
+      -t, --test-dir=: the directories to search test YAML files
+      --snapshot-dir=: Specify the directory name storing snapshots
+      --skip-snapshot-tests: Only check if the test code is valid, without checking rule output
+      -U, --update-all: Update the content of all snapshots that have changed in test
+      -i, --interactive: Start an interactive review to update snapshots selectively
+      -f, --filter=: Only run rule test cases that matches REGEX
+      --include-off: Include severity:off rules in test
+      -c, --config=: Path to ast-grep root config, default is sgconfig.yml
+      --follow: Follow symbolic links while searching test YAML files
+      --color=: Controls output color
+      --custom-languages=: 'Control how sgconfig.yml handles native custom language libraries (default: ignore)'
+      -h, --help: Print help (see a summary with '-h')
+    completion:
+      flag:
+        test-dir:
+          - $directories
+        snapshot-dir:
+          - $directories
+        config:
+          - $files
+        color:
+          - "auto\tTry to use colors, but don't force the issue"
+          - "always\tTry very hard to emit colors"
+          - "ansi\tAnsi is like Always, except it never tries to use anything other than emitting ANSI color codes"
+          - "never\tNever emit colors"
+        custom-languages:
+          - "allow\tLoad native custom language libraries for this invocation"
+          - "ignore\tSkip native custom language libraries without reporting an error"
+          - "trust\tLoad native custom language libraries and remember this project"
+          - "revoke\tForget this project and ignore its native custom language libraries"
+  - name: new
+    description: Create new ast-grep project or items like rules/tests
+    flags:
+      -l, --lang=: The language of the item to create
+      -y, --yes: Accept all default options without interactive input during creation
+      -c, --config=: Path to ast-grep root config, default is sgconfig.yml
+      --custom-languages=: 'Control how sgconfig.yml handles native custom language libraries (default: ignore)'
+      -h, --help: Print help (see a summary with '-h')
+    completion:
+      flag:
+        lang:
+          - bash
+          - c
+          - cpp
+          - cc
+          - c++
+          - csharp
+          - cs
+          - css
+          - elixir
+          - ex
+          - go
+          - golang
+          - haskell
+          - hs
+          - hcl
+          - html
+          - java
+          - javascript
+          - js
+          - jsx
+          - json
+          - kotlin
+          - kt
+          - lua
+          - markdown
+          - md
+          - nix
+          - php
+          - python
+          - py
+          - ruby
+          - rb
+          - rust
+          - rs
+          - scala
+          - solidity
+          - sol
+          - swift
+          - typescript
+          - ts
+          - tsx
+          - yaml
+          - yml
+          - zig
+        config:
+          - $files
+        custom-languages:
+          - "allow\tLoad native custom language libraries for this invocation"
+          - "ignore\tSkip native custom language libraries without reporting an error"
+          - "trust\tLoad native custom language libraries and remember this project"
+          - "revoke\tForget this project and ignore its native custom language libraries"
+    commands:
+      - name: project
+        description: Create an new project by scaffolding
+        flags:
+          -l, --lang=: The language of the item to create
+          -y, --yes: Accept all default options without interactive input during creation
+          -c, --config=: Path to ast-grep root config, default is sgconfig.yml
+          --custom-languages=: 'Control how sgconfig.yml handles native custom language libraries (default: ignore)'
+          -h, --help: Print help (see a summary with '-h')
+        completion:
+          flag:
+            lang:
+              - bash
+              - c
+              - cpp
+              - cc
+              - c++
+              - csharp
+              - cs
+              - css
+              - elixir
+              - ex
+              - go
+              - golang
+              - haskell
+              - hs
+              - hcl
+              - html
+              - java
+              - javascript
+              - js
+              - jsx
+              - json
+              - kotlin
+              - kt
+              - lua
+              - markdown
+              - md
+              - nix
+              - php
+              - python
+              - py
+              - ruby
+              - rb
+              - rust
+              - rs
+              - scala
+              - solidity
+              - sol
+              - swift
+              - typescript
+              - ts
+              - tsx
+              - yaml
+              - yml
+              - zig
+            config:
+              - $files
+            custom-languages:
+              - "allow\tLoad native custom language libraries for this invocation"
+              - "ignore\tSkip native custom language libraries without reporting an error"
+              - "trust\tLoad native custom language libraries and remember this project"
+              - "revoke\tForget this project and ignore its native custom language libraries"
+      - name: rule
+        description: Create a new rule
+        flags:
+          -l, --lang=: The language of the item to create
+          -y, --yes: Accept all default options without interactive input during creation
+          -c, --config=: Path to ast-grep root config, default is sgconfig.yml
+          --custom-languages=: 'Control how sgconfig.yml handles native custom language libraries (default: ignore)'
+          -h, --help: Print help (see a summary with '-h')
+        completion:
+          flag:
+            lang:
+              - bash
+              - c
+              - cpp
+              - cc
+              - c++
+              - csharp
+              - cs
+              - css
+              - elixir
+              - ex
+              - go
+              - golang
+              - haskell
+              - hs
+              - hcl
+              - html
+              - java
+              - javascript
+              - js
+              - jsx
+              - json
+              - kotlin
+              - kt
+              - lua
+              - markdown
+              - md
+              - nix
+              - php
+              - python
+              - py
+              - ruby
+              - rb
+              - rust
+              - rs
+              - scala
+              - solidity
+              - sol
+              - swift
+              - typescript
+              - ts
+              - tsx
+              - yaml
+              - yml
+              - zig
+            config:
+              - $files
+            custom-languages:
+              - "allow\tLoad native custom language libraries for this invocation"
+              - "ignore\tSkip native custom language libraries without reporting an error"
+              - "trust\tLoad native custom language libraries and remember this project"
+              - "revoke\tForget this project and ignore its native custom language libraries"
+      - name: test
+        description: Create a new test case
+        flags:
+          -l, --lang=: The language of the item to create
+          -y, --yes: Accept all default options without interactive input during creation
+          -c, --config=: Path to ast-grep root config, default is sgconfig.yml
+          --custom-languages=: 'Control how sgconfig.yml handles native custom language libraries (default: ignore)'
+          -h, --help: Print help (see a summary with '-h')
+        completion:
+          flag:
+            lang:
+              - bash
+              - c
+              - cpp
+              - cc
+              - c++
+              - csharp
+              - cs
+              - css
+              - elixir
+              - ex
+              - go
+              - golang
+              - haskell
+              - hs
+              - hcl
+              - html
+              - java
+              - javascript
+              - js
+              - jsx
+              - json
+              - kotlin
+              - kt
+              - lua
+              - markdown
+              - md
+              - nix
+              - php
+              - python
+              - py
+              - ruby
+              - rb
+              - rust
+              - rs
+              - scala
+              - solidity
+              - sol
+              - swift
+              - typescript
+              - ts
+              - tsx
+              - yaml
+              - yml
+              - zig
+            config:
+              - $files
+            custom-languages:
+              - "allow\tLoad native custom language libraries for this invocation"
+              - "ignore\tSkip native custom language libraries without reporting an error"
+              - "trust\tLoad native custom language libraries and remember this project"
+              - "revoke\tForget this project and ignore its native custom language libraries"
+      - name: util
+        description: Create a new global utility rule
+        flags:
+          -l, --lang=: The language of the item to create
+          -y, --yes: Accept all default options without interactive input during creation
+          -c, --config=: Path to ast-grep root config, default is sgconfig.yml
+          --custom-languages=: 'Control how sgconfig.yml handles native custom language libraries (default: ignore)'
+          -h, --help: Print help (see a summary with '-h')
+        completion:
+          flag:
+            lang:
+              - bash
+              - c
+              - cpp
+              - cc
+              - c++
+              - csharp
+              - cs
+              - css
+              - elixir
+              - ex
+              - go
+              - golang
+              - haskell
+              - hs
+              - hcl
+              - html
+              - java
+              - javascript
+              - js
+              - jsx
+              - json
+              - kotlin
+              - kt
+              - lua
+              - markdown
+              - md
+              - nix
+              - php
+              - python
+              - py
+              - ruby
+              - rb
+              - rust
+              - rs
+              - scala
+              - solidity
+              - sol
+              - swift
+              - typescript
+              - ts
+              - tsx
+              - yaml
+              - yml
+              - zig
+            config:
+              - $files
+            custom-languages:
+              - "allow\tLoad native custom language libraries for this invocation"
+              - "ignore\tSkip native custom language libraries without reporting an error"
+              - "trust\tLoad native custom language libraries and remember this project"
+              - "revoke\tForget this project and ignore its native custom language libraries"
+  - name: lsp
+    description: Start language server
+    flags:
+      -c, --config=: Path to ast-grep root config, default is sgconfig.yml
+      --custom-languages=: 'Control how sgconfig.yml handles native custom language libraries (default: ignore)'
+      -h, --help: Print help (see a summary with '-h')
+    completion:
+      flag:
+        config:
+          - $files
+        custom-languages:
+          - "allow\tLoad native custom language libraries for this invocation"
+          - "ignore\tSkip native custom language libraries without reporting an error"
+          - "trust\tLoad native custom language libraries and remember this project"
+          - "revoke\tForget this project and ignore its native custom language libraries"
+  - name: outline
+    description: Explore code structure for symbols, imports, exports, and members
+    flags:
+      -l, --lang=: Specify the input language
+      --json=: Output outline entries in structured JSON
+      --color=: Controls output color
+      --items=: Select which top-level items to include
+      --type=*: Keep only top-level items with these comma-separated symbol types
+      --match=: Keep only top-level items matching this regex
+      --pub-members: Display only public members in member views
+      -c, --config=: Path to ast-grep root config, default is sgconfig.yml
+      --view=: Select the text presentation
+      --custom-languages=: 'Control how sgconfig.yml handles native custom language libraries (default: ignore)'
+      --outline-rules=: Load additional outline extractor definitions
+      --no-default-outline-rules: Do not load bundled outline extractor definitions
+      --follow: Follow symbolic links
+      --no-ignore=*: Do not respect hidden file system or ignore files (.gitignore, .ignore, etc.)
+      --stdin: Enable search code from StdIn
+      --globs=*: Include or exclude file paths
+      -j, --threads=: Set the approximate number of threads to use
+      -h, --help: Print help (see a summary with '-h')
+    completion:
+      flag:
+        lang:
+          - bash
+          - c
+          - cpp
+          - cc
+          - c++
+          - csharp
+          - cs
+          - css
+          - elixir
+          - ex
+          - go
+          - golang
+          - haskell
+          - hs
+          - hcl
+          - html
+          - java
+          - javascript
+          - js
+          - jsx
+          - json
+          - kotlin
+          - kt
+          - lua
+          - markdown
+          - md
+          - nix
+          - php
+          - python
+          - py
+          - ruby
+          - rb
+          - rust
+          - rs
+          - scala
+          - solidity
+          - sol
+          - swift
+          - typescript
+          - ts
+          - tsx
+          - yaml
+          - yml
+          - zig
+        json:
+          - "pretty\tPrints the matches as a pretty-printed JSON array, with indentation and line breaks"
+          - "stream\tPrints each match as a separate JSON object, followed by a newline character"
+          - "compact\tPrints the matches as a single-line JSON array, without any whitespace"
+        color:
+          - "auto\tTry to use colors, but don't force the issue"
+          - "always\tTry very hard to emit colors"
+          - "ansi\tAnsi is like Always, except it never tries to use anything other than emitting ANSI color codes"
+          - "never\tNever emit colors"
+        items:
+          - "auto\tUse structure for file or stdin input, exports when any directory is given"
+          - "structure\tTop-level items defined locally in the file, excluding imports"
+          - "exports\tTop-level items exported from the file or module"
+          - "imports\tTop-level items imported from other files or modules"
+          - "all\tAll top-level items, including imports and exports"
+        config:
+          - $files
+        view:
+          - "auto\tUse digest for file or stdin input, names when any directory is given"
+          - "names\tOne grouped name line per symbol type for each file"
+          - "signatures\tOne source/signature line per top-level item"
+          - "digest\tSignatures plus compact member name digests"
+          - "expanded\tSignatures plus one source/signature line per direct member"
+        custom-languages:
+          - "allow\tLoad native custom language libraries for this invocation"
+          - "ignore\tSkip native custom language libraries without reporting an error"
+          - "trust\tLoad native custom language libraries and remember this project"
+          - "revoke\tForget this project and ignore its native custom language libraries"
+        outline-rules:
+          - $files
+        no-ignore:
+          - "hidden\tSearch hidden files and directories"
+          - "dot\tDon't respect .ignore files"
+          - "exclude\tDon't respect ignore files that are manually configured for the repository such as git's '.git/info/exclude'"
+          - "global\tDon't respect ignore files that come from \"global\" sources such as git's core.excludesFile configuration option (which defaults to"
+          - "parent\tDon't respect ignore files (.gitignore, .ignore, etc.) in parent directories"
+          - "vcs\tDon't respect version control ignore files (.gitignore, etc.)"
+      positionalany:
+        - $files
+  - name: completions
+    description: Generate shell completion script
+    flags:
+      -c, --config=: Path to ast-grep root config, default is sgconfig.yml
+      --custom-languages=: 'Control how sgconfig.yml handles native custom language libraries (default: ignore)'
+      -h, --help: Print help (see a summary with '-h')
+    completion:
+      flag:
+        config:
+          - $files
+        custom-languages:
+          - "allow\tLoad native custom language libraries for this invocation"
+          - "ignore\tSkip native custom language libraries without reporting an error"
+          - "trust\tLoad native custom language libraries and remember this project"
+          - "revoke\tForget this project and ignore its native custom language libraries"
+      positional:
+        - - bash
+          - elvish
+          - fish
+          - powershell
+          - zsh

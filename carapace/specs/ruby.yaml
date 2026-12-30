@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: ruby
+description: Interpreted object-oriented scripting language
+flags:
+  -0?: 'Set input record separator ($/): -0 for \0; -00 for paragraph mode; -0777 for slurp mode'
+  -a: Split each input line ($_) into fields ($F)
+  -c: Check syntax (no execution)
+  -C=: Execute program in specified directory
+  -d, --debug: Set debugging flag ($DEBUG) and $VERBOSE to true
+  -e=*: Execute given Ruby code; multiple -e allowed
+  -E, --encoding=: Set default external and internal encodings
+  -F=: Set input field separator ($;); used with -a
+  -i?: Set ARGF in-place mode; create backup files with given extension
+  -I=*: Prepend specified directory to load paths ($LOAD_PATH); relative paths are expanded; multiple -I are allowed
+  -l: Set output record separator ($\) to $/; used for line-oriented output
+  -n: Run program in gets loop
+  -p: Like -n, with printing added
+  -r=: Require the given library
+  -s: Define global variables using switches following program path
+  -S: Search directories found in the PATH environment variable
+  -v: Print version; set $VERBOSE to true
+  -w: Synonym for -W1
+  -W?: 'Set warning flag ($-W): 0 for silent; 1 for moderate; 2 for verbose'
+  -x?: 'Execute Ruby code starting from a #!ruby line'
+  --jit: Enable the default JIT for the build; same as --yjit
+  --yjit: Enable in-process JIT compiler
+  --zjit: Enable method-based JIT compiler
+  --backtrace-limit=: Set backtrace limit
+  --copyright: Print Ruby copyright
+  --crash-report=: Set template for crash report file
+  --disable=: Disable features; see list below
+  --dump=: Dump items; see list below
+  --enable=: Enable features; see list below
+  --external-encoding=: Set default external encoding
+  --help: Print long help message; use -h for short message
+  --internal-encoding=: Set default internal encoding
+  --parser=: 'Set Ruby parser: parse.y or prism'
+  --verbose: Set $VERBOSE to true; ignore input from $stdin
+  --version: Print Ruby version
+  -y, --yydebug: Print parser log; backward compatibility not guaranteed
+  --yjit-mem-size=: 'Soft limit on YJIT memory usage in MiB (default: 128)'
+  --yjit-exec-mem-size=: Hard limit on executable memory block in MiB
+  --yjit-call-threshold=: Number of calls to trigger JIT
+  --yjit-cold-threshold=: 'Global calls after which ISEQs not compiled (default: 200K)'
+  --yjit-stats: Enable collecting YJIT statistics
+  --yjit-log?: Enable logging of YJIT's compilation activity
+  --yjit-disable: Disable YJIT for lazily enabling it with RubyVM::YJIT.enable
+  --yjit-code-gc: Run code GC when the code size reaches the limit
+  --yjit-perf: Enable frame pointers and perf profiling
+  --yjit-trace-exits: Record Ruby source location when exiting from generated code
+  --yjit-trace-exits-sample-rate=: Trace exit locations only every Nth occurrence
+  --zjit-mem-size=: 'Max amount of memory that ZJIT can use in MiB (default: 128)'
+  --zjit-call-threshold=: 'Number of calls to trigger JIT (default: 30)'
+  --zjit-num-profiles=: 'Number of profiled calls before JIT (default: 5)'
+  --zjit-stats-quiet: Collect ZJIT stats and suppress output
+  --zjit-stats?: Collect ZJIT stats (=file to write to a file)
+  --zjit-disable: Disable ZJIT for lazily enabling it with RubyVM::ZJIT.enable
+  --zjit-perf: Dump ISEQ symbols into /tmp/perf-{}.map for Linux perf
+  --zjit-log-compiled-iseqs=: Log compiled ISEQs to the file
+  --zjit-trace-exits?: Record source on side-exit
+  --zjit-trace-exits-sample-rate=: Frequency at which to record side exits
+completion:
+  flag:
+    C:
+      - $directories
+    I:
+      - $directories
+    r:
+      - $(bash ~/.config/carapace/argc/run.bash ruby _choice_require r ruby filepath arguments) ||| $nospace(=:/,)
+    W:
+      - "0"
+      - "1"
+      - "2"
+      - :deprecated
+      - :experimental
+      - :performance
+      - :strict_unused_block
+    disable:
+      - "gems\tRubygems (only for debugging, default: enabled)"
+      - "error_highlight\terror_highlight (default: enabled)"
+      - "did_you_mean\tdid_you_mean (default: enabled)"
+      - "syntax_suggest\tsyntax_suggest (default: enabled)"
+      - "rubyopt\tRUBYOPT environment variable (default: enabled)"
+      - "frozen-string-literal\tFreeze all string literals (default: disabled)"
+      - "yjit\tIn-process JIT compiler (default: disabled)"
+      - "zjit\tMethod-based JIT compiler (default: disabled)"
+    dump:
+      - "insns\tInstruction sequences"
+      - "yydebug\tyydebug of yacc parser generator"
+      - "parsetree\tAbstract syntax tree (AST)"
+      - "-optimize\tDisable optimization (affects insns)"
+      - "+error-tolerant\tError-tolerant parsing (affects yydebug, parsetree)"
+      - "+comment\tAdd comments to AST (affects parsetree with --parser=parse.y)"
+    enable:
+      - "gems\tRubygems (only for debugging, default: enabled)"
+      - "error_highlight\terror_highlight (default: enabled)"
+      - "did_you_mean\tdid_you_mean (default: enabled)"
+      - "syntax_suggest\tsyntax_suggest (default: enabled)"
+      - "rubyopt\tRUBYOPT environment variable (default: enabled)"
+      - "frozen-string-literal\tFreeze all string literals (default: disabled)"
+      - "yjit\tIn-process JIT compiler (default: disabled)"
+      - "zjit\tMethod-based JIT compiler (default: disabled)"
+    external-encoding:
+      - $(bash ~/.config/carapace/argc/run.bash ruby _choice_encoding external_encoding ruby filepath arguments) ||| $nospace(=:/,)
+    internal-encoding:
+      - $(bash ~/.config/carapace/argc/run.bash ruby _choice_encoding internal_encoding ruby filepath arguments) ||| $nospace(=:/,)
+    parser:
+      - parse.y
+      - prism
+    yjit-log:
+      - $files
+    zjit-stats:
+      - $files
+    zjit-log-compiled-iseqs:
+      - $files
+  positional:
+    - - $files

@@ -1,0 +1,285 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: dua
+description: A tool to learn about disk usage, fast
+flags:
+  --log-file=: Write a log file with debug information, including panics
+  -h, --help: Print help (see a summary with '-h')
+  -V, --version: Print version
+  -t, --threads=: The number of threads to use
+  -A, --apparent-size: Display apparent size instead of disk usage
+  -l, --count-hard-links: Count hard-linked files each time they are seen
+  -x, --stay-on-filesystem: If set, we will not cross filesystems or traverse mount points
+  -i, --ignore-dirs=: One or more absolute directories to ignore
+  --ignore-from=: One or more files with gitignore-style patterns, whose matches are left out of the report
+  -f, --format=: The format with which to print byte counts
+completion:
+  flag:
+    log-file:
+      - $files
+    ignore-dirs:
+      - $directories
+    ignore-from:
+      - $files
+    format:
+      - metric
+      - binary
+      - bytes
+      - gb
+      - gib
+      - mb
+      - mib
+  positionalany:
+    - $files
+commands:
+  - name: clean
+    description: Find disposable directories and inspect them in the terminal user interface
+    flags:
+      -d, --depth=: Limit discovery depth
+      -e, --no-entry-check: Do not check entries for presence when listing a directory on slow filesystems
+      --once?: Exit after discovery and sizing, optionally replaying keys first
+      --log-file=: Write a log file with debug information, including panics
+      -h, --help: Print help (see a summary with '-h')
+      -t, --threads=: The number of threads to use
+      -A, --apparent-size: Display apparent size instead of disk usage
+      -l, --count-hard-links: Count hard-linked files each time they are seen
+      -x, --stay-on-filesystem: If set, we will not cross filesystems or traverse mount points
+      -i, --ignore-dirs=: One or more absolute directories to ignore
+      --ignore-from=: One or more files with gitignore-style patterns, whose matches are left out of the report
+    completion:
+      flag:
+        log-file:
+          - $files
+        ignore-dirs:
+          - $directories
+        ignore-from:
+          - $files
+      positionalany:
+        - $files
+  - name: interactive
+    aliases:
+      - i
+    description: Launch the terminal user interface
+    flags:
+      --export=: Write the completed traversal to this snapshot file
+      --compression=: Snapshot compression level when exporting
+      --import=: Load a snapshot instead of traversing the filesystem
+      -e, --no-entry-check: Do not check entries for presence when listing a directory to avoid slugging performance on slow filesystems
+      --once?: Exit automatically after traversal, optionally replaying a configured keybinding or compact character sequence first
+      --log-file=: Write a log file with debug information, including panics
+      -h, --help: Print help (see a summary with '-h')
+      -t, --threads=: The number of threads to use
+      -A, --apparent-size: Display apparent size instead of disk usage
+      -l, --count-hard-links: Count hard-linked files each time they are seen
+      -x, --stay-on-filesystem: If set, we will not cross filesystems or traverse mount points
+      -i, --ignore-dirs=: One or more absolute directories to ignore
+      --ignore-from=: One or more files with gitignore-style patterns, whose matches are left out of the report
+      -f, --format=: The format with which to print byte counts
+    completion:
+      flag:
+        export:
+          - $files
+        import:
+          - $files
+        log-file:
+          - $files
+        ignore-dirs:
+          - $directories
+        ignore-from:
+          - $files
+        format:
+          - metric
+          - binary
+          - bytes
+          - gb
+          - gib
+          - mb
+          - mib
+      positionalany:
+        - $files
+  - name: diff
+    description: Compare two traversal snapshots
+    flags:
+      -f, --format=: The format with which to print byte counts
+      --directories-only: Report aggregate directory changes instead of file changes
+      --prefix=: Show only this stored path and its descendants
+      -d, --depth=: Limit the tree to this many levels, summarizing hidden additions and removals
+      --summary-limit=: Include at most this many largest additions and removals in the summary
+      --log-file=: Write a log file with debug information, including panics
+      -h, --help: Print help
+    completion:
+      flag:
+        format:
+          - metric
+          - binary
+          - bytes
+          - gb
+          - gib
+          - mb
+          - mib
+        prefix:
+          - $files
+        log-file:
+          - $files
+      positional:
+        - - $files
+        - - $files
+  - name: stacks
+    description: Print folded stacks for flame-graph tools
+    flags:
+      --import=: Load a traversal snapshot instead of scanning the filesystem
+      -d, --depth=: Limit folded output to this many levels
+      --log-file=: Write a log file with debug information, including panics
+      -h, --help: Print help (see a summary with '-h')
+      -t, --threads=: The number of threads to use
+      -A, --apparent-size: Display apparent size instead of disk usage
+      -l, --count-hard-links: Count hard-linked files each time they are seen
+      -x, --stay-on-filesystem: If set, we will not cross filesystems or traverse mount points
+      -i, --ignore-dirs=: One or more absolute directories to ignore
+      --ignore-from=: One or more files with gitignore-style patterns, whose matches are left out of the report
+    completion:
+      flag:
+        import:
+          - $files
+        log-file:
+          - $files
+        ignore-dirs:
+          - $directories
+        ignore-from:
+          - $files
+      positionalany:
+        - $files
+  - name: flamegraph
+    description: Render disk usage as an SVG flame graph
+    flags:
+      --import=: Load a traversal snapshot instead of scanning the filesystem
+      -d, --depth=: Limit folded output to this many levels
+      --log-file=: Write a log file with debug information, including panics
+      -h, --help: Print help (see a summary with '-h')
+      -t, --threads=: The number of threads to use
+      -A, --apparent-size: Display apparent size instead of disk usage
+      -l, --count-hard-links: Count hard-linked files each time they are seen
+      -x, --stay-on-filesystem: If set, we will not cross filesystems or traverse mount points
+      -i, --ignore-dirs=: One or more absolute directories to ignore
+      --ignore-from=: One or more files with gitignore-style patterns, whose matches are left out of the report
+      -o, --output=: Write the SVG to this file instead of opening a temporary file
+      --palette=: Set the frame color palette
+      --width=: Set the image width in pixels
+      --min-width=: Omit frames narrower than this percentage
+      --title=: Set the graph title
+      --inverted: Grow stacks from top to bottom
+    completion:
+      flag:
+        import:
+          - $files
+        log-file:
+          - $files
+        ignore-dirs:
+          - $directories
+        ignore-from:
+          - $files
+        output:
+          - $files
+        palette:
+          - aqua
+          - blue
+          - green
+          - hot
+          - io
+          - java
+          - js
+          - mem
+          - orange
+          - perl
+          - python
+          - purple
+          - red
+          - rust
+          - wakeup
+          - yellow
+      positionalany:
+        - $files
+  - name: aggregate
+    aliases:
+      - a
+    description: Aggregate the consumed space of one or more directories or files
+    flags:
+      --import=: Load a traversal snapshot instead of scanning the filesystem
+      --stats: If set, print additional statistics about the file traversal to stderr
+      --no-sort: If set, paths will be printed in their order of occurrence on the command-line
+      --no-total: If set, no total column will be computed for multiple inputs
+      -d, --depth=: Print an indented tree that descends this many levels into each input, instead of the flat listing
+      --log-file=: Write a log file with debug information, including panics
+      -h, --help: Print help (see a summary with '-h')
+      -t, --threads=: The number of threads to use
+      -A, --apparent-size: Display apparent size instead of disk usage
+      -l, --count-hard-links: Count hard-linked files each time they are seen
+      -x, --stay-on-filesystem: If set, we will not cross filesystems or traverse mount points
+      -i, --ignore-dirs=: One or more absolute directories to ignore
+      --ignore-from=: One or more files with gitignore-style patterns, whose matches are left out of the report
+      -f, --format=: The format with which to print byte counts
+    completion:
+      flag:
+        import:
+          - $files
+        log-file:
+          - $files
+        ignore-dirs:
+          - $directories
+        ignore-from:
+          - $files
+        format:
+          - metric
+          - binary
+          - bytes
+          - gb
+          - gib
+          - mb
+          - mib
+      positionalany:
+        - $files
+  - name: completions
+    description: Generate shell completions
+    flags:
+      --log-file=: Write a log file with debug information, including panics
+      -h, --help: Print help
+    completion:
+      flag:
+        log-file:
+          - $files
+      positional:
+        - - bash
+          - elvish
+          - fish
+          - powershell
+          - zsh
+  - name: config
+    description: Configuration related commands
+    flags:
+      --log-file=: Write a log file with debug information, including panics
+      -h, --help: Print help
+    completion:
+      flag:
+        log-file:
+          - $files
+    commands:
+      - name: edit
+        description: Open the configuration file in $EDITOR
+        flags:
+          --log-file=: Write a log file with debug information, including panics
+          -h, --help: Print help (see a summary with '-h')
+        completion:
+          flag:
+            log-file:
+              - $files
+      - name: show-default
+        description: Print the default configuration file
+        flags:
+          --reset-with-default: Destructively overwrite the active configuration file with the default configuration
+          --reset: Destructively overwrite the active configuration file with the default configuration
+          --log-file=: Write a log file with debug information, including panics
+          -h, --help: Print help (see a summary with '-h')
+        completion:
+          flag:
+            log-file:
+              - $files

@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: difft
+description: A structural diff that understands syntax
+flags:
+  --background=: Set the background brightness
+  --byte-limit=: Use a line-oriented diff if either input file exceeds this size
+  -c, --context=: The number of contextual lines to show around changed lines
+  --check-only: Report whether there are any changes, but don't calculate them
+  --color=: When to use color output
+  --display=: Display mode for showing results
+  --exit-code: Set the exit code to 1 if there are syntactic changes in any files
+  --graph-limit=: Use a line-oriented diff if the internal graph exceeds this number of vertices
+  -h, --help: Print help (see a summary with '-h')
+  --ignore-comments: Don't consider comments when diffing
+  --list-languages: Print all the languages supported by difftastic, along with their recognised extensions
+  --override=*: Associate this glob pattern with this language, overriding normal language detection
+  --override-binary=*: Always treat file names matching this glob as binary files, ignoring the default heuristics for binary detection
+  --parse-error-limit=: Use a line-oriented diff if the number of parse errors exceeds this value
+  --skip-unchanged: Don't display anything if a file is unchanged
+  --sort-paths: When diffing a directory, output the results sorted by path
+  --strip-cr=: Remove any carriage return characters before diffing
+  --syntax-highlight=: Enable or disable syntax highlighting
+  --tab-width=: Treat a tab as this many spaces
+  -V, --version: Print version
+  --width=: Use this many columns when calculating line wrapping
+  --dump-syntax=: Parse a single file with tree-sitter and display the difftastic syntax tree
+  --dump-syntax-dot=: Parse a single file with tree-sitter and display the difftastic syntax tree, as a DOT graph
+  --dump-ts=: Parse a single file with tree-sitter and display the tree-sitter parse tree
+completion:
+  flag:
+    background:
+      - dark
+      - light
+    color:
+      - always
+      - auto
+      - never
+    display:
+      - "side-by-side\tDisplay the before file and the after file in two separate columns, with line numbers aligned according to unchanged content"
+      - "side-by-side-show-both\tThe same as side-by-side, but always uses two columns"
+      - "inline\tA single column display, closer to traditional diff display"
+      - "json\tOutput the results as a machine-readable JSON array with an element per file"
+    override:
+      - $(bash ~/.config/carapace/argc/run.bash difft _choice_override override difft old_path new_path) ||| $nospace(=:/,)
+    strip-cr:
+      - on
+      - off
+    syntax-highlight:
+      - on
+      - off
+    dump-syntax:
+      - $files
+    dump-syntax-dot:
+      - $files
+    dump-ts:
+      - $files
+  positional:
+    - - $files
+    - - $files

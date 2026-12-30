@@ -1,0 +1,170 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: mysql
+description: the MySQL command-line client
+flags:
+  -?, --help: Display this help and exit
+  -I: Display this help and exit
+  --auto-rehash: Enable automatic rehashing
+  -A, --no-auto-rehash: No automatic rehashing
+  --auto-vertical-output: Automatically switch to vertical output mode if the result is wider than the terminal width
+  -B, --batch: Don't use history file
+  --bind-address=: IP address to bind to
+  --binary-as-hex: Print binary data as hex
+  --character-sets-dir=: Directory for character set files
+  --column-type-info: Display column type information
+  --commands: Enable or disable processing of local mysql commands
+  -c, --comments: Preserve comments
+  -C, --compress: Use compression in server/client protocol
+  -#, --debug?: This is a non-debug version
+  --debug-check: This is a non-debug version
+  -T, --debug-info: This is a non-debug version
+  -D, --database=: Database to use
+  --default-character-set=: Set the default character set
+  --delimiter=: Delimiter to be used
+  --enable-cleartext-plugin: Enable/disable the clear text authentication plugin
+  -e, --execute=: Execute command and quit
+  -E, --vertical: Print the output of a query (rows) vertically
+  -f, --force: Continue even if we get an SQL error
+  --histignore=*: A colon-separated list of patterns to keep statements from getting logged into syslog and mysql history
+  -G, --named-commands: Enable named commands
+  -i, --ignore-spaces: Ignore space after function names
+  --init-command=: Single SQL Command to execute when connecting to MySQL server
+  --init-command-add=: Add SQL command to the list to execute when connecting to MySQL server
+  --local-infile: Enable/disable LOAD DATA LOCAL INFILE
+  -b, --no-beep: Turn off beep on error
+  -h, --host=: Connect to host
+  --dns-srv-name=: Connect to a DNS SRV resource
+  -H, --html: Produce HTML output
+  -X, --xml: Produce XML output
+  --line-numbers: Write line numbers for errors
+  -L, --skip-line-numbers: Don't write line number for errors
+  -n, --unbuffered: Flush buffer after each query
+  --column-names: Write column names in results
+  -N, --skip-column-names: Don't write column names in results
+  --sigint-ignore: Ignore SIGINT (CTRL-C)
+  -o, --one-database: Ignore statements except those that occur while the default database is the one named at the command line
+  --pager?: Pager to use to display results
+  -p, --password?: Password to use when connecting to server
+  --password1?: Password for first factor authentication plugin
+  --password2?: Password for second factor authentication plugin
+  --password3?: Password for third factor authentication plugin
+  -P, --port=: Port number to use for connection or 0 for default to, in order of preference, my.cnf, $MYSQL_TCP_PORT, /etc/services, built-in default (3306)
+  --prompt=: Set the mysql prompt to this value
+  --protocol=: The protocol to use for connection
+  -q, --quick: Don't cache result, print it row by row
+  -r, --raw: Write fields without conversion
+  --reconnect: Reconnect if the connection is lost
+  -s, --silent: Be more silent
+  -S, --socket=: The socket file to use for connection
+  --server-public-key-path=: File path to the server public RSA key in PEM format
+  --get-server-public-key: Get server public key
+  --ssl-mode=: SSL connection mode
+  --ssl-ca=: CA file in PEM format
+  --ssl-capath=: CA directory
+  --ssl-cert=: X509 cert in PEM format
+  --ssl-cipher=: SSL cipher to use
+  --ssl-key=: X509 key in PEM format
+  --ssl-crl=: Certificate revocation list
+  --ssl-crlpath=: Certificate revocation list path
+  --tls-version=: TLS version to use, permitted values are
+  --ssl-fips-mode=: SSL FIPS mode (applies only for OpenSSL); permitted values are
+  --tls-ciphersuites=: TLS v1.3 cipher to use
+  --tls-kex=: TLS key exchange groups to use
+  --force-pqc: If set to ON, require a PQC-compatible TLS key exchange
+  --use-pqc-sign: If set to OFF, advertise only classical TLS handshake signature algorithms
+  --ssl-session-data=: Session data file to use to enable ssl session reuse
+  --ssl-session-data-continue-on-failed-reuse: If set to ON, this option will allow connection to succeed even if session data cannot be reused
+  --tls-sni-servername=: The SNI server name to pass to server
+  -t, --table: Output in table format
+  --tee=: Append everything into outfile
+  -u, --user=: User for login if not current user
+  -U, --safe-updates: Only allow UPDATE and DELETE that uses keys
+  --i-am-a-dummy: Only allow UPDATE and DELETE that uses keys
+  -v, --verbose: Write more
+  -V, --version: Output version information and exit
+  -w, --wait: Wait and retry if connection is down
+  --connect-timeout=: Number of seconds before connection timeout
+  --max-allowed-packet=: The maximum packet length to send to or receive from server
+  --net-buffer-length=: The buffer size for TCP/IP and socket communication
+  --select-limit=: Automatic limit for SELECT when using --safe-updates
+  --max-join-size=: Automatic limit for rows in a join when using --safe-updates
+  --show-warnings: Show warnings after every statement
+  -j, --syslog: Log filtered interactive commands to syslog
+  --plugin-dir=: Directory for client-side plugins
+  --default-auth=: Default authentication client-side plugin to use
+  --binary-mode: By default, ASCII '\0' is disallowed and '\r\n' is translated to '\n'
+  --connect-expired-password: Notify the server that this client is prepared to handle expired password sandbox mode
+  --network-namespace=: Network namespace to use for connection via tcp with a server
+  --compression-algorithms=: Use compression algorithm in server/client protocol
+  --zstd-compression-level=: Use this compression level in the client/server protocol, in case --compression-algorithms=zstd
+  --load-data-local-dir=: Directory path safe for LOAD DATA LOCAL INFILE to read from
+  --authentication-oci-client-config-profile=: Specifies the configuration profile whose configuration options are to be read from the OCI configuration file
+  --oci-config-file=: Specifies the location of the OCI configuration file
+  --authentication-openid-connect-client-id-token-file=: Specifies the location of the ID token file
+  --telemetry-client: Load the telemetry_client plugin
+  --plugin-authentication-webauthn-client-preserve-privacy: Allows selection of discoverable credential to be used for signing challenge
+  --plugin-authentication-webauthn-device=: Specifies what libfido2 device to use
+  --register-factor=: Specifies factor for which registration needs to be done for
+  --system-command: Enable or disable (by default) the 'system' mysql command
+  --print-defaults: Print the program argument list and exit
+  --no-defaults: Don't read default options from any option file, except for login file
+  --defaults-file=: 'Only read default options from the given file #'
+  --defaults-extra-file=: Read this file after the global files are read
+  --defaults-group-suffix=: Also read groups with concat(group, suffix)
+  --login-path=: Read this path from the login file
+  --no-login-paths: Don't read login paths from the login path file
+completion:
+  flag:
+    character-sets-dir:
+      - $directories
+    database:
+      - $(bash ~/.config/carapace/argc/run.bash mysql _choice_mysql_database database mysql database) ||| $nospace(=:/,)
+    protocol:
+      - tcp
+      - socket
+      - pipe
+      - memory
+    socket:
+      - $files
+    server-public-key-path:
+      - $files
+    ssl-ca:
+      - $files
+    ssl-capath:
+      - $directories
+    ssl-cert:
+      - $files
+    ssl-key:
+      - $files
+    ssl-crl:
+      - $files
+    ssl-crlpath:
+      - $files
+    tls-version:
+      - TLSv1.2
+      - TLSv1.3
+    ssl-fips-mode:
+      - OFF
+      - ON
+      - STRICT
+    ssl-session-data:
+      - $files
+    plugin-dir:
+      - $directories
+    compression-algorithms:
+      - zstd
+      - zlib
+      - uncompressed
+    load-data-local-dir:
+      - $directories
+    oci-config-file:
+      - $files
+    authentication-openid-connect-client-id-token-file:
+      - $files
+    defaults-file:
+      - $files
+    defaults-extra-file:
+      - $files
+  positional:
+    - - $(bash ~/.config/carapace/argc/run.bash mysql _choice_mysql_database - mysql database) ||| $nospace(=:/,)

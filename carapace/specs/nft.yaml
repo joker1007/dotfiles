@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: nft
+description: Administration tool of the nftables framework for packet filtering and classification
+flags:
+  -h, --help: Show this help
+  -v, --version: Show version information
+  -V: Show extended version information
+  -f, --file=: Read input from <filename>
+  -D, --define=: Define variable, e.g. --define foo=1.2.3.4
+  -i, --interactive: Read input from interactive CLI
+  -I, --includepath=: Add <directory> to the paths searched for include files
+  -c, --check: Check commands validity without actually applying the changes
+  -o, --optimize: Optimize ruleset
+  -a, --handle: Output rule handle
+  -s, --stateless: Omit stateful information of ruleset
+  -t, --terse: Omit contents of sets
+  -S, --service: Translate ports to service names as described in /etc/services
+  -N, --reversedns: Translate IP addresses to names
+  -u, --guid: Print UID/GID as defined in /etc/passwd and /etc/group
+  -n, --numeric: Print fully numerical output
+  -y, --numeric-priority: Print chain priority numerically
+  -p, --numeric-protocol: Print layer 4 protocols numerically
+  -T, --numeric-time: Print time values numerically
+  -e, --echo: Echo what has been added, inserted or replaced
+  -j, --json: Format output in JSON
+  -d, --debug=*: Specify debugging level
+completion:
+  flag:
+    file:
+      - $files
+    includepath:
+      - $directories
+    debug:
+      - $uniquelist(,)
+      - scanner
+      - parser
+      - eval
+      - netlink
+      - mnl
+      - proto-ctx
+      - segtree
+      - all
+  positionalany:
+    - $(bash ~/.config/carapace/argc/run.bash nft _choice_nft_cmds - nft cmds) ||| $nospace(=:/,)

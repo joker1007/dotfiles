@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: netstat
+description: Print network connections, routing tables, interface statistics, masquerade connections, and multicast memberships
+flags:
+  -r, --route: Display the kernel routing tables
+  -g, --groups: Display multicast group membership information for IPv4 and IPv6
+  -i, --interfaces: Display a table of all network interfaces
+  -M, --masquerade: Display a list of masqueraded connections
+  -s, --statistics: Display summary statistics for each protocol
+  -t, --tcp: ""
+  -u, --udp: ""
+  -U, --udplite: ""
+  -S, --sctp: ""
+  -w, --raw: ""
+  -2, --l2cap: ""
+  -f, --rfcomm: ""
+  -N, --symbolic: ""
+  -4, --inet: ""
+  --ip: ""
+  --tcpip: ""
+  -6, --inet6: ""
+  -x, --unix: ""
+  --ax25: ""
+  --x25: ""
+  --rose: ""
+  --ash: ""
+  --bluetooth: ""
+  --ipx: ""
+  --netrom: ""
+  --ddp: ""
+  --appletalk: ""
+  --econet: ""
+  --ec: ""
+  -v, --verbose: Tell the user what is going on by being verbose
+  -W, --wide: Do not truncate IP addresses by using output as wide as needed
+  -n, --numeric: Show numerical addresses instead of trying to determine symbolic host, port or user names
+  --numeric-hosts: shows numerical host addresses but does not affect the resolution of port or user names
+  --numeric-ports: shows numerical port numbers but does not affect the resolution of host or user names
+  --numeric-users: shows numerical user IDs but does not affect the resolution of host or port names
+  -A, --protocol=*: Specifies the address families (perhaps better described as low level protocols) for which connections are to be shown
+  -c, --continuous: This will cause netstat to print the selected information every second continuously
+  -e, --extend*: Display additional information
+  -o, --timers: Include information related to networking timers
+  -p, --program: Show the PID and name of the program to which each socket belongs
+  -l, --listening: Show only listening sockets
+  -a, --all: Show both listening and non-listening sockets
+  -F: Print routing information from the FIB
+  -C: Print routing information from the route cache
+  -V, --version: ""
+  -h, --help: ""
+completion:
+  flag:
+    protocol:
+      - $uniquelist(,)
+      - inet
+      - inet6
+      - unix
+      - ipx
+      - ax25
+      - netrom
+      - ddp
+      - bluetooth
+      - econet

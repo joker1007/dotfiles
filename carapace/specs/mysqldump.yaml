@@ -1,0 +1,202 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: mysqldump
+description: Dumping structure and contents of MySQL databases and tables
+flags:
+  --print-defaults: Print the program argument list and exit
+  --no-defaults: Don't read default options from any option file, except for login file
+  --defaults-file=: 'Only read default options from the given file #'
+  --defaults-extra-file=: Read this file after the global files are read
+  --defaults-group-suffix=: Also read groups with concat(group, suffix)
+  --login-path=: Read this path from the login file
+  --no-login-paths: Don't read login paths from the login path file
+  -A, --all-databases: Dump all the databases
+  -Y, --all-tablespaces: Dump all the tablespaces
+  -y, --no-tablespaces: Do not dump any tablespace information
+  --add-drop-database: Add a DROP DATABASE before each create
+  --add-drop-masking-policy: Add a DROP MASKING POLICY before each create
+  --add-drop-table: Add a DROP TABLE before each create
+  --add-drop-trigger: Add a DROP TRIGGER before each create
+  --add-drop-user: Add DROP USER when dumping the user definitions
+  --add-locks: Add locks around INSERT statements
+  --allow-keywords: Allow creation of column names that are keywords
+  --apply-replica-statements: Adds 'STOP REPLICA' prior to 'CHANGE REPLICATION SOURCE' and 'START REPLICA' to bottom of dump
+  --apply-slave-statements: This option is deprecated and will be removed in a future version
+  --bind-address=: IP address to bind to
+  --character-sets-dir=: Directory for character set files
+  --column-statistics: Add an ANALYZE TABLE statement to regenerate any existing column statistics
+  -i, --comments: Write additional information
+  --compatible=: Change the dump to be compatible with a given mode
+  --compact: Give less verbose output (useful for debugging)
+  -c, --complete-insert: Use complete insert statements
+  -C, --compress: Use compression in server/client protocol
+  -a, --create-options: Include all MySQL specific create options
+  -B, --databases: Dump several databases
+  -#, --debug?: This is a non-debug version
+  --debug-check: This is a non-debug version
+  --debug-info: This is a non-debug version
+  --default-character-set=: Set the default character set
+  --delete-source-logs: Rotate logs before the backup, equivalent to FLUSH LOGS, and purge all old binary logs after the backup, equivalent to PURGE LOGS
+  --delete-master-logs: This option is deprecated and will be removed in a future version
+  -K, --disable-keys: '''/*!40000 ALTER TABLE tb_name DISABLE KEYS */; and ''/*!40000 ALTER TABLE tb_name ENABLE KEYS */; will be put in the output'
+  --dump-replica?: This causes the binary log position and filename of the source to be appended to the dumped data output
+  --dump-slave?: This option is deprecated and will be removed in a future version
+  -E, --events: Dump events
+  -e, --extended-insert: Use multiple-row INSERT syntax that include several VALUES lists
+  --fields-terminated-by=: Fields in the output file are terminated by the given string
+  --fields-enclosed-by=: Fields in the output file are enclosed by the given character
+  --fields-optionally-enclosed-by=: Fields in the output file are optionally enclosed by the given character
+  --fields-escaped-by=: Fields in the output file are escaped by the given character
+  -F, --flush-logs: Flush logs file in server before starting dump
+  --flush-privileges: Emit a FLUSH PRIVILEGES statement after dumping the mysql database
+  -f, --force: Continue even if we get an SQL error
+  -?, --help: Display this help message and exit
+  --hex-blob: Dump binary strings (BINARY, VARBINARY, BLOB) in hexadecimal format
+  -h, --host=: Connect to host
+  --ignore-error=*: A comma-separated list of error numbers to be ignored if encountered during dump
+  --ignore-table=*: Do not dump the specified table
+  --exclude-user=*: Do not dump the specified user account
+  --include-user=*: Dump the specified user account
+  --include-source-host-port: Adds 'SOURCE_HOST=<host>, SOURCE_PORT=<port>' to 'CHANGE REPLICATION SOURCE TO..' in dump produced with --dump-replica
+  --include-master-host-port: This option is deprecated and will be removed in a future version
+  --insert-ignore: Insert rows with INSERT IGNORE
+  --lines-terminated-by=: Lines in the output file are terminated by the given string
+  -x, --lock-all-tables: Locks all tables across all databases
+  -l, --lock-tables: Lock all tables for read
+  --log-error=: Append warnings and errors to given file
+  --mysqld-long-query-time=: Set long_query_time for the session of this dump
+  --source-data?: This causes the binary log position and filename to be appended to the output
+  --masking-policies: Dump masking policies as logical definitions in the form of CREATE MASKING POLICY
+  --master-data?: This option is deprecated and will be removed in a future version
+  --max-allowed-packet=: The maximum packet length to send to or receive from server
+  --net-buffer-length=: The buffer size for TCP/IP and socket communication
+  --no-autocommit: Wrap tables with autocommit/commit statements
+  -n, --no-create-db: Suppress the CREATE DATABASE ... IF EXISTS statement that normally is output for each dumped database if --all-databases or --databases is given
+  -t, --no-create-info: Don't write table creation info
+  -d, --no-data: No row information
+  -N, --no-set-names: Same as --skip-set-charset
+  --opt: Same as --add-drop-table, --add-locks, --create-options, --quick, --extended-insert, --lock-tables, --set-charset, and --disable-keys
+  --order-by-primary: Sorts each table's rows by primary key, or first unique key, if such a key exists
+  -p, --password?: Password to use when connecting to server
+  --password1?: Password for first factor authentication plugin
+  --password2?: Password for second factor authentication plugin
+  --password3?: Password for third factor authentication plugin
+  -P, --port=: Port number to use for connection
+  --protocol=: The protocol to use for connection
+  -q, --quick: Don't buffer query, dump directly to stdout
+  -Q, --quote-names: Quote table and column names
+  --replace: Use REPLACE INTO instead of INSERT INTO
+  -r, --result-file=: Direct output to a given file
+  -R, --routines: Dump stored routines (functions and procedures)
+  --set-charset: Add 'SET NAMES default_character_set' to the output
+  --set-gtid-purged=: Add 'SET @@GLOBAL.GTID_PURGED' to the output
+  --single-transaction: Creates a consistent snapshot by dumping all tables in a single transaction
+  --dump-date: Put a dump date to the end of the output
+  --skip-opt: Disable --opt
+  -S, --socket=: The socket file to use for connection
+  --server-public-key-path=: File path to the server public RSA key in PEM format
+  --get-server-public-key: Get server public key
+  --ssl-mode=: SSL connection mode
+  --ssl-ca=: CA file in PEM format
+  --ssl-capath=: CA directory
+  --ssl-cert=: X509 cert in PEM format
+  --ssl-cipher=: SSL cipher to use
+  --ssl-key=: X509 key in PEM format
+  --ssl-crl=: Certificate revocation list
+  --ssl-crlpath=: Certificate revocation list path
+  --tls-version=: TLS version to use
+  --ssl-fips-mode=: SSL FIPS mode (applies only for OpenSSL)
+  --tls-ciphersuites=: TLS v1.3 cipher to use
+  --tls-kex=: TLS key exchange groups to use
+  --force-pqc: If set to ON, require a PQC-compatible TLS key exchange
+  --use-pqc-sign: If set to OFF, advertise only classical TLS handshake signature algorithms
+  --ssl-session-data=: Session data file to use to enable ssl session reuse
+  --ssl-session-data-continue-on-failed-reuse: If set to ON, this option will allow connection to succeed even if session data cannot be reused
+  --tls-sni-servername=: The SNI server name to pass to server
+  -T, --tab=: Create tab-separated textfile for each table to given path
+  --tables: Overrides option --databases (-B)
+  --output-as-version=: Defines what is the terminology used in the dump for replica and event commands, allowing to create dumps that are compatible with lower versions that only accept deprecated commands
+  --triggers: Dump triggers for each dumped table
+  --tz-utc: SET TIME_ZONE='+00:00' at top of dump to allow dumping of TIMESTAMP data when a server has data in different time zones or data is being moved between servers with different time zones
+  -u, --user=: User for login if not current user
+  --users: Dump user accounts as logical definitions in the form of CREATE USER and GRANT statements
+  -v, --verbose: Print info about the various stages
+  -V, --version: Output version information and exit
+  -w, --where=: Dump only selected records
+  -X, --xml: Dump a database as well formed XML
+  --plugin-dir=: Directory for client-side plugins
+  --default-auth=: Default authentication client-side plugin to use
+  --enable-cleartext-plugin: Enable/disable the clear text authentication plugin
+  -M, --network-timeout: Allows huge tables to be dumped by setting max_allowed_packet to maximum value and net_read_timeout/net_write_timeout to large value
+  --show-create-table-skip-secondary-engine: Controls whether SECONDARY_ENGINE CREATE TABLE clause should be dumped or not
+  --compression-algorithms=*: Use compression algorithm in server/client protocol
+  --zstd-compression-level=: Use this compression level in the client/server protocol, in case --compression-algorithms=zstd
+  --skip-generated-invisible-primary-key: Controls whether generated invisible primary key and key column should be dumped or not
+  --init-command=: Single SQL Command to execute when connecting to MySQL server
+  --init-command-add=: Add SQL command to the list to execute when connecting to MySQL server
+  --ignore-views: Skip dumping table views
+  --extended-insert-multiline: New line per row in extended insert mode
+completion:
+  flag:
+    defaults-file:
+      - $files
+    defaults-extra-file:
+      - $files
+    character-sets-dir:
+      - $directories
+    compatible:
+      - ANSI
+    ignore-table:
+      - $(bash ~/.config/carapace/argc/run.bash mysqldump _choice_ignore_table ignore_table mysqldump database tables) ||| $nospace(=:/,)
+    log-error:
+      - $files
+    protocol:
+      - tcp
+      - socket
+      - pipe
+      - memory
+    set-gtid-purged:
+      - ON
+      - COMMENTED
+      - OFF
+      - AUTO
+    server-public-key-path:
+      - $files
+    ssl-ca:
+      - $files
+    ssl-capath:
+      - $directories
+    ssl-cert:
+      - $files
+    ssl-key:
+      - $files
+    ssl-crl:
+      - $files
+    ssl-crlpath:
+      - $files
+    tls-version:
+      - TLSv1.2
+      - TLSv1.3
+    ssl-fips-mode:
+      - OFF
+      - ON
+      - STRICT
+    ssl-session-data:
+      - $files
+    tab:
+      - $directories
+    output-as-version:
+      - SERVER
+      - BEFORE_8_0_23
+      - BEFORE_8_2_0
+    plugin-dir:
+      - $directories
+    compression-algorithms:
+      - $uniquelist(,)
+      - zstd
+      - zlib
+      - uncompressed
+  positional:
+    - - $(bash ~/.config/carapace/argc/run.bash mysqldump _choice_database - mysqldump database tables) ||| $nospace(=:/,)
+  positionalany:
+    - $(bash ~/.config/carapace/argc/run.bash mysqldump _choice_table - mysqldump database tables) ||| $nospace(=:/,)

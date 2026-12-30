@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: ninja
+description: if targets are unspecified, builds the 'default' target (see manual)
+flags:
+  --version: print ninja version ("1.13.2")
+  -v, --verbose: show all command lines while building
+  --quiet: don't show progress status, just command output
+  -C=: change to DIR before doing anything else
+  -f=: specify input build file [default=build.ninja]
+  -j=: run N jobs in parallel (0 means infinity) [default=22 on this system]
+  -k=: keep going until N jobs fail (0 means infinity) [default=1]
+  -l=: do not start new jobs if the load average is greater than N
+  -n: dry run (don't run commands but act like they succeeded)
+  -d=: enable debugging (use '-d list' to list modes)
+  -t=: run a subtool (use '-t list' to list subtools) terminates toplevel options; further flags are passed to the tool
+  -w=: adjust warnings (use '-w list' to list warnings)
+  -h: Print help
+  -help: Print help
+completion:
+  flag:
+    C:
+      - $directories
+    f:
+      - $files
+    d:
+      - $(bash ~/.config/carapace/argc/run.bash ninja _choice_d d ninja targets) ||| $nospace(=:/,)
+    t:
+      - $(bash ~/.config/carapace/argc/run.bash ninja _choice_t t ninja targets) ||| $nospace(=:/,)
+    w:
+      - $(bash ~/.config/carapace/argc/run.bash ninja _choice_w w ninja targets) ||| $nospace(=:/,)
+  positionalany:
+    - $(bash ~/.config/carapace/argc/run.bash ninja _choice_targets - ninja targets) ||| $nospace(=:/,)

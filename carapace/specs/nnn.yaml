@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: nnn
+description: The unorthodox terminal file manager
+flags:
+  -a: auto-setup temporary NNN_FIFO (refer to the ENVIRONMENT section)
+  -A: disable directory auto-enter on unique filter match
+  -b=: specify bookmark key to open
+  -B: 'use bsdtar for archives (default: atool)'
+  -c: indicates that the opener is a cli-only opener (overrides -e)
+  -C: 8-color scheme - color directories by context, disable file colors
+  -d: detail mode
+  -D: show directories in context color with NNN_FCOLORS set
+  -e: open text files in $VISUAL (else $EDITOR, fallback vi) [preferably CLI]
+  -E: use $EDITOR for internal undetached edits
+  -f: use history file
+  -F=: fifo notification mode
+  -g: use regex filters instead of substring match
+  -H: show hidden files
+  -i: show current file information in info bar (may be slow)
+  -J: disable auto-advance on selection
+  -K: test for keybind collision and exit
+  -l=: number of lines to move per mouse wheel scroll
+  -n: start in type-to-nav mode
+  -o: open files only on Enter key
+  -p=: copy (or pick) selection to file, or stdout if file='-'
+  -P=: specify plugin key to run
+  -Q: disable confirmation on quit with multiple contexts active
+  -r: show cp, mv progress (Linux-only, needs advcpmv; ^T shows the progress on BSD/macOS)
+  -R: disable rollover at edges
+  -s=: load a session by name
+  -S: persistent session
+  -t=: idle timeout in seconds to lock terminal
+  -T=: sort order (refer to the SORTING section)
+  -u: use selection if available, don't prompt to choose between selection and hovered entry
+  -U: show user and group names in status bar
+  -V: show version and exit
+  -x: show notifications on selection cp, mv, rm completion (requires the .ntfy plugin) copy path to system clipboard on selection (requires the .cbcp plugin) show xterm title (if non-picker mode)
+  -z: 'use fuzzy filters (fuzzy match: all characters in filter appear in order)'
+  "-0": use null separator (instead of newline) to separate file paths in picker mode outout
+  -h: show program help and exit
+  -help: Print help
+  -version: Print version
+completion:
+  flag:
+    b:
+      - $(bash ~/.config/carapace/argc/run.bash nnn _choice_bookmark b nnn path) ||| $nospace(=:/,)
+    F:
+      - "0\tnotify as previewer"
+      - "1\tnotify as explorer"
+    p:
+      - $files
+    P:
+      - $(bash ~/.config/carapace/argc/run.bash nnn _choice_plugin P nnn path) ||| $nospace(=:/,)
+    s:
+      - $(bash ~/.config/carapace/argc/run.bash nnn _choice_session s nnn path) ||| $nospace(=:/,)
+    T:
+      - "a\tapparent disk usage, how large the file appears to be, can be bigger than actual disk usage in sparse files"
+      - "d\tdisk usage, amount of data taken on disk, a multiple of the block size"
+      - "e\textension of the file"
+      - "r\treverse the current order (not available with -T)"
+      - "s\tsize of file, amount of data stored in the file"
+      - "t\ttime, this depends on the currently selected time type which can be changed using the T key"
+      - "v\tversion, sorts by filename while treating digit characters numerically"
+  positional:
+    - - $files

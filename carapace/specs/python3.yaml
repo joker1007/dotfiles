@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: python3
+description: an interpreted, interactive, object-oriented programming language
+flags:
+  -b: issue warnings about converting bytes/bytearray to str and comparing bytes/bytearray with str or bytes with int
+  -B: don't write .pyc files on import; also PYTHONDONTWRITEBYTECODE=x
+  -c=: program passed in as string (terminates option list)
+  -d: turn on parser debugging output (for experts only, only works on debug builds); also PYTHONDEBUG=x
+  -E: ignore PYTHON* environment variables (such as PYTHONPATH)
+  -h, --help: print this help message and exit (also -? or --help)
+  -i: inspect interactively after running script; forces a prompt even if stdin does not appear to be a terminal; also PYTHONINSPECT=x
+  -I: isolate Python from the user's environment (implies -E, -P and -s)
+  -m=: run library module as a script (terminates option list)
+  -O: remove assert and __debug__-dependent statements; add .opt-1 before .pyc extension; also PYTHONOPTIMIZE=x
+  -OO: do -O changes and also discard docstrings; add .opt-2 before .pyc extension
+  -P: don't prepend a potentially unsafe path to sys.path; also PYTHONSAFEPATH
+  -q: don't print version and copyright messages on interactive startup
+  -s: don't add user site directory to sys.path; also PYTHONNOUSERSITE=x
+  -S: don't imply 'import site' on initialization
+  -u: force the stdout and stderr streams to be unbuffered; this option has no effect on stdin; also PYTHONUNBUFFERED=x
+  -v*: verbose (trace import statements); also PYTHONVERBOSE=x
+  -V, --version*: print the Python version number and exit (also --version)
+  -W=: warning control; arg is action:message:category:module:lineno also PYTHONWARNINGS=arg
+  -x: 'skip first line of source, allowing use of non-Unix forms of #!cmd'
+  -X=: set implementation-specific option
+  --check-hash-based-pycs=: control how Python invalidates hash-based .pyc files
+  --help-env: print help about Python environment variables and exit
+  --help-xoptions: print help about implementation-specific -X options and exit
+  --help-all: print complete help information and exit
+completion:
+  flag:
+    m:
+      - $(bash ~/.config/carapace/argc/run.bash python3 _choice_module m python3 file stdin arg) ||| $nospace(=:/,)
+    W:
+      - $(bash ~/.config/carapace/argc/run.bash python3 _choice_warning W python3 file stdin arg) ||| $nospace(=:/,)
+    X:
+      - $(bash ~/.config/carapace/argc/run.bash python3 _choice_xoption X python3 file stdin arg) ||| $nospace(=:/,)
+    check-hash-based-pycs:
+      - always
+      - default
+      - never
+  positional:
+    - - $files
+    - - '-'
+  positionalany:
+    - $files

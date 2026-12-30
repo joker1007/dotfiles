@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: less
+description: Pager program similar to more
+flags:
+  -?, --help: Display help (from command line)
+  -a, --search-skip-screen: Search skips current screen
+  -A, --SEARCH-SKIP-SCREEN: Search starts just after target line
+  -b, --buffers=: Number of buffers
+  -B, --auto-buffers: Don't automatically allocate buffers for pipes
+  -c, --clear-screen: Repaint by clearing rather than scrolling
+  -d, --dumb: Dumb terminal
+  -D, --color=: Set screen colors
+  -e, --quit-at-eof: Quit at end of file
+  -E, --QUIT-AT-EOF: Quit at end of file
+  -f, --force: Force open non-regular files
+  -F, --quit-if-one-screen: Quit if entire file fits on first screen
+  -g, --hilite-search: Highlight only last match for searches
+  -G, --HILITE-SEARCH: Don't highlight any matches for searches
+  -h, --max-back-scroll=: Backward scroll limit
+  -i, --ignore-case: Ignore case in searches that do not contain uppercase
+  -I, --IGNORE-CASE: Ignore case in all searches
+  -j, --jump-target=: Screen position of target lines
+  -J, --status-column: Display a status column at left edge of screen
+  -k, --lesskey-file=: Use a compiled lesskey file
+  -K, --quit-on-intr: Exit less in response to ctrl-C
+  -L, --no-lessopen: Ignore the LESSOPEN environment variable
+  -m, --long-prompt: Set prompt style
+  -M, --LONG-PROMPT: Set prompt style
+  -n, --line-numbers: Suppress line numbers in prompts and messages
+  -N, --LINE-NUMBERS: Display line number at start of each line
+  -o, --log-file=: Copy to log file (standard input only)
+  -O, --LOG-FILE=: Copy to log file (unconditionally overwrite)
+  -p, --pattern=: Start at pattern (from command line)
+  -P, --prompt=: Define new prompt
+  -q, --quiet: Quiet the terminal bell
+  -Q, --QUIET: Quiet the terminal bell
+  --silent: Quiet the terminal bell
+  --SILENT: Quiet the terminal bell
+  -r, --raw-control-chars: Output "raw" control characters
+  -R, --RAW-CONTROL-CHARS: Output "raw" control characters
+  -s, --squeeze-blank-lines: Squeeze multiple blank lines
+  -S, --chop-long-lines: Chop (truncate) long lines rather than wrapping
+  -t, --tag=: Find a tag
+  -T, --tag-file=: Use an alternate tags file
+  -u, --underline-special: Change handling of backspaces, tabs and carriage returns
+  -U, --UNDERLINE-SPECIAL: Change handling of backspaces, tabs and carriage returns
+  -V, --version: Display the version number of "less"
+  -w, --hilite-unread: Highlight first new line after forward-screen
+  -W, --HILITE-UNREAD: Highlight first new line after any forward movement
+  -x, --tabs=*: Set tab stops
+  -X, --no-init: Don't use termcap init/deinit strings
+  -y, --max-forw-scroll=: Forward scroll limit
+  -z, --window=: Set size of window
+  --quotes=: Set shell quote characters
+  --tilde: Don't display tildes after end of file
+  --shift=: Set horizontal scroll amount (0 = one half screen width)
+  --exit-follow-on-close: Exit F command on a pipe when writer closes pipe
+  --file-size: Automatically determine the size of the input file
+  --follow-name: The F command changes files if the input file is renamed
+  --header=: Use L lines (starting at line N) and C columns as headers
+  --incsearch: Search file as each pattern character is typed in
+  --intr=: Use C instead of ^X to interrupt a read
+  --lesskey-context=: Use lesskey source file contents
+  --lesskey-src=: Use a lesskey source file
+  --line-num-width=: Set the width of the -N line number field to N characters
+  --match-shift=: Show at least N characters to the left of a search match
+  --modelines=: Read N lines from the input file and look for vim modelines
+  --mouse: Enable mouse input
+  --no-keypad: Don't send termcap keypad init/deinit strings
+  --no-histdups: Remove duplicates from command history
+  --no-number-headers: Don't give line numbers to header lines
+  --no-search-header-lines: Searches do not include header lines
+  --no-search-header-columns: Searches do not include header columns
+  --no-search-headers: Searches do not include header lines or columns
+  --no-vbell: Disable the terminal's visual bell
+  --redraw-on-quit: Redraw final screen when quitting
+  --rscroll=: Set the character used to mark truncated lines
+  --save-marks: Retain marks across invocations of less
+  --search-options=: Set default options for every search
+  --show-preproc-errors: Display a message if preprocessor exits with an error status
+  --proc-backspace: Process backspaces for bold/underline
+  --PROC-BACKSPACE: Treat backspaces as control characters
+  --proc-return: Delete carriage returns before newline
+  --PROC-RETURN: Treat carriage returns as control characters
+  --proc-tab: Expand tabs to spaces
+  --PROC-TAB: Treat tabs as control characters
+  --status-col-width=: Set the width of the -J status column to N characters
+  --status-line: Highlight or color the entire line containing a mark
+  --use-backslash: Subsequent options use backslash as escape char
+  --use-color: Enables colored text
+  --wheel-lines=: Each click of the mouse wheel moves N lines
+  --wordwrap: Wrap lines at spaces
+completion:
+  flag:
+    lesskey-file:
+      - $files
+    log-file:
+      - $files
+    LOG-FILE:
+      - $files
+    tag-file:
+      - $files
+    lesskey-src:
+      - $files
+    search-options:
+      - $(bash ~/.config/carapace/argc/run.bash less _choice_search_options search_options less file) ||| $nospace(=:/,)
+  positionalany:
+    - $files

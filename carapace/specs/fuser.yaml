@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: fuser
+description: identify processes using files or sockets
+flags:
+  -a, --all: Show all files specified on the command line
+  -c: Same as -m option, used for POSIX compatibility
+  -f: Silently ignored, used for POSIX compatibility
+  -k, --kill: Kill processes accessing the file
+  -i, --interactive: Ask the user for confirmation before killing a process
+  -I, --inode: For the name space file let all comparisons be based on the inodes of the specified file(s) and never on the file names even on network based file systems
+  -l, --list-signals: List all known signal names
+  -m, --mount=: NAME specifies a file on a mounted file system or a block device that is mounted
+  -M, --ismountpoint: Request will be fulfilled only if NAME specifies a mountpoint
+  -w: Kill only processes which have write access
+  -n, --namespace=: Select a different name space
+  -s, --silent: Silent operation
+  -SIGNAL=: Use the specified signal instead of SIGKILL when killing processes
+  -u, --user: Append the user name of the process owner to each PID
+  -v, --verbose: Verbose mode
+  -V, --version: Display version information
+  -4, --ipv4: Search only for IPv4 sockets
+  -6, --ipv6: Search only for IPv6 sockets
+  -h: Print help
+  -help: Print help
+completion:
+  flag:
+    mount:
+      - $(bash ~/.config/carapace/argc/run.bash fuser _choice_name mount fuser name) ||| $nospace(=:/,)
+    namespace:
+      - "file\tfile names, the default"
+      - "udp\tlocal UDP ports"
+      - "tcp\tlocal TCP ports"
+    SIGNAL:
+      - $(bash ~/.config/carapace/argc/run.bash fuser _choice_signal SIGNAL fuser name) ||| $nospace(=:/,)
+  positionalany:
+    - $(bash ~/.config/carapace/argc/run.bash fuser _choice_name - fuser name) ||| $nospace(=:/,)

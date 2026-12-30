@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: ifconfig
+description: configure a network interface
+parsing: non-interspersed
+flags:
+  -a: display all interfaces which are currently available, even if down
+  -s: display a short list (like netstat -i)
+  -v: be more verbose for some error conditions
+  -h: Print help
+  -help: Print help
+  -V: Print version
+  -version: Print version
+completion:
+  positionalany:
+    - $(bash ~/.config/carapace/argc/run.bash ifconfig _choice_args - ifconfig args) ||| $nospace(=:/,)

@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: lsd
+description: An ls command with a lot of pretty colors and some other stuff
+flags:
+  -a, --all: Do not ignore entries starting with .
+  -A, --almost-all: Do not list implied . and ..
+  --color=: 'When to use terminal colours [default: auto]'
+  --icon=: 'When to print the icons [default: auto]'
+  --icon-theme=: 'Whether to use fancy or unicode icons [default: fancy]'
+  -F, --classify: Append indicator (one of */=>@|) at the end of the file names
+  -l, --long: Display extended file metadata as a table
+  --ignore-config: Ignore the configuration file
+  --config-file=: Provide a custom lsd configuration file
+  -1, --oneline: Display one entry per line
+  -R, --recursive: Recurse into directories
+  -h, --human-readable: For ls compatibility purposes ONLY, currently set by default
+  --tree: Recurse into directories and present the result as a tree
+  --depth=: Stop recursing into directories after reaching specified depth
+  -d, --directory-only: Display directories themselves, and not their contents (recursively when used with --tree)
+  --permission=: 'How to display permissions [default: rwx for linux, attributes for windows]'
+  --size=: 'How to display size [default: default]'
+  --total-size: Display the total size of directories
+  --date=: 'How to display date [default: date]'
+  -t, --timesort: Sort by time modified
+  -S, --sizesort: Sort by size
+  -X, --extensionsort: Sort by file extension
+  -G, --gitsort: Sort by git status
+  -v, --versionsort: Natural sort of (version) numbers within text
+  --sort=: Sort by TYPE instead of name
+  -U, --no-sort: Do not sort
+  -r, --reverse: Reverse the order of the sort
+  --group-dirs=: Sort the directories then the files
+  --group-directories-first: Groups the directories at the top before the files
+  --blocks=: Specify the blocks that will be displayed and in what order
+  --classic: Enable classic mode (display output similar to ls)
+  --no-symlink: Do not display symlink target
+  -I, --ignore-glob=*: Do not display files/directories with names matching the glob pattern(s)
+  -i, --inode: Display the index number of each file
+  -g, --git: Show git status on file and directory" Only when used with --long option
+  -L, --dereference: When showing file information for a symbolic link, show information for the file the link references rather than for the link itself
+  -Z, --context: Print security context (label) of each file
+  --hyperlink=: 'Attach hyperlink to filenames [default: never]'
+  --header: Display block headers
+  --truncate-owner-after=: Truncate the user and group names if they exceed a certain number of characters
+  --truncate-owner-marker=: Truncation marker appended to a truncated user or group name
+  -N, --literal: Print entry names without quoting
+  --help: Print help information
+  -V, --version: Print version
+completion:
+  flag:
+    color:
+      - always
+      - auto
+      - never
+    icon:
+      - always
+      - auto
+      - never
+    icon-theme:
+      - fancy
+      - unicode
+    config-file:
+      - $files
+    permission:
+      - rwx
+      - octal
+      - attributes
+      - disable
+    size:
+      - default
+      - short
+      - bytes
+    date:
+      - date
+      - locale
+      - relative
+      - +date-time-format
+    sort:
+      - size
+      - time
+      - version
+      - extension
+      - git
+      - none
+    group-dirs:
+      - none
+      - first
+      - last
+    blocks:
+      - permission
+      - user
+      - group
+      - context
+      - size
+      - date
+      - name
+      - inode
+      - links
+      - git
+    hyperlink:
+      - always
+      - auto
+      - never
+  positionalany:
+    - $files

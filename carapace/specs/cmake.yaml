@@ -1,0 +1,214 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: cmake
+description: Specify a source directory to (re-)generate a build system for it in the current working directory
+flags:
+  -S=: Explicitly specify a source directory
+  -B=: Explicitly specify a build directory
+  -C=: Pre-load a script to populate the cache
+  -D=: Create or update a cmake cache entry
+  -U=: Remove matching entries from CMake cache
+  -G=: Specify a build system generator
+  -T=: Specify toolset name if supported by generator
+  -A=: Specify platform name if supported by generator
+  --toolchain=: Specify toolchain file [CMAKE_TOOLCHAIN_FILE]
+  --install-prefix=: Specify install directory [CMAKE_INSTALL_PREFIX]
+  --project-file=: Specify an alternate project file name
+  -W=: Enable the specified category of warnings
+  -Wno=: Suppress the specified category of warnings
+  -Werror=: Make the specified category of warnings errors
+  -Wno-error=: Make the specified category of warnings not errors
+  --preset=: Specify a configure preset
+  --presets-file=: Specify the path to a presets file
+  --list-presets=: List available presets
+  --workflow?: Run a workflow preset
+  -E: CMake command mode
+  -L: List non-advanced cached variables
+  -LR=: Show cached variables that match the regex
+  --fresh: Configure a fresh build tree, removing any existing cache file
+  --build=: Build a CMake-generated project binary tree
+  --install=: Install a CMake-generated project binary tree
+  --open=: Open generated project in the associated application
+  -N: View mode only
+  -P=: Process script mode
+  --find-package: Legacy pkg-config like mode
+  --graphviz=: Generate graphviz of dependencies, see CMakeGraphVizOptions.cmake for more
+  --system-information?: Dump information about this system
+  --print-config-dir: Print CMake config directory for user-wide FileAPI queries
+  --log-level=: Set the verbosity of messages from CMake files
+  --loglevel=: Set the verbosity of messages from CMake files
+  --log-context: Prepend log messages with context, if given
+  --debug-trycompile: Do not delete the try_compile build tree
+  --debug-output: Put cmake in a debug mode
+  --debug-find: Put cmake find in a debug mode
+  --debug-find-pkg=*: Limit cmake debug-find to the comma-separated list of packages
+  --debug-find-var=*: Limit cmake debug-find to the comma-separated list of result variables
+  --trace: Put cmake in trace mode
+  --trace-expand: Put cmake in trace mode with variable expansion
+  --trace-format=: Set the output format of the trace
+  --trace-source=*: Trace only this CMake file/module
+  --trace-redirect=: Redirect trace output to a file instead of stderr
+  --check-system-vars: Find problems with variable usage in system files
+  --compile-no-warning-as-error: Ignore COMPILE_WARNING_AS_ERROR property and CMAKE_COMPILE_WARNING_AS_ERROR variable
+  --link-no-warning-as-error: Ignore LINK_WARNING_AS_ERROR property and CMAKE_LINK_WARNING_AS_ERROR variable
+  --profiling-format=: Output data for profiling CMake scripts
+  --profiling-output=: Select an output path for the profiling data enabled through --profiling-format
+  -h: Print usage information and exit
+  -H: Print usage information and exit
+  -usage: Print usage information and exit
+  --version?: Print version number and exit
+  --help=:
+    description: Print help for one keyword and exit
+    nargs: 2
+  --help-full?: Print all help manuals and exit
+  --help-manual=:
+    description: Print one help manual and exit
+    nargs: 2
+  --help-manual-list?: List help manuals available and exit
+  --help-command=:
+    description: Print help for one command and exit
+    nargs: 2
+  --help-command-list?: List commands with help available and exit
+  --help-commands?: Print cmake-commands manual and exit
+  --help-diagnostic=:
+    description: Print help for one diagnostic and exit
+    nargs: 2
+  --help-diagnostic-list?: List diagnostics with help available and exit
+  --help-diagnostics?: Print cmake-diagnostics manual and exit
+  --help-module=:
+    description: Print help for one module and exit
+    nargs: 2
+  --help-module-list?: List modules with help available and exit
+  --help-modules?: Print cmake-modules manual and exit
+  --help-policy=:
+    description: Print help for one policy and exit
+    nargs: 2
+  --help-policy-list?: List policies with help available and exit
+  --help-policies?: Print cmake-policies manual and exit
+  --help-property=:
+    description: Print help for one property and exit
+    nargs: 2
+  --help-property-list?: List properties with help available and exit
+  --help-properties?: Print cmake-properties manual and exit
+  --help-variable=:
+    description: Print help for one variable and exit
+    nargs: 2
+  --help-variable-list?: List variables with help available and exit
+  --help-variables?: Print cmake-variables manual and exit
+completion:
+  flag:
+    S:
+      - $directories
+    B:
+      - $directories
+    C:
+      - $files
+    D:
+      - $(bash ~/.config/carapace/argc/run.bash cmake _choice_cmake_cache_entry D cmake path_to_source) ||| $nospace(=:/,)
+    U:
+      - $(bash ~/.config/carapace/argc/run.bash cmake _choice_cmake_cache_entry U cmake path_to_source) ||| $nospace(=:/,)
+    G:
+      - $(bash ~/.config/carapace/argc/run.bash cmake _choice_cmake_generator G cmake path_to_source) ||| $nospace(=:/,)
+    toolchain:
+      - $files
+    install-prefix:
+      - $directories
+    project-file:
+      - $files
+    preset:
+      - $(bash ~/.config/carapace/argc/run.bash cmake _choice_cmake_preset preset cmake path_to_source) ||| $nospace(=:/,)
+    presets-file:
+      - $files
+    list-presets:
+      - configure
+      - build
+      - test
+      - package
+      - all
+    build:
+      - $directories
+    install:
+      - $directories
+    open:
+      - $directories
+    P:
+      - $files
+    graphviz:
+      - $files
+    system-information:
+      - $files
+    log-level:
+      - ERROR
+      - WARNING
+      - NOTICE
+      - STATUS
+      - VERBOSE
+      - DEBUG
+      - TRACE
+    loglevel:
+      - ERROR
+      - WARNING
+      - NOTICE
+      - STATUS
+      - VERBOSE
+      - DEBUG
+      - TRACE
+    trace-format:
+      - human
+      - json-v1
+    trace-source:
+      - $files
+    trace-redirect:
+      - $files
+    profiling-format:
+      - google-trace
+    profiling-output:
+      - $files
+    version:
+      - $files
+    help:
+      - $(bash ~/.config/carapace/argc/run.bash cmake _choice_cmake_help help cmake path_to_source) ||| $nospace(=:/,)
+    help-full:
+      - $files
+    help-manual:
+      - $(bash ~/.config/carapace/argc/run.bash cmake _choice_cmake_help_manual help_manual cmake path_to_source) ||| $nospace(=:/,)
+    help-manual-list:
+      - $files
+    help-command:
+      - $(bash ~/.config/carapace/argc/run.bash cmake _choice_cmake_help_command help_command cmake path_to_source) ||| $nospace(=:/,)
+    help-command-list:
+      - $files
+    help-commands:
+      - $files
+    help-diagnostic:
+      - $(bash ~/.config/carapace/argc/run.bash cmake _choice_cmake_help_diagnostic help_diagnostic cmake path_to_source) ||| $nospace(=:/,)
+    help-diagnostic-list:
+      - $files
+    help-diagnostics:
+      - $files
+    help-module:
+      - $(bash ~/.config/carapace/argc/run.bash cmake _choice_cmake_help_module help_module cmake path_to_source) ||| $nospace(=:/,)
+    help-module-list:
+      - $files
+    help-modules:
+      - $files
+    help-policy:
+      - $(bash ~/.config/carapace/argc/run.bash cmake _choice_cmake_help_policy help_policy cmake path_to_source) ||| $nospace(=:/,)
+    help-policy-list:
+      - $files
+    help-policies:
+      - $files
+    help-property:
+      - $(bash ~/.config/carapace/argc/run.bash cmake _choice_cmake_help_property help_property cmake path_to_source) ||| $nospace(=:/,)
+    help-property-list:
+      - $files
+    help-properties:
+      - $files
+    help-variable:
+      - $(bash ~/.config/carapace/argc/run.bash cmake _choice_cmake_help_variable help_variable cmake path_to_source) ||| $nospace(=:/,)
+    help-variable-list:
+      - $files
+    help-variables:
+      - $files
+  positional:
+    - - $directories

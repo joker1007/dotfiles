@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: iptables
+description: administration tool for IPv4/IPv6 packet filtering and NAT
+flags:
+  -t, --table=: This option specifies the packet matching table which the command should operate on
+  -A, --append=: Append one or more rules to the end of the selected chain
+  -C, --check=: Check whether a rule matching the specification does exist in the selected chain
+  -D, --delete=:
+    description: Delete one or more rules from the selected chain
+    nargs: 2
+  -I, --insert=:
+    description: Insert one or more rules in the selected chain as the given rule number
+    nargs: 2
+  -R, --replace=:
+    description: Replace a rule in the selected chain
+    nargs: 2
+  -L, --list=: List all rules in the selected chain
+  -S, --list-rules=: Print all rules in the selected chain
+  -F, --flush=: Flush the selected chain (all the chains in the table if none is given)
+  -Z, --zero=:
+    description: Zero the packet and byte counters in all chains, or only the given chain, or only the given rule in a chain
+    nargs: 2
+  -N, --new-chain=: Create a new user-defined chain by the given name
+  -X, --delete-chain=: Delete the chain specified
+  -P, --policy=:
+    description: Set the policy for the built-in (non-user-defined) chain to the given target
+    nargs: 2
+  -E, --rename-chain=:
+    description: Rename the user specified chain to the user supplied name
+    nargs: 2
+  -h: Help
+  -4, --ipv4: This option has no effect in iptables and iptables-restore
+  -6, --ipv6: If a rule using the -6 option is inserted with (and only with) iptables-restore, it will be silently ignored
+  -p, --protocol=: The protocol of the rule or of the packet to check
+  -s, --source=*: Source specification
+  --src=*: Source specification
+  -d, --destination=*: Destination specification
+  --dst=*: Destination specification
+  -m, --match=: Specifies a match to use, that is, an extension module that tests for a specific property
+  -j, --jump=: This specifies the target of the rule; i.e., what to do if the packet matches it
+  -g, --goto=: This specifies that the processing should continue in a user specified chain
+  -i, --in-interface=: Name of an interface via which a packet was received (only for packets entering the INPUT, FORWARD and PREROUTING chains)
+  -o, --out-interface=: Name of an interface via which a packet is going to be sent (for packets entering the FORWARD, OUTPUT and POSTROUTING chains)
+  -f, --fragment: This means that the rule only refers to second and further IPv4 fragments of fragmented packets
+  -c, --set-counters=:
+    description: This enables the administrator to initialize the packet and byte counters of a rule (during INSERT, APPEND, REPLACE operations)
+    nargs: 2
+  -v, --verbose*: Verbose output
+  -V, --version: Show program version and the kernel API used
+  -w, --wait?: Wait for the xtables lock
+  -n, --numeric: Numeric output
+  -x, --exact: Expand numbers
+  --line-numbers: When listing rules, add line numbers to the beginning of each rule, corresponding to that rule's position in the chain
+  --modprobe=: When adding or inserting rules into a chain, use command to load any necessary modules (targets, match extensions, etc)
+  -help: Print help
+completion:
+  flag:
+    table:
+      - "filter\tThis is the default table (if no -t option is passed)"
+      - "nat\tThis table is consulted when a packet that creates a new connection is encountered"
+      - "mangle\tThis table is used for specialized packet alteration"
+      - "raw\tThis table is used mainly for configuring exemptions from connection tracking in combination with the NOTRACK target"
+      - "security\tThis table is used for Mandatory Access Control (MAC) networking rules, such as those enabled by the SECMARK and CONNSECMARK targets"
+    append:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_chain append iptables) ||| $nospace(=:/,)
+    check:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_chain check iptables) ||| $nospace(=:/,)
+    delete:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_delete delete iptables) ||| $nospace(=:/,)
+    insert:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_insert insert iptables) ||| $nospace(=:/,)
+    replace:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_replace replace iptables) ||| $nospace(=:/,)
+    list:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_chain list iptables) ||| $nospace(=:/,)
+    list-rules:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_chain list_rules iptables) ||| $nospace(=:/,)
+    flush:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_chain flush iptables) ||| $nospace(=:/,)
+    zero:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_zero zero iptables) ||| $nospace(=:/,)
+    delete-chain:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_delete_chain delete_chain iptables) ||| $nospace(=:/,)
+    policy:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_policy policy iptables) ||| $nospace(=:/,)
+    rename-chain:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_rename_chain rename_chain iptables) ||| $nospace(=:/,)
+    protocol:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_protocol protocol iptables) ||| $nospace(=:/,)
+    match:
+      - addrtype
+      - ah
+      - bpf
+      - cgroup
+      - cluster
+      - comment
+      - connbytes
+      - connlabel
+      - connlimit
+      - connmark
+      - conntrack
+      - cpu
+      - dccp
+      - devgroup
+      - dscp
+      - dst
+      - ecn
+      - esp
+      - eui64
+      - frag
+      - hashlimit
+      - hbh
+      - helper
+      - hl
+      - icmp
+      - icmp6
+      - iprange
+      - ipv6header
+      - ipvs
+      - length
+      - limit
+      - mac
+      - mark
+      - mh
+      - multiport
+      - nfacct
+      - osf
+      - owner
+      - physdev
+      - pkttype
+      - policy
+      - quota
+      - rateest
+      - realm
+      - recent
+      - rpfilter
+      - rt
+      - sctp
+      - set
+      - socket
+      - state
+      - statistic
+      - string
+      - tcp
+      - tcpmss
+      - time
+      - tos
+      - ttl
+      - u32
+      - udp
+    jump:
+      - ACCEPT
+      - DROP
+      - RETURN
+      - AUDIT
+      - CHECKSUM
+      - CLASSIFY
+      - CLUSTERIP
+      - CONNMARK
+      - CONNSECMARK
+      - CT
+      - DNAT
+      - DNPT
+      - DSCP
+      - ECN
+      - HL
+      - HMARK
+      - IDLETIMER
+      - LED
+      - LOG
+      - MARK
+      - MASQUERADE
+      - NETMAP
+      - NFLOG
+      - NFQUEUE
+      - NOTRACK
+      - RATEEST
+      - REDIRECT
+      - REJECT
+      - SECMARK
+      - SET
+      - SNAT
+      - SNPT
+      - SYNPROXY
+      - TCPMSS
+      - TCPOPTSTRIP
+      - TEE
+      - TOS
+      - TPROXY
+      - TRACE
+      - TTL
+      - ULOG
+    goto:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_goto goto iptables) ||| $nospace(=:/,)
+    in-interface:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_interface in_interface iptables) ||| $nospace(=:/,)
+    out-interface:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_interface out_interface iptables) ||| $nospace(=:/,)
+    modprobe:
+      - $(bash ~/.config/carapace/argc/run.bash iptables _choice_iptables_modprobe modprobe iptables) ||| $nospace(=:/,)

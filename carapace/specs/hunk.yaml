@@ -1,0 +1,888 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: hunk
+description: Desktop-inspired terminal diff viewer for agent-authored changesets
+flags:
+  -h, --help: show help
+  -v, --version: show version
+  --experimental: enable experimental review features (currently STML)
+  --mode=: layout mode
+  --watch: auto-reload when the current diff input changes
+  --agent-context=: JSON sidecar with agent rationale
+  --pager: use pager-style chrome
+  --line-numbers: show or hide line numbers
+  --no-line-numbers: show or hide line numbers
+  -x, --tab-width=: 'tab stop width: 1-16 (default: 4)'
+  --file-gap=: 'file separator rows, including ─: 0-8 (default: 1)'
+  --hunk-gap=: 'blank rows before later hunks: 0-8 (default: 0)'
+  --wrap: wrap or truncate long diff lines
+  --no-wrap: wrap or truncate long diff lines
+  --hunk-headers: show or hide hunk metadata rows
+  --no-hunk-headers: show or hide hunk metadata rows
+  --sidebar: show or hide files pane by default
+  --no-sidebar: show or hide files pane by default
+  --agent-notes: show or hide agent notes by default
+  --no-agent-notes: show or hide agent notes by default
+  --transparent-bg: let terminal background show through Hunk surfaces
+  --no-transparent-bg: let terminal background show through Hunk surfaces
+  --theme=: named theme override
+  --extension=*: load an extension entry file or directory (repeatable)
+  --no-extensions: disable user extensions for this run
+  --disable-extension=*: disable one extension for this run (repeatable)
+  --enable-extension=*: re-enable one extension for this run (repeatable)
+  --staged: review staged changes
+  --cached: review staged changes
+  --exclude-untracked: hide untracked files in working tree reviews
+completion:
+  flag:
+    mode:
+      - auto
+      - split
+      - unified
+    agent-context:
+      - $files
+    extension:
+      - $files
+    disable-extension:
+      - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension disable_extension hunk) ||| $nospace(=:/,)
+    enable-extension:
+      - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension enable_extension hunk) ||| $nospace(=:/,)
+commands:
+  - name: open
+    description: view a file or browse a directory
+    flags:
+      --theme=: named theme override
+      --line-numbers: show line numbers
+      --no-line-numbers: hide line numbers
+      --sidebar: show the directory tree
+      --no-sidebar: hide the directory tree
+      --wrap: wrap long document lines
+      --no-wrap: keep long document lines on one row
+      -x, --tab-width=: 'tab stop width: 1-16'
+      -h, --help: display help for command
+    completion:
+      positional:
+        - - $files
+  - name: diff
+    description: review working tree changes or compare against a target
+    flags:
+      --mode=: layout mode
+      --cursor-line=: current-line marker
+      --theme=: named theme override
+      --agent-context=: JSON sidecar with agent rationale
+      --pager: use pager-style chrome
+      --experimental: enable experimental features (currently STML agent-note markup)
+      --line-numbers: show line numbers
+      --no-line-numbers: hide line numbers
+      -x, --tab-width=: 'tab stop width: 1-16'
+      --file-gap=: 'file separator rows, including the ─ rule: 0-8'
+      --hunk-gap=: 'blank rows before each later hunk: 0-8'
+      --wheel-scroll-lines=: 'rows per wheel event: auto or 1-10'
+      --scroll-off=: 'rows the current line keeps clear of the viewport edge: 0-40'
+      --wrap: wrap long diff lines
+      --no-wrap: truncate long diff lines to one row
+      --hunk-headers: show hunk metadata rows
+      --no-hunk-headers: hide hunk metadata rows
+      --sidebar: show files pane
+      --no-sidebar: hide files pane
+      --agent-notes: show agent notes by default
+      --no-agent-notes: hide agent notes by default
+      --transparent-bg: let terminal background show through Hunk surfaces
+      --no-transparent-bg: paint Hunk surfaces with the active theme
+      --extension=*: load an extension entry file or directory (repeatable)
+      --no-extensions: disable user extensions for this run
+      --disable-extension=*: disable one bundled or user extension for this run (repeatable)
+      --enable-extension=*: re-enable one extension for this run (repeatable)
+      --watch: auto-reload when the current diff input changes
+      --files=:
+        description: 'compare exactly two concrete files: --files <left> <right>'
+        nargs: -1
+      --staged: show staged changes instead of the working tree
+      --cached: alias for --staged
+      --exclude-untracked: exclude untracked files from working tree reviews
+      -h, --help: display help for command
+    completion:
+      flag:
+        mode:
+          - auto
+          - split
+          - unified
+        cursor-line:
+          - row
+          - number
+          - off
+        agent-context:
+          - $files
+        wheel-scroll-lines:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_wheel_scroll_lines wheel_scroll_lines diff targets) ||| $nospace(=:/,)
+        extension:
+          - $files
+        disable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension disable_extension diff targets) ||| $nospace(=:/,)
+        enable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension enable_extension diff targets) ||| $nospace(=:/,)
+        files:
+          - $files
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash hunk _choice_ref - diff targets) ||| $nospace(=:/,)
+  - name: show
+    description: review the last commit or a given target
+    flags:
+      --mode=: layout mode
+      --cursor-line=: current-line marker
+      --theme=: named theme override
+      --agent-context=: JSON sidecar with agent rationale
+      --pager: use pager-style chrome
+      --experimental: enable experimental features (currently STML agent-note markup)
+      --line-numbers: show line numbers
+      --no-line-numbers: hide line numbers
+      -x, --tab-width=: 'tab stop width: 1-16'
+      --file-gap=: 'file separator rows, including the ─ rule: 0-8'
+      --hunk-gap=: 'blank rows before each later hunk: 0-8'
+      --wheel-scroll-lines=: 'rows per wheel event: auto or 1-10'
+      --scroll-off=: 'rows the current line keeps clear of the viewport edge: 0-40'
+      --wrap: wrap long diff lines
+      --no-wrap: truncate long diff lines to one row
+      --hunk-headers: show hunk metadata rows
+      --no-hunk-headers: hide hunk metadata rows
+      --sidebar: show files pane
+      --no-sidebar: hide files pane
+      --agent-notes: show agent notes by default
+      --no-agent-notes: hide agent notes by default
+      --transparent-bg: let terminal background show through Hunk surfaces
+      --no-transparent-bg: paint Hunk surfaces with the active theme
+      --extension=*: load an extension entry file or directory (repeatable)
+      --no-extensions: disable user extensions for this run
+      --disable-extension=*: disable one bundled or user extension for this run (repeatable)
+      --enable-extension=*: re-enable one extension for this run (repeatable)
+      --watch: auto-reload when the current diff input changes
+      -h, --help: display help for command
+    completion:
+      flag:
+        mode:
+          - auto
+          - split
+          - unified
+        cursor-line:
+          - row
+          - number
+          - off
+        agent-context:
+          - $files
+        wheel-scroll-lines:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_wheel_scroll_lines wheel_scroll_lines show ref) ||| $nospace(=:/,)
+        extension:
+          - $files
+        disable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension disable_extension show ref) ||| $nospace(=:/,)
+        enable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension enable_extension show ref) ||| $nospace(=:/,)
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_ref - show ref) ||| $nospace(=:/,)
+  - name: status
+    description: inspect this workspace and sibling worktrees
+    flags:
+      --mode=: layout mode
+      --cursor-line=: current-line marker
+      --theme=: named theme override
+      --experimental: enable experimental features (currently STML agent-note markup)
+      --line-numbers: show line numbers
+      --no-line-numbers: hide line numbers
+      -x, --tab-width=: 'tab stop width: 1-16'
+      --file-gap=: 'file separator rows, including the ─ rule: 0-8'
+      --hunk-gap=: 'blank rows before each later hunk: 0-8'
+      --wheel-scroll-lines=: 'rows per wheel event: auto or 1-10'
+      --scroll-off=: 'rows the current line keeps clear of the viewport edge: 0-40'
+      --wrap: wrap long diff lines
+      --no-wrap: truncate long diff lines to one row
+      --hunk-headers: show hunk metadata rows
+      --no-hunk-headers: hide hunk metadata rows
+      --sidebar: show files pane
+      --no-sidebar: hide files pane
+      --agent-notes: show agent notes by default
+      --no-agent-notes: hide agent notes by default
+      --transparent-bg: let terminal background show through Hunk surfaces
+      --no-transparent-bg: paint Hunk surfaces with the active theme
+      --extension=*: load an extension entry file or directory (repeatable)
+      --no-extensions: disable user extensions for this run
+      --disable-extension=*: disable one bundled or user extension for this run (repeatable)
+      --enable-extension=*: re-enable one extension for this run (repeatable)
+      --vcs=: select a VCS status provider
+      --static: print one snapshot, paging when needed
+      --json: emit a version 1 JSON snapshot
+      --color=: 'color output: auto, always, never (default: "auto")'
+      -h, --help: display help for command
+    completion:
+      flag:
+        mode:
+          - auto
+          - split
+          - unified
+        cursor-line:
+          - row
+          - number
+          - off
+        wheel-scroll-lines:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_wheel_scroll_lines wheel_scroll_lines status) ||| $nospace(=:/,)
+        extension:
+          - $files
+        disable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension disable_extension status) ||| $nospace(=:/,)
+        enable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension enable_extension status) ||| $nospace(=:/,)
+        color:
+          - auto
+          - always
+          - never
+  - name: log
+    description: browse repository history
+    flags:
+      --all: include history from every provider-visible head
+      --first-parent: follow only the first parent of merge commits
+      -n, --max-count=: stop after this many commits
+      --author=: limit commits by author
+      --grep=: limit commits by subject or message
+      --since=: show commits newer than a provider date
+      --until=: show commits older than a provider date
+      --color=: 'color output: auto, always, never (default: "auto")'
+      --format=: 'static record format: medium or compact (default: "medium")'
+      --oneline: alias for static --format compact
+      --theme=: use the same theme as Hunk review
+      --ascii: use an ASCII graph
+      --static: print static output, paging when needed
+      --vcs=: select a VCS history provider
+      --extension=*: load an extension entry file or directory (repeatable)
+      --no-extensions: disable user extensions for this run
+      --disable-extension=*: disable one bundled or user extension for this run (repeatable)
+      --enable-extension=*: re-enable one extension for this run (repeatable)
+      -h, --help: display help for command
+    completion:
+      flag:
+        color:
+          - auto
+          - always
+          - never
+        format:
+          - medium
+          - compact
+        extension:
+          - $files
+        disable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension disable_extension log target) ||| $nospace(=:/,)
+        enable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension enable_extension log target) ||| $nospace(=:/,)
+      positional:
+        - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_ref - log target) ||| $nospace(=:/,)
+  - name: gh
+    description: review changes hosted on GitHub
+    flags:
+      --repo=: use an explicit repository instead of the local origin
+      -h, --help: Print help
+    commands:
+      - name: pr
+        aliases:
+          - pull-request
+        description: Review a GitHub pull request; infer it from the current branch when omitted
+        flags:
+          --repo=: ""
+          -h, --help: ""
+        completion:
+          positional:
+            - []
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash hunk _choice_patch_options - gh::pr pull-request patch-options) ||| $nospace(=:/,)
+      - name: commit
+        description: Review a GitHub commit without requiring the gh CLI
+        flags:
+          --repo=: ""
+          -h, --help: ""
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_gh_commit - gh::commit commit patch-options) ||| $nospace(=:/,)
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash hunk _choice_patch_options - gh::commit commit patch-options) ||| $nospace(=:/,)
+      - name: compare
+        description: Review the changes between two GitHub refs
+        flags:
+          --repo=: use an explicit repository instead of the local origin
+          -h, --help: Print help
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_gh_compare - gh::compare base) ||| $nospace(=:/,)
+  - name: stash
+    description: review a stash entry (git only)
+    flags:
+      -h, --help: ""
+    commands:
+      - name: show
+        description: ""
+        flags:
+          --mode=: layout mode
+          --cursor-line=: current-line marker
+          --theme=: named theme override
+          --agent-context=: JSON sidecar with agent rationale
+          --pager: use pager-style chrome
+          --experimental: enable experimental features (currently STML agent-note markup)
+          --line-numbers: show line numbers
+          --no-line-numbers: hide line numbers
+          -x, --tab-width=: 'tab stop width: 1-16'
+          --file-gap=: 'file separator rows, including the ─ rule: 0-8'
+          --hunk-gap=: 'blank rows before each later hunk: 0-8'
+          --wheel-scroll-lines=: 'rows per wheel event: auto or 1-10'
+          --scroll-off=: 'rows the current line keeps clear of the viewport edge: 0-40'
+          --wrap: wrap long diff lines
+          --no-wrap: truncate long diff lines to one row
+          --hunk-headers: show hunk metadata rows
+          --no-hunk-headers: hide hunk metadata rows
+          --sidebar: show files pane
+          --no-sidebar: hide files pane
+          --agent-notes: show agent notes by default
+          --no-agent-notes: hide agent notes by default
+          --transparent-bg: let terminal background show through Hunk surfaces
+          --no-transparent-bg: paint Hunk surfaces with the active theme
+          --extension=*: load an extension entry file or directory (repeatable)
+          --no-extensions: disable user extensions for this run
+          --disable-extension=*: disable one bundled or user extension for this run (repeatable)
+          --enable-extension=*: re-enable one extension for this run (repeatable)
+          --watch: auto-reload when the current diff input changes
+          -h, --help: display help for command
+        completion:
+          flag:
+            mode:
+              - auto
+              - split
+              - unified
+            cursor-line:
+              - row
+              - number
+              - off
+            agent-context:
+              - $files
+            extension:
+              - $files
+            disable-extension:
+              - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension disable_extension stash::show ref) ||| $nospace(=:/,)
+            enable-extension:
+              - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension enable_extension stash::show ref) ||| $nospace(=:/,)
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_stash - stash::show ref) ||| $nospace(=:/,)
+  - name: patch
+    description: review a patch file or stdin
+    flags:
+      --mode=: layout mode
+      --cursor-line=: current-line marker
+      --theme=: named theme override
+      --agent-context=: JSON sidecar with agent rationale
+      --pager: use pager-style chrome
+      --experimental: enable experimental features (currently STML agent-note markup)
+      --line-numbers: show line numbers
+      --no-line-numbers: hide line numbers
+      -x, --tab-width=: 'tab stop width: 1-16'
+      --file-gap=: 'file separator rows, including the ─ rule: 0-8'
+      --hunk-gap=: 'blank rows before each later hunk: 0-8'
+      --wheel-scroll-lines=: 'rows per wheel event: auto or 1-10'
+      --scroll-off=: 'rows the current line keeps clear of the viewport edge: 0-40'
+      --wrap: wrap long diff lines
+      --no-wrap: truncate long diff lines to one row
+      --hunk-headers: show hunk metadata rows
+      --no-hunk-headers: hide hunk metadata rows
+      --sidebar: show files pane
+      --no-sidebar: hide files pane
+      --agent-notes: show agent notes by default
+      --no-agent-notes: hide agent notes by default
+      --transparent-bg: let terminal background show through Hunk surfaces
+      --no-transparent-bg: paint Hunk surfaces with the active theme
+      --extension=*: load an extension entry file or directory (repeatable)
+      --no-extensions: disable user extensions for this run
+      --disable-extension=*: disable one bundled or user extension for this run (repeatable)
+      --enable-extension=*: re-enable one extension for this run (repeatable)
+      --watch: auto-reload when the current diff input changes
+      -h, --help: display help for command
+    completion:
+      flag:
+        mode:
+          - auto
+          - split
+          - unified
+        cursor-line:
+          - row
+          - number
+          - off
+        agent-context:
+          - $files
+        wheel-scroll-lines:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_wheel_scroll_lines wheel_scroll_lines patch file) ||| $nospace(=:/,)
+        extension:
+          - $files
+        disable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension disable_extension patch file) ||| $nospace(=:/,)
+        enable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension enable_extension patch file) ||| $nospace(=:/,)
+      positional:
+        - - $files
+  - name: pager
+    description: general Git pager wrapper with diff detection
+    flags:
+      --mode=: layout mode
+      --cursor-line=: current-line marker
+      --theme=: named theme override
+      --agent-context=: JSON sidecar with agent rationale
+      --pager: use pager-style chrome
+      --experimental: enable experimental features (currently STML agent-note markup)
+      --line-numbers: show line numbers
+      --no-line-numbers: hide line numbers
+      -x, --tab-width=: 'tab stop width: 1-16'
+      --file-gap=: 'file separator rows, including the ─ rule: 0-8'
+      --hunk-gap=: 'blank rows before each later hunk: 0-8'
+      --wheel-scroll-lines=: 'rows per wheel event: auto or 1-10'
+      --scroll-off=: 'rows the current line keeps clear of the viewport edge: 0-40'
+      --wrap: wrap long diff lines
+      --no-wrap: truncate long diff lines to one row
+      --hunk-headers: show hunk metadata rows
+      --no-hunk-headers: hide hunk metadata rows
+      --sidebar: show files pane
+      --no-sidebar: hide files pane
+      --agent-notes: show agent notes by default
+      --no-agent-notes: hide agent notes by default
+      --transparent-bg: let terminal background show through Hunk surfaces
+      --no-transparent-bg: paint Hunk surfaces with the active theme
+      --extension=*: load an extension entry file or directory (repeatable)
+      --no-extensions: disable user extensions for this run
+      --disable-extension=*: disable one bundled or user extension for this run (repeatable)
+      --enable-extension=*: re-enable one extension for this run (repeatable)
+      -h, --help: display help for command
+    completion:
+      flag:
+        mode:
+          - auto
+          - split
+          - unified
+        cursor-line:
+          - row
+          - number
+          - off
+        agent-context:
+          - $files
+        wheel-scroll-lines:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_wheel_scroll_lines wheel_scroll_lines pager) ||| $nospace(=:/,)
+        extension:
+          - $files
+        disable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension disable_extension pager) ||| $nospace(=:/,)
+        enable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension enable_extension pager) ||| $nospace(=:/,)
+  - name: difftool
+    description: review Git difftool file pairs
+    flags:
+      --mode=: layout mode
+      --cursor-line=: current-line marker
+      --theme=: named theme override
+      --agent-context=: JSON sidecar with agent rationale
+      --pager: use pager-style chrome
+      --experimental: enable experimental features (currently STML agent-note markup)
+      --line-numbers: show line numbers
+      --no-line-numbers: hide line numbers
+      -x, --tab-width=: 'tab stop width: 1-16'
+      --file-gap=: 'file separator rows, including the ─ rule: 0-8'
+      --hunk-gap=: 'blank rows before each later hunk: 0-8'
+      --wheel-scroll-lines=: 'rows per wheel event: auto or 1-10'
+      --scroll-off=: 'rows the current line keeps clear of the viewport edge: 0-40'
+      --wrap: wrap long diff lines
+      --no-wrap: truncate long diff lines to one row
+      --hunk-headers: show hunk metadata rows
+      --no-hunk-headers: hide hunk metadata rows
+      --sidebar: show files pane
+      --no-sidebar: hide files pane
+      --agent-notes: show agent notes by default
+      --no-agent-notes: hide agent notes by default
+      --transparent-bg: let terminal background show through Hunk surfaces
+      --no-transparent-bg: paint Hunk surfaces with the active theme
+      --extension=*: load an extension entry file or directory
+      --no-extensions: disable user extensions for this run
+      --disable-extension=*: disable one bundled or user extension for this run
+      --enable-extension=*: re-enable one extension for this run
+      --watch: auto-reload when the current diff input changes
+      -h, --help: display help for command
+    completion:
+      flag:
+        mode:
+          - auto
+          - split
+          - unified
+        cursor-line:
+          - row
+          - number
+          - off
+        agent-context:
+          - $files
+        wheel-scroll-lines:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_wheel_scroll_lines wheel_scroll_lines difftool left right path) ||| $nospace(=:/,)
+        extension:
+          - $files
+        disable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension disable_extension difftool left right path) ||| $nospace(=:/,)
+        enable-extension:
+          - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension enable_extension difftool left right path) ||| $nospace(=:/,)
+      positional:
+        - []
+        - []
+        - - $files
+  - name: session
+    description: inspect or control a live Hunk session
+    flags:
+      -h, --help: ""
+    commands:
+      - name: list
+        description: ""
+        flags:
+          --json: emit structured JSON
+          -h, --help: display help for command
+      - name: get
+        description: ""
+        flags:
+          --repo=: target the live session whose repo root matches this path
+          --json: emit structured JSON
+          -h, --help: display help for command
+        completion:
+          flag:
+            repo:
+              - $files
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_session - session::get sessionId) ||| $nospace(=:/,)
+      - name: context
+        description: ""
+        flags:
+          --repo=: target the live session whose repo root matches this path
+          --json: emit structured JSON
+          -h, --help: display help for command
+        completion:
+          flag:
+            repo:
+              - $files
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_session - session::context sessionId) ||| $nospace(=:/,)
+      - name: review
+        description: ""
+        flags:
+          --repo=: target the live session whose repo root matches this path
+          --include-patch: include raw unified diff text for each file in review output
+          --include-notes: include live review notes in review output
+          --json: emit structured JSON
+          -h, --help: display help for command
+        completion:
+          flag:
+            repo:
+              - $files
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_session - session::review sessionId) ||| $nospace(=:/,)
+      - name: navigate
+        description: ""
+        flags:
+          --file=: diff file path as shown by Hunk
+          --repo=: target the live session whose repo root matches this path
+          --hunk=: 1-based hunk number within the file
+          --old-line=: 1-based line number on the old side
+          --new-line=: 1-based line number on the new side
+          --comment=: jump to the live comment with this id
+          --next-comment: jump to the next annotated hunk
+          --prev-comment: jump to the previous annotated hunk
+          --json: emit structured JSON
+          -h, --help: display help for command
+        completion:
+          flag:
+            file:
+              - $files
+            repo:
+              - $files
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_session - session::navigate sessionId) ||| $nospace(=:/,)
+      - name: reload
+        description: ""
+        flags:
+          --repo=: target the live session whose repo root matches this path
+          --session-path=: target a live session rooted at a different path
+          --source=: load the diff from this directory instead of the session's own
+          --json: emit structured JSON
+          -h, --help: display help for command
+        completion:
+          flag:
+            repo:
+              - $files
+            session-path:
+              - $files
+            source:
+              - $files
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_session - session::reload sessionId) ||| $nospace(=:/,)
+      - name: comment
+        description: ""
+        flags:
+          -h, --help: ""
+        commands:
+          - name: add
+            description: ""
+            flags:
+              --file=: diff file path as shown by Hunk
+              --reply-to=: reply to an existing note at its anchor
+              --summary=: short review note
+              --repo=: target the live session whose repo root matches this path
+              --old-line=: 1-based line number on the old side
+              --new-line=: 1-based line number on the new side
+              --rationale=: optional longer explanation
+              --markup=: experimental STML body (target session must opt in)
+              --author=: optional author label
+              --focus: add the note and focus the viewport on it
+              --json: emit structured JSON
+              -h, --help: display help for command
+            completion:
+              flag:
+                file:
+                  - $files
+                repo:
+                  - $files
+              positional:
+                - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_session - session::comment::add sessionId) ||| $nospace(=:/,)
+          - name: apply
+            description: ""
+            flags:
+              --repo=: target the live session whose repo root matches this path
+              --stdin: read the comment batch from stdin as JSON
+              --focus: apply the batch and focus the first note
+              --json: emit structured JSON
+              -h, --help: display help for command
+            completion:
+              flag:
+                repo:
+                  - $files
+              positional:
+                - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_session - session::comment::apply sessionId) ||| $nospace(=:/,)
+          - name: list
+            description: ""
+            flags:
+              --repo=: target the live session whose repo root matches this path
+              --file=: filter comments to one diff file
+              --type=: filter to live, all, ai, agent, or user comments
+              --json: emit structured JSON
+              -h, --help: display help for command
+            completion:
+              flag:
+                repo:
+                  - $files
+                file:
+                  - $files
+                type:
+                  - live
+                  - all
+                  - ai
+                  - agent
+                  - user
+              positional:
+                - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_session - session::comment::list sessionId) ||| $nospace(=:/,)
+          - name: rm
+            description: ""
+            flags:
+              --repo=: target the live session whose repo root matches this path
+              --json: emit structured JSON
+              -h, --help: display help for command
+            completion:
+              flag:
+                repo:
+                  - $files
+          - name: clear
+            description: ""
+            flags:
+              --repo=: target the live session whose repo root matches this path
+              --file=: clear only one diff file's comments
+              --include-user: also clear human notes created with the TUI c action
+              --all: clear both live agent comments and human user notes
+              --yes: confirm destructive comment clearing
+              --json: emit structured JSON
+              -h, --help: display help for command
+            completion:
+              flag:
+                repo:
+                  - $files
+                file:
+                  - $files
+              positional:
+                - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_session - session::comment::clear sessionId) ||| $nospace(=:/,)
+      - name: highlight
+        description: ""
+        flags:
+          -h, --help: ""
+        commands:
+          - name: add
+            description: ""
+            flags:
+              --file=: diff file path as shown by Hunk
+              --start=: 0-based inclusive start offset into the line's text (UTF-16 code units)
+              --end=: exclusive end offset; must be greater than --start
+              --repo=: target the live session whose repo root matches this path
+              --old-line=: 1-based line number on the old side
+              --new-line=: 1-based line number on the new side
+              --tone=: 'mark tone: match, current, info, warning, error, dim (default match)'
+              --focus: add the mark and land the viewport on its line
+              --json: emit structured JSON
+              -h, --help: display help for command
+            completion:
+              flag:
+                file:
+                  - $files
+                repo:
+                  - $files
+                tone:
+                  - match
+                  - current
+                  - info
+                  - warning
+                  - error
+                  - dim
+              positional:
+                - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_session - session::highlight::add sessionId) ||| $nospace(=:/,)
+          - name: clear
+            description: ""
+            flags:
+              --repo=: target the live session whose repo root matches this path
+              --file=: clear only one diff file's marks
+              --json: emit structured JSON
+              -h, --help: display help for command
+            completion:
+              flag:
+                repo:
+                  - $files
+                file:
+                  - $files
+              positional:
+                - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_session - session::highlight::clear sessionId) ||| $nospace(=:/,)
+  - name: markup
+    description: preview experimental STML note markup
+    flags:
+      -h, --help: ""
+    commands:
+      - name: render
+        description: preview STML markup as terminal text without launching the TUI; render notes (unknown tags, layout degradations) go to stderr
+        flags:
+          --width=: layout width in columns
+          --color=: 'auto, always, or never (default: "auto")'
+          --theme=: hunk theme used to resolve colors
+          --json: emit structured JSON
+          -h, --help: display help for command
+        completion:
+          flag:
+            color:
+              - auto
+              - always
+              - never
+          positional:
+            - - $files
+      - name: guide
+        description: print the STML authoring guide with copy-paste patterns
+        flags:
+          -h, --help: ""
+  - name: skill
+    description: print a bundled Hunk skill
+    flags:
+      -h, --help: ""
+    commands:
+      - name: show
+        description: print the bundled skill for agents that load instructions on demand
+        flags:
+          -h, --help: ""
+        completion:
+          positional:
+            - - hunk-review
+              - review
+              - hunk-extensions
+              - extensions
+      - name: path
+        description: print the bundled skill's path for agents that load or symlink files
+        flags:
+          -h, --help: ""
+        completion:
+          positional:
+            - - hunk-review
+              - review
+              - hunk-extensions
+              - extensions
+  - name: extension
+    description: install and manage shared extensions
+    flags:
+      -h, --help: ""
+    commands:
+      - name: install
+        description: install a Git or npm extension into Hunk's managed install directory; sources are <owner>/<repo>[@ref], git:<host>/<path>[@ref], a git URL, a local path, or npm:<package>[@version-or-range-or-tag]
+        flags:
+          --yes: skip the confirmation prompt (required without a TTY)
+          -h, --help: display help for command
+      - name: list
+        description: show every managed install with its version, commit, and source
+        flags:
+          -h, --help: ""
+      - name: update
+        description: refresh one managed install (or all of them) from its source
+        flags:
+          -h, --help: display help for command
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension - extension::update name) ||| $nospace(=:/,)
+      - name: remove
+        description: delete one managed install and its record
+        flags:
+          -h, --help: display help for command
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash hunk _choice_extension - extension::remove name) ||| $nospace(=:/,)
+  - name: update
+    description: update Hunk with the package manager that installed it
+    flags:
+      --method=: install method instead of the detected one
+      --check: report the installed and available versions without installing
+      -h, --help: display help for command
+    completion:
+      flag:
+        method:
+          - npm
+          - brew
+          - curl
+  - name: feedback
+    description: send feedback to the Hunk team, after confirming it
+    flags:
+      -m, --message=: message text instead of the positional words
+      -F, --file=: read the message from a file, or stdin with -
+      --email=: optional reply address, sent only if given
+      --dry-run: print exactly what would be sent, then exit without sending
+      --skip-confirm: send without the confirmation prompt (required without a terminal)
+      --json: print the result as JSON
+      -h, --help: display help for command
+    completion:
+      flag:
+        file:
+          - $files
+  - name: completion
+    description: print a shell completion script
+    flags:
+      -h, --help: display help for command
+    completion:
+      positional:
+        - - bash
+          - zsh
+  - name: daemon
+    description: run the local Hunk session daemon
+    flags:
+      -h, --help: ""
+    commands:
+      - name: serve
+        description: run the local Hunk session daemon and websocket session broker
+        flags:
+          -h, --help: ""
+      - name: status
+        description: report the daemon's build, uptime, and attached windows
+        flags:
+          --json: print the status as JSON
+          -h, --help: Print help
+      - name: restart
+        description: replace the daemon with one from this Hunk build
+        flags:
+          --yes: skip the confirmation prompts (required when stdin is not a terminal)
+          --json: print the result as JSON
+          -h, --help: Print help

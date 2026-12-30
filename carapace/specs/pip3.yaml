@@ -1,0 +1,1356 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: pip3
+description: The PyPA recommended tool for installing Python packages
+flags:
+  -h, --help: Show help
+  --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+  --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+  --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+  --python=: Run pip with the specified Python interpreter
+  -v, --verbose*: Give more output
+  -V, --version: Show version and exit
+  -q, --quiet*: Give less output
+  --log=: Path to a verbose appending log
+  --no-input: Disable prompting for input
+  --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+  --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+  --no-proxy-env: Do not read proxy configuration from environment variables
+  --retries=: Maximum attempts to establish a new HTTP connection
+  --timeout=: Set the socket timeout (default 15 seconds)
+  --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+  --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+  --cert=: Path to PEM-encoded CA certificate bundle
+  --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+  --cache-dir=: Store the cache data in <dir>
+  --no-cache-dir: Disable the cache
+  --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+  --no-color: Suppress colored output
+  --use-feature=: Enable new functionality, that may be backward incompatible
+  --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+  --resume-retries=: Maximum attempts to resume or restart an incomplete download
+completion:
+  flag:
+    log:
+      - $files
+    keyring-provider:
+      - auto
+      - disabled
+      - import
+      - subprocess
+    exists-action:
+      - "s\tswitch"
+      - "i\tignore"
+      - "w\twipe"
+      - "b\tbackup"
+      - "a\tabort"
+    cert:
+      - $files
+    client-cert:
+      - $files
+    cache-dir:
+      - $directories
+commands:
+  - name: install
+    description: 'Install packages from: - PyPI (and other indexes) using requirement specifiers'
+    flags:
+      -r, --requirement=*: Install from the given requirements file
+      -c, --constraint=*: Constrain versions using the given constraints file
+      --build-constraint=*: Constrain build dependencies using the given constraints file
+      --requirements-from-script=: Install dependencies of the given script file as defined by PEP 723 inline metadata
+      --no-deps: Don't install package dependencies
+      --only-deps: Take only the dependencies of the provided requirements into account, not the requirements themselves
+      -e, --editable=: Install a project in editable mode (i.e. setuptools "develop mode") from a local project path or a VCS url
+      --dry-run: Don't actually install anything, just print what would be
+      -t, --target=: Install packages into <dir>
+      --platform=*: Only use wheels compatible with <platform>
+      --python-version=: The Python interpreter version to use for wheel and "Requires-Python" compatibility checks
+      --implementation=: Only use wheels compatible with Python implementation <implementation>, e.g. 'pp', 'jy', 'cp',  or 'ip'
+      --abi=*: Only use wheels compatible with Python abi <abi>, e.g. 'pypy_41'
+      --user: Install to the Python user install directory for your platform
+      --root=: Install everything relative to this alternate root directory
+      --prefix=: Installation prefix where lib, bin and other top-level folders are placed
+      --src=: Directory to check out editable projects into
+      -U, --upgrade: Upgrade all specified packages to the newest available version
+      --upgrade-strategy=: 'Determines how dependency upgrading should be handled [default: only-if-needed]'
+      --force-reinstall: Reinstall all packages even if they are already up-to-date
+      -I, --ignore-installed: Ignore the installed packages, overwriting them
+      --ignore-requires-python: Ignore the Requires-Python information
+      --no-build-isolation: Disable isolation when building a modern source distribution
+      --check-build-dependencies: Check the build dependencies
+      --break-system-packages: Allow pip to modify an EXTERNALLY-MANAGED Python installation
+      -C, --config-settings=*: Configuration settings to be passed to the build backend
+      --compile: Compile Python source files to bytecode
+      --no-compile: Do not compile Python source files to bytecode
+      --no-warn-script-location: Do not warn when installing scripts outside PATH
+      --no-warn-conflicts: Do not warn about broken dependencies
+      --require-hashes: Require a hash to check each requirement against, for repeatable installs
+      --no-require-hashes: Do not automatically enable --require-hashes when encountering a requirement with hashes
+      --progress-bar=: Specify whether the progress bar should be used
+      --root-user-action=: 'Action if pip is run as a root user (default: warn)'
+      --report=: Generate a JSON file describing what pip did to install the provided requirements
+      --group=: Install a named dependency-group from a "pyproject.toml" file
+      --no-clean: Don't clean up build directories
+      --pre: Include pre-release and development versions
+      --all-releases=*: Allow all release types (including pre-releases) for a package
+      --only-final=*: Only allow final releases (no pre-releases) for a package
+      --no-binary=*: Do not download binary packages
+      --only-binary=*: Do not use source packages
+      --prefer-binary: Prefer binary packages over source packages, even if the source packages are newer
+      -i, --index-url=: Base URL of the Python Package Index (default https://pypi.org/simple)
+      --extra-index-url=: Extra URLs of package indexes to use in addition to --index-url
+      --no-index: Ignore package index (only looking at --find-links URLs instead)
+      --refresh-package=: Refresh package index information for the given packages instead of using cached responses
+      -f, --find-links=: If a URL or path to an html file, then parse for links to archives such as sdist (.tar.gz) or wheel (.whl) files
+      --uploaded-prior-to=: Only consider packages uploaded prior to the given value
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        requirement:
+          - $files
+        constraint:
+          - $files
+        build-constraint:
+          - $files
+        requirements-from-script:
+          - $files
+        editable:
+          - $files
+        target:
+          - $directories
+        root:
+          - $directories
+        prefix:
+          - $directories
+        src:
+          - $directories
+        upgrade-strategy:
+          - "eager\tdependencies are upgraded regardless of whether the currently installed version satisfies the requirements of the upgraded package(s)"
+          - "only-if-needed\tare upgraded only when they do not satisfy the requirements of the upgraded package(s)"
+        progress-bar:
+          - auto
+          - on
+          - off
+          - raw
+        root-user-action:
+          - warn
+          - ignore
+        report:
+          - $files
+        group:
+          - $files
+        all-releases:
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_format_control all_releases install requirement) ||| $nospace(=:/,)
+        only-final:
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_format_control only_final install requirement) ||| $nospace(=:/,)
+        no-binary:
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_format_control no_binary install requirement) ||| $nospace(=:/,)
+        only-binary:
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_format_control only_binary install requirement) ||| $nospace(=:/,)
+        refresh-package:
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_refresh_package refresh_package install requirement) ||| $nospace(=:/,)
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - switch
+          - ignore
+          - wipe
+          - backup
+          - abort
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+  - name: lock
+    description: Generate a lock file
+    flags:
+      -o, --output=: Lock file name (default=pylock.toml)
+      -r, --requirement=*: Install from the given requirements file
+      --requirements-from-script=: Install dependencies of the given script file as defined by PEP 723 inline metadata
+      -c, --constraint=*: Constrain versions using the given constraints file
+      --build-constraint=*: Constrain build dependencies using the given constraints file
+      --no-deps: Don't install package dependencies
+      --only-deps: Take only the dependencies of the provided requirements into account, not the requirements themselves
+      -e, --editable=: Install a project in editable mode (i.e. setuptools "develop mode") from a local project path or a VCS url
+      --src=: Directory to check out editable projects into
+      --ignore-requires-python: Ignore the Requires-Python information
+      --no-build-isolation: Disable isolation when building a modern source distribution
+      --check-build-dependencies: Check the build dependencies
+      -C, --config-settings=*: Configuration settings to be passed to the build backend
+      --require-hashes: Require a hash to check each requirement against, for repeatable installs
+      --no-require-hashes: Do not automatically enable --require-hashes when encountering a requirement with hashes
+      --progress-bar=: Specify whether the progress bar should be used
+      --group=: Install a named dependency-group from a "pyproject.toml" file
+      --no-clean: Don't clean up build directories
+      --pre: Include pre-release and development versions
+      --all-releases=*: Allow all release types (including pre-releases) for a package
+      --only-final=*: Only allow final releases (no pre-releases) for a package
+      --no-binary=*: Do not download binary packages
+      --only-binary=*: Do not use source packages
+      --prefer-binary: Prefer binary packages over source packages, even if the source packages are newer
+      -i, --index-url=: Base URL of the Python Package Index (default https://pypi.org/simple)
+      --extra-index-url=: Extra URLs of package indexes to use in addition to --index-url
+      --no-index: Ignore package index (only looking at --find-links URLs instead)
+      --refresh-package=*: Refresh package index information for the given packages instead of using cached responses
+      -f, --find-links=: If a URL or path to an html file, then parse for links to archives such as sdist (.tar.gz) or wheel (.whl) files
+      --uploaded-prior-to=: Only consider packages uploaded prior to the given value
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        output:
+          - $files
+        requirement:
+          - $files
+        requirements-from-script:
+          - $files
+        constraint:
+          - $files
+        build-constraint:
+          - $files
+        editable:
+          - $files
+        src:
+          - $directories
+        progress-bar:
+          - auto
+          - on
+          - off
+          - raw
+        group:
+          - $files
+        all-releases:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_format_control all_releases lock requirement) ||| $nospace(=:/,)
+        only-final:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_format_control only_final lock requirement) ||| $nospace(=:/,)
+        no-binary:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_format_control no_binary lock requirement) ||| $nospace(=:/,)
+        only-binary:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_format_control only_binary lock requirement) ||| $nospace(=:/,)
+        refresh-package:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_refresh_package refresh_package lock requirement) ||| $nospace(=:/,)
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - switch
+          - ignore
+          - wipe
+          - backup
+          - abort
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+  - name: download
+    description: 'Download packages from: PyPI (and other indexes) using requirement specifiers'
+    flags:
+      -c, --constraint=*: Constrain versions using the given constraints file
+      --build-constraint=*: Constrain build dependencies using the given constraints file
+      -r, --requirement=*: Install from the given requirements file
+      --requirements-from-script=: Install dependencies of the given script file as defined by PEP 723 inline metadata
+      --no-deps: Don't install package dependencies
+      --only-deps: Take only the dependencies of the provided requirements into account, not the requirements themselves
+      --src=: Directory to check out editable projects into
+      --require-hashes: Require a hash to check each requirement against, for repeatable installs
+      --no-require-hashes: Do not automatically enable --require-hashes when encountering a requirement with hashes
+      --progress-bar=: Specify whether the progress bar should be used
+      --no-build-isolation: Disable isolation when building a modern source distribution
+      --check-build-dependencies: Check the build dependencies
+      --ignore-requires-python: Ignore the Requires-Python information
+      -d, --dest=: Download packages into <dir>
+      --platform=*: Only use wheels compatible with <platform>
+      --python-version=: The Python interpreter version to use for wheel and "Requires-Python" compatibility checks
+      --implementation=: Only use wheels compatible with Python implementation <implementation>, e.g. 'pp', 'jy', 'cp',  or 'ip'
+      --abi=*: Only use wheels compatible with Python abi <abi>, e.g. 'pypy_41'
+      --group=: Install a named dependency-group from a "pyproject.toml" file
+      --no-clean: Don't clean up build directories
+      --pre: Include pre-release and development versions
+      --all-releases=*: Allow all release types (including pre-releases) for a package
+      --only-final=*: Only allow final releases (no pre-releases) for a package
+      --no-binary=*: Do not download binary packages
+      --only-binary=*: Do not use source packages
+      --prefer-binary: Prefer binary packages over source packages, even if the source packages are newer
+      -i, --index-url=: Base URL of the Python Package Index (default https://pypi.org/simple)
+      --extra-index-url=: Extra URLs of package indexes to use in addition to --index-url
+      --no-index: Ignore package index (only looking at --find-links URLs instead)
+      --refresh-package=*: Refresh package index information for the given packages instead of using cached responses
+      -f, --find-links=: If a URL or path to an html file, then parse for links to archives such as sdist (.tar.gz) or wheel (.whl) files
+      --uploaded-prior-to=: Only consider packages uploaded prior to the given value
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        constraint:
+          - $files
+        build-constraint:
+          - $files
+        requirement:
+          - $files
+        requirements-from-script:
+          - $files
+        src:
+          - $directories
+        progress-bar:
+          - auto
+          - on
+          - off
+          - raw
+        dest:
+          - $directories
+        all-releases:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_format_control all_releases download requirement_specifier) ||| $nospace(=:/,)
+        only-final:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_format_control only_final download requirement_specifier) ||| $nospace(=:/,)
+        no-binary:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_format_control no_binary download requirement_specifier) ||| $nospace(=:/,)
+        only-binary:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_format_control only_binary download requirement_specifier) ||| $nospace(=:/,)
+        refresh-package:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_refresh_package refresh_package download requirement_specifier) ||| $nospace(=:/,)
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - switch
+          - ignore
+          - wipe
+          - backup
+          - abort
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+  - name: uninstall
+    description: Uninstall packages
+    flags:
+      -r, --requirement=*: Uninstall all the packages listed in the given requirements file
+      -y, --yes: Don't ask for confirmation of uninstall deletions
+      --root-user-action=: 'Action if pip is run as a root user (default: warn)'
+      --break-system-packages: Allow pip to modify an EXTERNALLY-MANAGED Python installation
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        requirement:
+          - $files
+        root-user-action:
+          - warn
+          - ignore
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - s
+          - i
+          - w
+          - b
+          - a
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_installed_package - uninstall package) ||| $nospace(=:/,)
+  - name: freeze
+    description: Output installed packages in requirements format
+    flags:
+      -r, --requirement=*: Use the order in the given requirements file and its comments when generating output
+      -l, --local: If in a virtualenv that has global access, do not output globally-installed packages
+      --user: Only output packages installed in user-site
+      --path=*: Restrict to the specified installation path for listing packages (can be used multiple times)
+      --all: 'Do not skip these packages in the output: pip'
+      --exclude-editable: Exclude editable package from output
+      --exclude=: Exclude specified package from the output
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        requirement:
+          - $files
+        path:
+          - $files
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - "s\tswitch"
+          - "i\tignore"
+          - "w\twipe"
+          - "b\tbackup"
+          - "a\tabort"
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+  - name: inspect
+    description: Inspect the content of a Python environment and produce a report in JSON format
+    flags:
+      --local: If in a virtualenv that has global access, do not list globally-installed packages
+      --user: Only output packages installed in user-site
+      --path=*: Restrict to the specified installation path for listing packages (can be used multiple times)
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        path:
+          - $files
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - "s\tswitch"
+          - "i\tignore"
+          - "w\twipe"
+          - "b\tbackup"
+          - "a\tabort"
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+  - name: list
+    description: List installed packages, including editables
+    flags:
+      -o, --outdated: List outdated packages
+      -u, --uptodate: List uptodate packages
+      -e, --editable: List editable projects
+      -l, --local: If in a virtualenv that has global access, do not list globally-installed packages
+      --user: Only output packages installed in user-site
+      --path=*: Restrict to the specified installation path for listing packages (can be used multiple times)
+      --format=: 'Select the output format among: columns (default), freeze, or json'
+      --not-required: List packages that are not dependencies of installed packages
+      --exclude-editable: Exclude editable package from output
+      --include-editable: Include editable package in output
+      --exclude=: Exclude specified package from the output
+      --pre: Include pre-release and development versions
+      --all-releases=*: Allow all release types (including pre-releases) for a package
+      --only-final=*: Only allow final releases (no pre-releases) for a package
+      --no-binary=*: Do not download binary packages
+      --only-binary=*: Do not use source packages
+      --prefer-binary: Prefer binary packages over source packages, even if the source packages are newer
+      -i, --index-url=: Base URL of the Python Package Index (default https://pypi.org/simple)
+      --extra-index-url=: Extra URLs of package indexes to use in addition to --index-url
+      --no-index: Ignore package index (only looking at --find-links URLs instead)
+      --refresh-package=*: Refresh package index information for the given packages instead of using cached responses
+      -f, --find-links=: If a URL or path to an html file, then parse for links to archives such as sdist (.tar.gz) or wheel (.whl) files
+      --uploaded-prior-to=: Only consider packages uploaded prior to the given value
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        path:
+          - $files
+        format:
+          - columns
+          - freeze
+          - json
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - "s\tswitch"
+          - "i\tignore"
+          - "w\twipe"
+          - "b\tbackup"
+          - "a\tabort"
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+  - name: show
+    description: Show information about one or more installed packages
+    flags:
+      -f, --files: Show the full list of installed files for each package
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - "s\tswitch"
+          - "i\tignore"
+          - "w\twipe"
+          - "b\tbackup"
+          - "a\tabort"
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+      positionalany:
+        - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_installed_package - show package) ||| $nospace(=:/,)
+  - name: check
+    description: Verify installed packages have compatible dependencies
+    flags:
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - "s\tswitch"
+          - "i\tignore"
+          - "w\twipe"
+          - "b\tbackup"
+          - "a\tabort"
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+  - name: config
+    description: Manage local and global configuration
+    flags:
+      --editor=: Editor to use to edit the file
+      --global: Use the system-wide configuration file only
+      --user: Use the user configuration file only
+      --site: Use the current environment configuration file only
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - "s\tswitch"
+          - "i\tignore"
+          - "w\twipe"
+          - "b\tbackup"
+          - "a\tabort"
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+    commands:
+      - name: list
+        description: List the active configuration (or from the file specified)
+        flags:
+          -h, --help: ""
+      - name: edit
+        description: Edit the configuration file in an editor
+        flags:
+          --editor=: ""
+          -h, --help: ""
+        completion:
+          flag:
+            editor:
+              - $files
+      - name: get
+        description: Get the value associated with command.option
+        flags:
+          -h, --help: ""
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_config_key - config::get command_option) ||| $nospace(=:/,)
+      - name: set
+        description: Set the command.option=value
+        flags:
+          -h, --help: ""
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_config_key - config::set_ command_option value) ||| $nospace(=:/,)
+            - []
+      - name: unset
+        description: Unset the value associated with command.option
+        flags:
+          -h, --help: ""
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_config_key - config::unset command_option) ||| $nospace(=:/,)
+      - name: debug
+        description: List the configuration files and values defined under them
+        flags:
+          -h, --help: ""
+  - name: search
+    description: Search for PyPI packages whose name or summary contains <query>
+    flags:
+      -i, --index=: Base URL of Python Package Index (default https://pypi.org/pypi)
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - s
+          - i
+          - w
+          - b
+          - a
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+  - name: cache
+    description: Inspect and manage pip's wheel cache
+    flags:
+      --format=: 'Select the output format among: human (default) or abspath'
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        format:
+          - human
+          - abspath
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - "s\tswitch"
+          - "i\tignore"
+          - "w\twipe"
+          - "b\tbackup"
+          - "a\tabort"
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+    commands:
+      - name: dir
+        description: Show the cache directory
+        flags:
+          -h, --help: ""
+      - name: info
+        description: Show information about the cache
+        flags:
+          -h, --help: ""
+      - name: list
+        description: List filenames of packages stored in the cache
+        flags:
+          --format=: ""
+          -h, --help: ""
+        completion:
+          flag:
+            format:
+              - human
+              - abspath
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_cache_pattern - cache::list pattern) ||| $nospace(=:/,)
+      - name: remove
+        description: Remove one or more package from the cache
+        flags:
+          -h, --help: ""
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_cache_pattern - cache::remove pattern) ||| $nospace(=:/,)
+      - name: purge
+        description: Remove all items from the cache
+        flags:
+          -h, --help: ""
+  - name: index
+    description: Inspect information available from package indexes
+    flags:
+      --platform=*: Only use wheels compatible with <platform>
+      --python-version=: The Python interpreter version to use for wheel and "Requires-Python" compatibility checks
+      --implementation=: Only use wheels compatible with Python implementation <implementation>, e.g. 'pp', 'jy', 'cp',  or 'ip'
+      --abi=*: Only use wheels compatible with Python abi <abi>, e.g. 'pypy_41'
+      --ignore-requires-python: Ignore the Requires-Python information
+      --json: Output data in a machine-readable JSON format
+      --pre: Include pre-release and development versions
+      --all-releases=*: Allow all release types (including pre-releases) for a package
+      --only-final=*: Only allow final releases (no pre-releases) for a package
+      --no-binary=*: Do not download binary packages
+      --only-binary=*: Do not use source packages
+      --prefer-binary: Prefer binary packages over source packages, even if the source packages are newer
+      -i, --index-url=: Base URL of the Python Package Index (default https://pypi.org/simple)
+      --extra-index-url=: Extra URLs of package indexes to use in addition to --index-url
+      --no-index: Ignore package index (only looking at --find-links URLs instead)
+      --refresh-package=*: Refresh package index information for the given packages instead of using cached responses
+      -f, --find-links=: If a URL or path to an html file, then parse for links to archives such as sdist (.tar.gz) or wheel (.whl) files
+      --uploaded-prior-to=: Only consider packages uploaded prior to the given value
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - "s\tswitch"
+          - "i\tignore"
+          - "w\twipe"
+          - "b\tbackup"
+          - "a\tabort"
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+    commands:
+      - name: versions
+        description: ""
+        flags:
+          -h, --help: ""
+        completion:
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash pip3 _choice_installed_package - index::versions package) ||| $nospace(=:/,)
+  - name: wheel
+    description: Build wheels from your requirements
+    flags:
+      -w, --wheel-dir=: Build wheels into <dir>, where the default is the current working directory
+      --no-build-isolation: Disable isolation when building a modern source distribution
+      --check-build-dependencies: Check the build dependencies
+      -c, --constraint=*: Constrain versions using the given constraints file
+      --build-constraint=*: Constrain build dependencies using the given constraints file
+      -e, --editable=: Install a project in editable mode (i.e. setuptools "develop mode") from a local project path or a VCS url
+      -r, --requirement=*: Install from the given requirements file
+      --requirements-from-script=: Install dependencies of the given script file as defined by PEP 723 inline metadata
+      --src=: Directory to check out editable projects into
+      --ignore-requires-python: Ignore the Requires-Python information
+      --no-deps: Don't install package dependencies
+      --only-deps: Take only the dependencies of the provided requirements into account, not the requirements themselves
+      --progress-bar=: Specify whether the progress bar should be used
+      --no-verify: Don't verify if built wheel is valid
+      -C, --config-settings=*: Configuration settings to be passed to the build backend
+      --require-hashes: Require a hash to check each requirement against, for repeatable installs
+      --no-require-hashes: Do not automatically enable --require-hashes when encountering a requirement with hashes
+      --group=: Install a named dependency-group from a "pyproject.toml" file
+      --no-clean: Don't clean up build directories
+      --pre: Include pre-release and development versions
+      --all-releases=*: Allow all release types (including pre-releases) for a package
+      --only-final=*: Only allow final releases (no pre-releases) for a package
+      --no-binary=*: Do not download binary packages
+      --only-binary=*: Do not use source packages
+      --prefer-binary: Prefer binary packages over source packages, even if the source packages are newer
+      -i, --index-url=: Base URL of the Python Package Index (default https://pypi.org/simple)
+      --extra-index-url=: Extra URLs of package indexes to use in addition to --index-url
+      --no-index: Ignore package index (only looking at --find-links URLs instead)
+      --refresh-package=: Refresh package index information for the given packages instead of using cached responses
+      -f, --find-links=: If a URL or path to an html file, then parse for links to archives such as sdist (.tar.gz) or wheel (.whl) files
+      --uploaded-prior-to=: Only consider packages uploaded prior to the given value
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        wheel-dir:
+          - $directories
+        constraint:
+          - $files
+        build-constraint:
+          - $files
+        editable:
+          - $files
+        requirement:
+          - $files
+        requirements-from-script:
+          - $files
+        src:
+          - $directories
+        progress-bar:
+          - auto
+          - on
+          - off
+          - raw
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - "s\tswitch"
+          - "i\tignore"
+          - "w\twipe"
+          - "b\tbackup"
+          - "a\tabort"
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+  - name: hash
+    description: Compute a hash of a local package archive
+    flags:
+      -a, --algorithm=: 'The hash algorithm to use: one of sha256, sha384, sha512'
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        algorithm:
+          - sha256
+          - sha384
+          - sha512
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - "s\tswitch"
+          - "i\tignore"
+          - "w\twipe"
+          - "b\tbackup"
+          - "a\tabort"
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+      positionalany:
+        - $files
+  - name: completion
+    description: A helper command to be used for command completion
+    flags:
+      -b, --bash: Emit completion code for bash
+      -z, --zsh: Emit completion code for zsh
+      -f, --fish: Emit completion code for fish
+      -p, --powershell: Emit completion code for powershell
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - "s\tswitch"
+          - "i\tignore"
+          - "w\twipe"
+          - "b\tbackup"
+          - "a\tabort"
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories
+  - name: debug
+    description: Show information useful for debugging
+    flags:
+      --platform=*: Only use wheels compatible with <platform>
+      --python-version=: The Python interpreter version to use for wheel and "Requires-Python" compatibility checks
+      --implementation=: Only use wheels compatible with Python implementation <implementation>, e.g. 'pp', 'jy', 'cp',  or 'ip'
+      --abi=*: Only use wheels compatible with Python abi <abi>, e.g. 'pypy_41'
+      -h, --help: Show help
+      --debug: Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr
+      --isolated: Run pip in an isolated mode, ignoring environment variables and user configuration
+      --require-virtualenv: Allow pip to only run in a virtual environment; exit with an error otherwise
+      --python=: Run pip with the specified Python interpreter
+      -v, --verbose*: Give more output
+      -V, --version: Show version and exit
+      -q, --quiet*: Give less output
+      --log=: Path to a verbose appending log
+      --no-input: Disable prompting for input
+      --keyring-provider=: Enable the credential lookup via the keyring library if user input is allowed
+      --proxy=: Specify a proxy in the form scheme://[user:passwd@]proxy.server:port
+      --no-proxy-env: Do not read proxy configuration from environment variables
+      --retries=: Maximum attempts to establish a new HTTP connection
+      --timeout=: Set the socket timeout (default 15 seconds)
+      --exists-action=: 'Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort'
+      --trusted-host=: Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS
+      --cert=: Path to PEM-encoded CA certificate bundle
+      --client-cert=: Path to SSL client certificate, a single file containing the private key and the certificate in PEM format
+      --cache-dir=: Store the cache data in <dir>
+      --no-cache-dir: Disable the cache
+      --disable-pip-version-check: Don't periodically check PyPI to determine whether a new version of pip is available for download
+      --no-color: Suppress colored output
+      --use-feature=: Enable new functionality, that may be backward incompatible
+      --use-deprecated=: Enable deprecated functionality, that will be removed in the future
+      --resume-retries=: Maximum attempts to resume or restart an incomplete download
+    completion:
+      flag:
+        log:
+          - $files
+        keyring-provider:
+          - auto
+          - disabled
+          - import
+          - subprocess
+        exists-action:
+          - "s\tswitch"
+          - "i\tignore"
+          - "w\twipe"
+          - "b\tbackup"
+          - "a\tabort"
+        cert:
+          - $files
+        client-cert:
+          - $files
+        cache-dir:
+          - $directories

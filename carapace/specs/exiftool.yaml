@@ -1,0 +1,208 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: exiftool
+description: Read and write meta information in files
+flags:
+  -tagsFromFile=*: Copy tag values from file
+  -x=*: Exclude specified tag
+  -exclude=*: Exclude specified tag
+  -args: Format metadata as exiftool arguments
+  -argFormat: Format metadata as exiftool arguments
+  -b: Output metadata in binary format
+  -binary: Output metadata in binary format
+  -c=: Set format for GPS coordinates
+  -coordFormat=: Set format for GPS coordinates
+  -charset=: Specify encoding for special characters
+  -csv?: Export/import tags in CSV format
+  -csvDelim=: Set delimiter for CSV file
+  -d=: Set format for date/time values
+  -dateFormat=: Set format for date/time values
+  -D: Show tag ID numbers in decimal
+  -decimal: Show tag ID numbers in decimal
+  -E: Escape tag values for HTML, XML or C
+  -ex: Escape tag values for HTML, XML or C
+  -ec: Escape tag values for HTML, XML or C
+  -escapeHTML: Escape tag values for HTML, XML or C
+  -escapeXML: Escape tag values for HTML, XML or C
+  -escapeC: Escape tag values for HTML, XML or C
+  -f: Force printing of all specified tags
+  -forcePrint: Force printing of all specified tags
+  -g?: Organize output by tag group
+  -groupHeadings?: Organize output by tag group
+  -G?: Print group name for each tag
+  -groupNames?: Print group name for each tag
+  -h: Use HTML formatting for output
+  -htmlFormat: Use HTML formatting for output
+  -H: Show tag ID numbers in hexadecimal
+  -hex: Show tag ID numbers in hexadecimal
+  -htmlDump?: Generate HTML-format binary dump
+  -j?: Export/import tags in JSON format
+  -json?: Export/import tags in JSON format
+  -l: Use long 2-line output format
+  -long: Use long 2-line output format
+  -L: Use Windows Latin1 encoding
+  -latin: Use Windows Latin1 encoding
+  -lang=: Set current language
+  -listItem=: Extract specific item from a list
+  -n: No print conversion
+  --printConv: No print conversion
+  -p=*: Print output in specified format
+  -printFormat=*: Print output in specified format
+  -php: Export tags as a PHP Array
+  -plot: Output tags as SVG plot file
+  -s?*: Short output format (-s for tag names)
+  -short?*: Short output format (-s for tag names)
+  -S: Very short output format
+  -veryShort: Very short output format
+  -sep=: Set separator string for list items
+  -separator=: Set separator string for list items
+  -sort: Sort output alphabetically
+  -struct: Enable output of structured information
+  -t: Output in tab-delimited list format
+  -tab: Output in tab-delimited list format
+  -T: Output in tabular format
+  -table: Output in tabular format
+  -v?*: Print verbose messages
+  -verbose?*: Print verbose messages
+  -w=: Write (or overwrite!) output text files
+  -textOut=: Write (or overwrite!) output text files
+  -W=: Write output text file for each tag
+  -tagOut=: Write output text file for each tag
+  -Wext=*: Write only specified file types with -W
+  -tagOutExt=*: Write only specified file types with -W
+  -X: Use RDF/XML output format
+  -xmlFormat: Use RDF/XML output format
+  -a: Allow duplicate tags to be extracted
+  -duplicates: Allow duplicate tags to be extracted
+  -e: Do not generate composite tags
+  --composite: Do not generate composite tags
+  -ee?: Extract information from embedded files
+  -extractEmbedded?: Extract information from embedded files
+  -ext=*: Process files with specified extension
+  -extension=*: Process files with specified extension
+  -F?: Fix the base for maker notes offsets
+  -fixBase?: Fix the base for maker notes offsets
+  -fast?: Increase speed when extracting metadata
+  -fileOrder=*: Set file processing order
+  -i=*: Ignore specified directory name
+  -ignore=*: Ignore specified directory name
+  -if=*: Conditionally process files
+  -m: Ignore minor errors and warnings
+  -ignoreMinorErrors: Ignore minor errors and warnings
+  -o=: Set output file or directory name
+  -out=: Set output file or directory name
+  -overwrite_original: Overwrite original by renaming tmp file
+  -overwrite_original_in_place: Overwrite original by copying tmp file
+  -P: Preserve file modification date/time
+  -preserve: Preserve file modification date/time
+  -password=: Password for processing protected files
+  -progress=:
+    description: Show file progress count
+    nargs: 2
+  -q*: Quiet processing
+  -quiet*: Quiet processing
+  -r: Recursively process subdirectories
+  -recurse: Recursively process subdirectories
+  -scanForXMP: Brute force XMP scan
+  -u*: Extract unknown tags
+  -unknown*: Extract unknown tags
+  -U: Extract unknown binary tags too
+  -unknown2: Extract unknown binary tags too
+  -wm=: Set mode for writing/creating tags
+  -writeMode=: Set mode for writing/creating tags
+  -z: Read/write compressed information
+  -zip: Read/write compressed information
+  -@=: Read command-line arguments from file
+  -k: Pause before terminating
+  -pause: Pause before terminating
+  -list: List various exiftool capabilities
+  -listw: List various exiftool capabilities
+  -listf: List various exiftool capabilities
+  -listr: List various exiftool capabilities
+  -listwf: List various exiftool capabilities
+  -listg?: List various exiftool capabilities
+  -listd: List various exiftool capabilities
+  -listx: List various exiftool capabilities
+  -listgeo: List various exiftool capabilities
+  -ver: Print exiftool version number
+  -diff=: Compare metadata with another file
+  -geotag=*: Geotag images from specified GPS log
+  -globalTimeShift=: Shift all formatted date/time values
+  -use=: Add features from plug-in module
+  -delete_original: Delete "_original" backups
+  -restore_original: Restore from "_original" backups
+  -api?: Set ExifTool API option
+  -common_args: Define common arguments
+  -config=: Specify configuration file name
+  -echo=: Echo text to stdout or stderr
+  -efile=: Save names of files with errors
+  -execute?: Execute multiple commands on one line
+  -list_dir: List directories, not their contents
+  -srcfile=: Process a different source file
+  -stay_open=: Keep reading -@ argfile even after EOF
+  -userParam=: Set user parameter (API UserParam opt)
+  -help: Print help
+  -V: Print version
+  -version: Print version
+completion:
+  flag:
+    tagsFromFile:
+      - $files
+    charset:
+      - "UTF8\tUTF-8 characters (default)"
+      - "Latin\tWindows Latin1 (West European)"
+      - "Latin2\tWindows Latin2 (Central European)"
+      - "Cyrillic\tWindows Cyrillic"
+      - "Greek\tWindows Greek"
+      - "Turkish\tWindows Turkish"
+      - "Hebrew\tWindows Hebrew"
+      - "Arabic\tWindows Arabic"
+      - "Baltic\tWindows Baltic"
+      - "Vietnam\tWindows Vietnamese"
+      - "Thai\tWindows Thai"
+      - "DOSLatinUS\tDOS Latin US"
+      - "DOSLatin1\tDOS Latin1"
+      - "DOSCyrillic\tDOS Cyrillic"
+      - "MacRoman\tMacintosh Roman"
+      - "MacLatin2\tMacintosh Latin2 (Central Europe)"
+      - "MacCyrillic\tMacintosh Cyrillic"
+      - "MacGreek\tMacintosh Greek"
+      - "MacTurkish\tMacintosh Turkish"
+      - "MacRomanian\tMacintosh Romanian"
+      - "MacIceland\tMacintosh Icelandic"
+      - "MacCroatian\tMacintosh Croatian"
+    csv:
+      - $files
+    j:
+      - $files
+    json:
+      - $files
+    lang:
+      - $(bash ~/.config/carapace/argc/run.bash exiftool _choice_lang lang exiftool file) ||| $nospace(=:/,)
+    ext:
+      - $(bash ~/.config/carapace/argc/run.bash exiftool _choice_ext extension exiftool file) ||| $nospace(=:/,)
+    extension:
+      - $(bash ~/.config/carapace/argc/run.bash exiftool _choice_ext extension exiftool file) ||| $nospace(=:/,)
+    i:
+      - $directories
+    ignore:
+      - $directories
+    o:
+      - $files
+    out:
+      - $files
+    '@':
+      - $files
+    diff:
+      - $files
+    geotag:
+      - $files
+    config:
+      - $files
+    efile:
+      - $files
+    stay_open:
+      - "1"
+      - "True"
+  positionalany:
+    - $files

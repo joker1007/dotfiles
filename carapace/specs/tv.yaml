@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: tv
+description: A very fast, portable and hackable fuzzy finder for the terminal
+flags:
+  -h, --help: Print help (see a summary with '-h')
+  -V, --version: Print version
+  -s, --source-command=: Source command to use for the current channel
+  --ansi: Whether tv should extract and parse ANSI style codes from the source command output
+  --no-sort: Disable automatic sorting of entries based on match quality
+  --source-display=: Source display template to use for the current channel
+  --source-output=: Source output template to use for the current channel
+  --source-entry-delimiter=: The delimiter byte to use for splitting the source's command output into entries
+  -p, --preview-command=: Preview command to use for the current channel
+  --preview-header=: 'Preview header template When a channel is specified: This overrides the header defined in the channel prototype'
+  --preview-footer=: 'Preview footer template When a channel is specified: This overrides the footer defined in the channel prototype'
+  --cache-preview: Whether to cache the preview command output for each entry
+  --preview-offset=: A preview line number offset template to use to scroll the preview to for each entry
+  --no-preview: Disable the preview panel entirely on startup
+  --hide-preview: Hide the preview panel on startup (only works if feature is enabled)
+  --show-preview: Show the preview panel on startup (only works if feature is enabled)
+  --preview-border=: Sets the preview panel border type
+  --preview-padding=: Sets the preview panel padding
+  --preview-word-wrap: Enables preview panel word wrap
+  --hide-preview-scrollbar: Hide preview panel scrollbar
+  --preview-size=: Percentage of the screen to allocate to the preview panel (1-99)
+  -i, --input=: Input text to pass to the channel to prefill the prompt
+  --input-header=: Input field header template
+  --input-prompt=: 'Input prompt string When a channel is specified: This overrides the prompt defined in the channel prototype'
+  --input-position=: Input bar position
+  --input-border=: Sets the input panel border type
+  --input-padding=: Sets the input panel padding
+  --no-status-bar: Disable the status bar entirely on startup
+  --hide-status-bar: Hide the status bar on startup (only works if feature is enabled)
+  --show-status-bar: Show the status bar on startup (only works if feature is enabled)
+  --results-border=: Sets the results panel border type
+  --results-padding=: Sets the results panel padding
+  --layout=: Layout orientation for the UI
+  --no-remote: Disable the remote control
+  --hide-remote: Hide the remote control on startup (only works if feature is enabled)
+  --show-remote: Show the remote control on startup (only works if feature is enabled)
+  --no-help-panel: Disable the help panel entirely on startup
+  --hide-help-panel: Hide the help panel on startup (only works if feature is enabled)
+  --show-help-panel: Show the help panel on startup (only works if feature is enabled)
+  --ui-scale=: Change the display size in relation to the available area
+  --height=: Height in lines for non-fullscreen mode
+  --width=: Width in columns for non-fullscreen mode
+  --inline: Use all available empty space at the bottom of the terminal as an inline interface
+  -t, --tick-rate=: The application's tick rate
+  --watch=: 'Watch mode: reload the source command every N seconds'
+  --autocomplete-prompt=: Try to guess the channel from the provided input prompt
+  --exact: Use substring matching instead of fuzzy matching
+  --select-1: Automatically select and output the first entry if there is only one entry
+  --take-1: Take the first entry from the list after the channel has finished loading
+  --take-1-fast: Take the first entry from the list as soon as it becomes available
+  -k, --keybindings=: Keybindings to override the default keybindings
+  --expect=: Keys that can be used to confirm the current selection in addition to the default ones (typically enter)
+  --config-file=: Provide a custom configuration file to use
+  --cable-dir=: Provide a custom cable directory to use
+  --global-history: Use global history instead of channel-specific history
+completion:
+  flag:
+    preview-border:
+      - none
+      - plain
+      - rounded
+      - thick
+    input-position:
+      - top
+      - bottom
+    input-border:
+      - none
+      - plain
+      - rounded
+      - thick
+    results-border:
+      - none
+      - plain
+      - rounded
+      - thick
+    layout:
+      - landscape
+      - portrait
+    config-file:
+      - $files
+    cable-dir:
+      - $directories
+  positional:
+    - - $(bash ~/.config/carapace/argc/run.bash tv _choice_channel - tv CHANNEL PATH) ||| $nospace(=:/,)
+    - - $directories
+commands:
+  - name: list-channels
+    description: Lists the available channels
+    flags:
+      -h, --help: Print help
+  - name: init
+    description: Initializes shell completion ("tv init zsh")
+    flags:
+      -h, --help: Print help
+    completion:
+      positional:
+        - - bash
+          - zsh
+          - fish
+          - power-shell
+          - cmd
+          - nu
+  - name: completions
+    description: Generates standard shell tab-completion scripts for tv's various subcommands
+    flags:
+      -h, --help: Print help
+    completion:
+      positional:
+        - - bash
+          - zsh
+          - fish
+          - power-shell
+          - cmd
+          - nu
+  - name: update-channels
+    description: Downloads the latest collection of channel prototypes from github and saves them to the local configuration directory
+    flags:
+      --force: Force update on unsupported and already existing channels
+      -h, --help: Print help

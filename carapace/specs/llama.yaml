@@ -1,0 +1,2434 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: llama
+description: LLM inference in C/C++
+flags:
+  -h, --help: ""
+  -V, --version: ""
+commands:
+  - name: serve
+    description: HTTP API server
+    flags:
+      -h, --help: print usage and exit
+      --usage: print usage and exit
+      --version: show version and build info
+      -cl, --cache-list: show list of models in cache
+      --completion-bash: print source-able bash completion script for llama.cpp
+      -t, --threads=: 'number of CPU threads to use during generation (default: -1) (env: LLAMA_ARG_THREADS)'
+      -tb, --threads-batch=: 'number of threads to use during batch and prompt processing (default: same as --threads)'
+      -C, --cpu-mask=: 'CPU affinity mask: arbitrarily long hex'
+      -Cr, --cpu-range=: range of CPUs for affinity
+      --cpu-strict=: 'use strict CPU placement (default: 0)'
+      --prio=: 'set process/thread priority : low(-1), normal(0), medium(1), high(2), realtime(3) (default: 0)'
+      --poll=: 'use polling level to wait for work (0 - no polling, default: 50)'
+      -Cb, --cpu-mask-batch=: 'CPU affinity mask: arbitrarily long hex'
+      -Crb, --cpu-range-batch=: ranges of CPUs for affinity
+      --cpu-strict-batch=: 'use strict CPU placement (default: same as --cpu-strict)'
+      --prio-batch=: 'set process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --poll-batch=: 'use polling to wait for work (default: same as --poll)'
+      -c, --ctx-size=: 'size of the prompt context (default: 0, 0 = loaded from model) (env: LLAMA_ARG_CTX_SIZE)'
+      -n, --predict=: 'number of tokens to predict (default: -1, -1 = infinity) (env: LLAMA_ARG_N_PREDICT)'
+      --n-predict=: 'number of tokens to predict (default: -1, -1 = infinity) (env: LLAMA_ARG_N_PREDICT)'
+      -b, --batch-size=: 'logical maximum batch size (default: 2048) (env: LLAMA_ARG_BATCH)'
+      -ub, --ubatch-size=: 'physical maximum batch size (default: 512) (env: LLAMA_ARG_UBATCH)'
+      --keep=: 'number of tokens to keep from the initial prompt (default: 0, -1 = all)'
+      --swa-full: 'use full-size SWA cache (default: false) [(more info)](https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055) (env: LLAMA_ARG_SWA_FULL)'
+      -fa, --flash-attn=: 'set Flash Attention use (''on'', ''off'', or ''auto'', default: ''auto'') (env: LLAMA_ARG_FLASH_ATTN)'
+      --perf: 'whether to enable internal libllama performance timings (default: false) (env: LLAMA_ARG_PERF)'
+      --no-perf: 'whether to enable internal libllama performance timings (default: false) (env: LLAMA_ARG_PERF)'
+      -e, --escape: 'whether to process escapes sequences (\n, \r, \t, \'', \", \\) (default: true)'
+      --no-escape: 'whether to process escapes sequences (\n, \r, \t, \'', \", \\) (default: true)'
+      --rope-scaling=: 'RoPE frequency scaling method, defaults to linear unless specified by the model (env: LLAMA_ARG_ROPE_SCALING_TYPE)'
+      --rope-scale=: 'RoPE context scaling factor, expands context by a factor of N (env: LLAMA_ARG_ROPE_SCALE)'
+      --rope-freq-base=: 'RoPE base frequency, used by NTK-aware scaling (default: loaded from model) (env: LLAMA_ARG_ROPE_FREQ_BASE)'
+      --rope-freq-scale=: 'RoPE frequency scaling factor, expands context by a factor of 1/N (env: LLAMA_ARG_ROPE_FREQ_SCALE)'
+      --yarn-orig-ctx=: 'YaRN: original context size of model (default: 0 = model training context size) (env: LLAMA_ARG_YARN_ORIG_CTX)'
+      --yarn-ext-factor=: 'YaRN: extrapolation mix factor (default: -1.00, 0.0 = full interpolation) (env: LLAMA_ARG_YARN_EXT_FACTOR)'
+      --yarn-attn-factor=: 'YaRN: scale sqrt(t) or attention magnitude (default: -1.00) (env: LLAMA_ARG_YARN_ATTN_FACTOR)'
+      --yarn-beta-slow=: 'YaRN: high correction dim or alpha (default: -1.00) (env: LLAMA_ARG_YARN_BETA_SLOW)'
+      --yarn-beta-fast=: 'YaRN: low correction dim or beta (default: -1.00) (env: LLAMA_ARG_YARN_BETA_FAST)'
+      -kvo, --kv-offload: 'whether to enable KV cache offloading (default: enabled) (env: LLAMA_ARG_KV_OFFLOAD)'
+      -nkvo, --no-kv-offload: 'whether to enable KV cache offloading (default: enabled) (env: LLAMA_ARG_KV_OFFLOAD)'
+      --repack: 'whether to enable weight repacking (default: enabled) (env: LLAMA_ARG_REPACK)'
+      -nr, --no-repack: 'whether to enable weight repacking (default: enabled) (env: LLAMA_ARG_REPACK)'
+      --no-host: 'bypass host buffer allowing extra buffers to be used (env: LLAMA_ARG_NO_HOST)'
+      -ctk, --cache-type-k=: 'KV cache data type for K allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_CACHE_TYPE_K)'
+      -ctv, --cache-type-v=: 'KV cache data type for V allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_CACHE_TYPE_V)'
+      --rpc=*: 'comma-separated list of RPC servers (host:port) (env: LLAMA_ARG_RPC)'
+      -lm, --load-mode=: 'model loading mode (default: auto) - auto: mmap, unless a device does not support it - none: no special loading mode - mmap: memory-map model (if mmap disabled, slower load but may reduce pageouts if not using mlock) - mlock: force system to keep model in RAM rather than swapping or compressing - mmap+mlock: mmap + force system to keep model in RAM rather than swapping or compressing - dio: use DirectIO if available (env: LLAMA_ARG_LOAD_MODE)'
+      -lzm, --lazy-mode=: 'on-demand reading of certain tensors, for example per-layer embeddings (default: auto) - on: read the rows of such tensors from disk on demand instead of keeping them resident (requires mmap) - auto: on, but only for tensors larger than 4 GiB - off: always keep them resident (env: LLAMA_ARG_LAZY_MODE)'
+      --numa=: 'attempt optimizations that help on some NUMA systems - distribute: spread execution evenly over all nodes - isolate: only spawn threads on CPUs on the node that execution started on - numactl: use the CPU map provided by numactl if run without this previously, it is recommended to drop the system page cache before using this see https://github.com/ggml-org/llama.cpp/issues/1437 (env: LLAMA_ARG_NUMA)'
+      -dev, --device=*: 'comma-separated list of devices to use for offloading (none = don''t offload) use --list-devices to see a list of available devices (env: LLAMA_ARG_DEVICE)'
+      --list-devices: print list of available devices and exit
+      -ot, --override-tensor=*: 'override tensor buffer type (env: LLAMA_ARG_OVERRIDE_TENSOR)'
+      -cmoe, --cpu-moe: 'keep all Mixture of Experts (MoE) weights in the CPU (env: LLAMA_ARG_CPU_MOE)'
+      -ncmoe, --n-cpu-moe=: 'keep the Mixture of Experts (MoE) weights of the first N layers in the CPU (env: LLAMA_ARG_N_CPU_MOE)'
+      --moe-cache-mib=: GPU cache size in MiB for the MoE experts kept in the CPU
+      --moe-cache-cpu-share=: 'share of the MoE cache misses that the CPU computes from the host experts instead of uploading them to the GPU once the cache is full, from 0 to 1 (default: 0.00) (env: LLAMA_ARG_MOE_CACHE_CPU_SHARE)'
+      -ncffn, --n-cpu-ffn=: 'keep the dense FFN weights of the first N layers in the CPU (dense models; for MoE expert weights use --n-cpu-moe) (env: LLAMA_ARG_N_CPU_FFN)'
+      -ngl, --gpu-layers=: max
+      --n-gpu-layers=: max
+      -sm, --split-mode=: 'how to split the model across multiple GPUs, one of: - none: use one GPU only - layer (default): split layers and KV across GPUs (pipelined) - row: split weight across GPUs by rows (parallelized) - tensor: split weights and KV across GPUs (parallelized, EXPERIMENTAL) (env: LLAMA_ARG_SPLIT_MODE)'
+      -ts, --tensor-split=*: 'fraction of the model to offload to each GPU, comma-separated list of proportions, e.g. 3,1 (env: LLAMA_ARG_TENSOR_SPLIT)'
+      -mg, --main-gpu=: 'the GPU to use for the model (with split-mode = none), or for intermediate results and KV (with split-mode = row) (default: 0) (env: LLAMA_ARG_MAIN_GPU)'
+      --fit=: 'whether to adjust unset arguments to fit in device memory (''on'' or ''off'', default: ''on'') (env: LLAMA_ARG_FIT)'
+      -fitt, --fit-target=*: 'target margin per device for --fit, comma-separated list of values, single value is broadcast across all devices, default: 1024 (env: LLAMA_ARG_FIT_TARGET)'
+      -fitc, --fit-ctx=: 'minimum ctx size that can be set by --fit option, default: 4096 (env: LLAMA_ARG_FIT_CTX)'
+      --check-tensors: 'check model tensor data for invalid values (default: false)'
+      --override-kv=*: advanced option to override model metadata by key
+      --op-offload: 'whether to offload host tensor operations to device (default: true)'
+      --no-op-offload: 'whether to offload host tensor operations to device (default: true)'
+      --lora=*: path to LoRA adapter (use comma-separated values to load multiple adapters)
+      --lora-scaled=*: 'path to LoRA adapter with user defined scaling (format: FNAME:SCALE,...) note: use comma-separated values'
+      --control-vector=*: 'add a control vector note: use comma-separated values to add multiple control vectors'
+      --control-vector-scaled=*: 'add a control vector with user defined scaling SCALE note: use comma-separated values (format: FNAME:SCALE,...)'
+      --control-vector-layer-range=:
+        description: layer range to apply the control vector(s) to, start and end inclusive
+        nargs: 2
+      -m, --model=: 'model path to load (env: LLAMA_ARG_MODEL)'
+      --ple=*: 'extra GGUF shards for the model, comma separated; may be given more than once paths may live anywhere, including on different drives; --ple is an alias for --shard (env: LLAMA_ARG_SHARD)'
+      --shard=*: 'extra GGUF shards for the model, comma separated; may be given more than once paths may live anywhere, including on different drives; --ple is an alias for --shard (env: LLAMA_ARG_SHARD)'
+      -mu, --model-url=: 'model download url (default: unused) (env: LLAMA_ARG_MODEL_URL)'
+      -dr, --docker-repo=: Docker Hub model repository
+      -hf, --hf-repo=: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+      -hfr=: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+      -hff, --hf-file=: Hugging Face model file
+      -hft, --hf-token=: 'Hugging Face access token (default: value from HF_TOKEN environment variable) (env: HF_TOKEN)'
+      --log-disable: Log disable
+      --log-file=: 'Log to file (env: LLAMA_ARG_LOG_FILE)'
+      --log-jsonl: 'Log as JSONL (one JSON object per line) to stdout, this also disables colored logging (default: disabled) (env: LLAMA_ARG_LOG_JSONL)'
+      --no-log-jsonl: 'Log as JSONL (one JSON object per line) to stdout, this also disables colored logging (default: disabled) (env: LLAMA_ARG_LOG_JSONL)'
+      --log-colors=: 'Set colored logging (''on'', ''off'', or ''auto'', default: ''auto'') ''auto'' enables colors when output is to a terminal (env: LLAMA_ARG_LOG_COLORS)'
+      -v, --verbose: Set verbosity level to infinity (i.e. log all messages, useful for debugging)
+      --log-verbose: Set verbosity level to infinity (i.e. log all messages, useful for debugging)
+      --offline: 'Offline mode: forces use of cache, prevents network access (env: LLAMA_ARG_OFFLINE)'
+      -lv, --verbosity=: Set the verbosity threshold
+      --log-verbosity=: Set the verbosity threshold
+      --log-prefix: 'Enable prefix in log messages (env: LLAMA_ARG_LOG_PREFIX)'
+      --no-log-prefix: 'Enable prefix in log messages (env: LLAMA_ARG_LOG_PREFIX)'
+      --log-timestamps: 'Enable timestamps in log messages (env: LLAMA_ARG_LOG_TIMESTAMPS)'
+      --no-log-timestamps: 'Enable timestamps in log messages (env: LLAMA_ARG_LOG_TIMESTAMPS)'
+      -ctkd, --spec-draft-type-k=: 'KV cache data type for K for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K)'
+      --cache-type-k-draft=: 'KV cache data type for K for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K)'
+      -ctvd, --spec-draft-type-v=: 'KV cache data type for V for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V)'
+      --cache-type-v-draft=: 'KV cache data type for V for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V)'
+      --samplers=*: 'samplers that will be used for generation in the order, separated by '';'' (default: penalties;dry;top_n_sigma;top_k;typ_p;top_p;min_p;xtc;temperature)'
+      -s, --seed=: 'RNG seed (default: -1, use random seed for -1)'
+      --sampler-seq=: 'simplified sequence for samplers that will be used (default: edskypmxt)'
+      --sampling-seq=: 'simplified sequence for samplers that will be used (default: edskypmxt)'
+      --ignore-eos: ignore end of stream token and continue generating (implies --logit-bias EOS-inf)
+      --temp=: 'temperature (default: 0.80) (env: LLAMA_ARG_TEMPERATURE)'
+      --temperature=: 'temperature (default: 0.80) (env: LLAMA_ARG_TEMPERATURE)'
+      --top-k=: 'top-k sampling (default: 40, 0 = disabled) (env: LLAMA_ARG_TOP_K)'
+      --top-p=: 'top-p sampling (default: 0.95, 1.0 = disabled) (env: LLAMA_ARG_TOP_P)'
+      --min-p=: 'min-p sampling (default: 0.05, 0.0 = disabled) (env: LLAMA_ARG_MIN_P)'
+      --top-nsigma=: 'top-n-sigma sampling (default: -1.00, -1.0 = disabled)'
+      --top-n-sigma=: 'top-n-sigma sampling (default: -1.00, -1.0 = disabled)'
+      --xtc-probability=: 'xtc probability (default: 0.00, 0.0 = disabled)'
+      --xtc-threshold=: 'xtc threshold (default: 0.10, 1.0 = disabled)'
+      --typical=: 'locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)'
+      --typical-p=: 'locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)'
+      --repeat-last-n=: 'last n tokens to consider for penalize (default: 64, 0 = disabled)'
+      --repeat-penalty=: 'penalize repeat sequence of tokens (default: 1.00, 1.0 = disabled) (env: LLAMA_ARG_REPEAT_PENALTY)'
+      --presence-penalty=: 'repeat alpha presence penalty (default: 0.00, 0.0 = disabled) (env: LLAMA_ARG_PRESENCE_PENALTY)'
+      --frequency-penalty=: 'repeat alpha frequency penalty (default: 0.00, 0.0 = disabled) (env: LLAMA_ARG_FREQUENCY_PENALTY)'
+      --dry-multiplier=: 'set DRY sampling multiplier (default: 0.00, 0.0 = disabled)'
+      --dry-base=: 'set DRY sampling base value (default: 1.75)'
+      --dry-allowed-length=: 'set allowed length for DRY sampling (default: 2)'
+      --dry-penalty-last-n=: 'set DRY penalty for the last n tokens (default: 64, 0 = disable)'
+      --dry-sequence-breaker=: add sequence breaker for DRY sampling, clearing out default breakers ('\n', ':', '"', '*') in the process; use "none" to not use any sequence breakers
+      --adaptive-target=: 'adaptive-p: select tokens near this probability (valid range 0.0 to 1.0; negative = disabled) (default: -1.00) [(more info)](https://github.com/ggml-org/llama.cpp/pull/17927)'
+      --adaptive-decay=: 'adaptive-p: decay rate for target adaptation over time'
+      --dynatemp-range=: 'dynamic temperature range (default: 0.00, 0.0 = disabled)'
+      --dynatemp-exp=: 'dynamic temperature exponent (default: 1.00)'
+      --mirostat=: use Mirostat sampling
+      --mirostat-lr=: 'Mirostat learning rate, parameter eta (default: 0.10)'
+      --mirostat-ent=: 'Mirostat target entropy, parameter tau (default: 5.00)'
+      -l, --logit-bias=: modifies the likelihood of token appearing in the completion, i.e. --logit-bias 15043+1 to increase likelihood of token ' Hello', or --logit-bias 15043-1 to decrease likelihood of token ' Hello'
+      --grammar=: BNF-like grammar to constrain generations (see samples in grammars/ dir)
+      --grammar-file=: file to read grammar from
+      -j, --json-schema=: 'JSON schema to constrain generations (https://json-schema.org/), e.g. {"type": "object"} for any JSON object'
+      -jf, --json-schema-file=: 'File containing a JSON schema to constrain generations (https://json-schema.org/), e.g. {"type": "object"} for any JSON object'
+      -bs, --backend-sampling: 'enable backend sampling (experimental) (default: disabled) (env: LLAMA_ARG_BACKEND_SAMPLING)'
+      -hfd, --spec-draft-hf=: 'Same as --hf-repo, but for the draft model (default: unused) (env: LLAMA_ARG_SPEC_DRAFT_HF_REPO)'
+      -hfrd=: 'Same as --hf-repo, but for the draft model (default: unused) (env: LLAMA_ARG_SPEC_DRAFT_HF_REPO)'
+      --hf-repo-draft=: 'Same as --hf-repo, but for the draft model (default: unused) (env: LLAMA_ARG_SPEC_DRAFT_HF_REPO)'
+      -td, --spec-draft-threads=: 'number of threads to use during generation (default: same as --threads)'
+      --threads-draft=: 'number of threads to use during generation (default: same as --threads)'
+      -tbd, --spec-draft-threads-batch=: 'number of threads to use during batch and prompt processing (default: same as --threads-draft)'
+      --threads-batch-draft=: 'number of threads to use during batch and prompt processing (default: same as --threads-draft)'
+      -Cd, --spec-draft-cpu-mask=: Draft model CPU affinity mask
+      --cpu-mask-draft=: Draft model CPU affinity mask
+      -Crd, --spec-draft-cpu-range=: Ranges of CPUs for affinity
+      --cpu-range-draft=: Ranges of CPUs for affinity
+      --spec-draft-cpu-strict=: 'Use strict CPU placement for draft model (default: same as --cpu-strict)'
+      --cpu-strict-draft=: 'Use strict CPU placement for draft model (default: same as --cpu-strict)'
+      --spec-draft-prio=: 'set draft process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --prio-draft=: 'set draft process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --spec-draft-poll=: 'Use polling to wait for draft model work (default: same as --poll)'
+      --poll-draft=: 'Use polling to wait for draft model work (default: same as --poll)'
+      -Cbd, --spec-draft-cpu-mask-batch=: Draft model CPU affinity mask
+      --cpu-mask-batch-draft=: Draft model CPU affinity mask
+      --spec-draft-cpu-strict-batch=: 'Use strict CPU placement for draft model (default: --cpu-strict-draft)'
+      --cpu-strict-batch-draft=: 'Use strict CPU placement for draft model (default: --cpu-strict-draft)'
+      --spec-draft-prio-batch=: 'set draft process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --prio-batch-draft=: 'set draft process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --spec-draft-poll-batch=: 'Use polling to wait for draft model work (default: --poll-draft)'
+      --poll-batch-draft=: 'Use polling to wait for draft model work (default: --poll-draft)'
+      -otd, --spec-draft-override-tensor=*: override tensor buffer type for draft model
+      --override-tensor-draft=*: override tensor buffer type for draft model
+      -cmoed, --spec-draft-cpu-moe: 'keep all Mixture of Experts (MoE) weights in the CPU for the draft model (env: LLAMA_ARG_SPEC_DRAFT_CPU_MOE)'
+      --cpu-moe-draft: 'keep all Mixture of Experts (MoE) weights in the CPU for the draft model (env: LLAMA_ARG_SPEC_DRAFT_CPU_MOE)'
+      -ncmoed, --spec-draft-n-cpu-moe=: 'keep the Mixture of Experts (MoE) weights of the first N layers in the CPU for the draft model (env: LLAMA_ARG_SPEC_DRAFT_N_CPU_MOE)'
+      --spec-draft-ncmoe=: 'keep the Mixture of Experts (MoE) weights of the first N layers in the CPU for the draft model (env: LLAMA_ARG_SPEC_DRAFT_N_CPU_MOE)'
+      --n-cpu-moe-draft=: 'keep the Mixture of Experts (MoE) weights of the first N layers in the CPU for the draft model (env: LLAMA_ARG_SPEC_DRAFT_N_CPU_MOE)'
+      --spec-draft-n-max=: 'number of tokens to draft for speculative decoding (default: 3) (env: LLAMA_ARG_SPEC_DRAFT_N_MAX)'
+      --spec-draft-n-min=: 'minimum number of draft tokens to use for speculative decoding (default: 0) (env: LLAMA_ARG_SPEC_DRAFT_N_MIN)'
+      --spec-draft-n-ubatch=: 'physical maximum batch size of the draft context, use a smaller value to spare VRAM (default: 0 - same as --n-ubatch) (env: LLAMA_ARG_SPEC_DRAFT_N_UBATCH)'
+      --spec-synth-len=: 'target mean synthetic acceptance length, including the target token (benchmarking only) (env: LLAMA_ARG_SPEC_SYNTH_LEN)'
+      --spec-synth-rates=*: 'comma-separated unconditional per-position synthetic acceptance probabilities (benchmarking only) (env: LLAMA_ARG_SPEC_SYNTH_RATES)'
+      --spec-draft-p-split=: 'speculative decoding split probability (default: 0.10) (env: LLAMA_ARG_SPEC_DRAFT_P_SPLIT)'
+      --draft-p-split=: 'speculative decoding split probability (default: 0.10) (env: LLAMA_ARG_SPEC_DRAFT_P_SPLIT)'
+      --spec-draft-p-min=: 'minimum speculative decoding probability (greedy) (default: 0.00) (env: LLAMA_ARG_SPEC_DRAFT_P_MIN)'
+      --draft-p-min=: 'minimum speculative decoding probability (greedy) (default: 0.00) (env: LLAMA_ARG_SPEC_DRAFT_P_MIN)'
+      --spec-draft-backend-sampling: 'offload draft sampling to the backend (default: enabled) (env: LLAMA_ARG_SPEC_DRAFT_BACKEND_SAMPLING)'
+      --no-spec-draft-backend-sampling: 'offload draft sampling to the backend (default: enabled) (env: LLAMA_ARG_SPEC_DRAFT_BACKEND_SAMPLING)'
+      --spec-draft-sampling=: 'how the draft is sampled: greedy takes its argmax, probabilistic samples it and has the target verify by rejection sampling (default: greedy) (env: LLAMA_ARG_SPEC_DRAFT_SAMPLING)'
+      -devd, --spec-draft-device=*: 'comma-separated list of devices to use for offloading the draft model (none = don''t offload, default: follows --device) use --list-devices to see a list of available devices'
+      --device-draft=*: 'comma-separated list of devices to use for offloading the draft model (none = don''t offload, default: follows --device) use --list-devices to see a list of available devices'
+      -ngld, --spec-draft-ngl=: max
+      --gpu-layers-draft=: max
+      --n-gpu-layers-draft=: max
+      -md, --spec-draft-model=: 'draft model for speculative decoding (default: unused) (env: LLAMA_ARG_SPEC_DRAFT_MODEL)'
+      --model-draft=: 'draft model for speculative decoding (default: unused) (env: LLAMA_ARG_SPEC_DRAFT_MODEL)'
+      --spec-type=*: 'comma-separated list of types of speculative decoding to use (default: none) (env: LLAMA_ARG_SPEC_TYPE)'
+      --spec-ngram-mod-n-min=: 'minimum number of ngram tokens to use for ngram-based speculative decoding (default: 48)'
+      --spec-ngram-mod-n-max=: 'maximum number of ngram tokens to use for ngram-based speculative decoding (default: 64)'
+      --spec-ngram-mod-n-match=: 'ngram-mod lookup length (default: 24)'
+      --spec-ngram-simple-size-n=: 'ngram size N for ngram-simple speculative decoding, length of lookup n-gram (default: 12)'
+      --spec-ngram-simple-size-m=: 'ngram size M for ngram-simple speculative decoding, length of draft m-gram (default: 48)'
+      --spec-ngram-simple-min-hits=: 'minimum hits for ngram-simple speculative decoding (default: 1)'
+      --spec-ngram-map-k-size-n=: 'ngram size N for ngram-map-k speculative decoding, length of lookup n-gram (default: 12)'
+      --spec-ngram-map-k-size-m=: 'ngram size M for ngram-map-k speculative decoding, length of draft m-gram (default: 48)'
+      --spec-ngram-map-k-min-hits=: 'minimum hits for ngram-map-k speculative decoding (default: 1)'
+      --spec-ngram-map-k4v-size-n=: 'ngram size N for ngram-map-k4v speculative decoding, length of lookup n-gram (default: 12)'
+      --spec-ngram-map-k4v-size-m=: 'ngram size M for ngram-map-k4v speculative decoding, length of draft m-gram (default: 48)'
+      --spec-ngram-map-k4v-min-hits=: 'minimum hits for ngram-map-k4v speculative decoding (default: 1)'
+      --draft=: the argument has been removed
+      --draft-n=: the argument has been removed
+      --draft-max=: the argument has been removed
+      --draft-min=: the argument has been removed
+      --draft-n-min=: the argument has been removed
+      --spec-ngram-size-n=: the argument has been removed
+      --spec-ngram-size-m=: the argument has been removed
+      --spec-ngram-min-hits=: the argument has been removed
+      -lcs, --lookup-cache-static=: path to static lookup cache to use for lookup decoding (not updated by generation)
+      -lcd, --lookup-cache-dynamic=: path to dynamic lookup cache to use for lookup decoding (updated by generation)
+      --kv-unified-per-slot=: 'context limit per parallel slot (default: unset, behavior unchanged)'
+      -ctxcp, --ctx-checkpoints=: 'max number of context checkpoints to create per slot (default: 32)[(more info)](https://github.com/ggml-org/llama.cpp/pull/15293) (env: LLAMA_ARG_CTX_CHECKPOINTS)'
+      --swa-checkpoints=: 'max number of context checkpoints to create per slot (default: 32)[(more info)](https://github.com/ggml-org/llama.cpp/pull/15293) (env: LLAMA_ARG_CTX_CHECKPOINTS)'
+      -cms, --checkpoint-min-step=: 'minimum spacing between context checkpoints in tokens (default: 8192, 0 = no minimum) (env: LLAMA_ARG_CHECKPOINT_MIN_SPACING_NT)'
+      -cram, --cache-ram=: 'set the maximum cache size in MiB (default: 8192, 0 for decision models, -1 - no limit, 0 - disable)[(more info)](https://github.com/ggml-org/llama.cpp/pull/16391) (env: LLAMA_ARG_CACHE_RAM)'
+      -kvu, --kv-unified: 'use single unified KV buffer shared across all sequences (default: enabled if number of slots is auto) (env: LLAMA_ARG_KV_UNIFIED)'
+      -no-kvu, --no-kv-unified: 'use single unified KV buffer shared across all sequences (default: enabled if number of slots is auto) (env: LLAMA_ARG_KV_UNIFIED)'
+      --cache-idle-slots: 'save idle slots to the prompt cache on new task, and clear them when using unified KV (default: enabled, requires cache-ram) (env: LLAMA_ARG_CACHE_IDLE_SLOTS)'
+      --no-cache-idle-slots: 'save idle slots to the prompt cache on new task, and clear them when using unified KV (default: enabled, requires cache-ram) (env: LLAMA_ARG_CACHE_IDLE_SLOTS)'
+      --context-shift: 'whether to use context shift on infinite text generation (default: disabled) (env: LLAMA_ARG_CONTEXT_SHIFT)'
+      --no-context-shift: 'whether to use context shift on infinite text generation (default: disabled) (env: LLAMA_ARG_CONTEXT_SHIFT)'
+      -r, --reverse-prompt=: halt generation at PROMPT, return control in interactive mode
+      -sp, --special: 'special tokens output enabled (default: false)'
+      --warmup: 'whether to perform warmup with an empty run (default: enabled)'
+      --no-warmup: 'whether to perform warmup with an empty run (default: enabled)'
+      --spm-infill: use Suffix/Prefix/Middle pattern for infill (instead of Prefix/Suffix/Middle) as some models prefer this
+      --pooling=: 'pooling type for embeddings, use model default if unspecified (env: LLAMA_ARG_POOLING)'
+      -np, --parallel=: 'number of server slots (default: -1, -1 = auto) (env: LLAMA_ARG_N_PARALLEL)'
+      -cb, --cont-batching: 'whether to enable continuous batching (a.k.a dynamic batching) (default: enabled) (env: LLAMA_ARG_CONT_BATCHING)'
+      -nocb, --no-cont-batching: 'whether to enable continuous batching (a.k.a dynamic batching) (default: enabled) (env: LLAMA_ARG_CONT_BATCHING)'
+      -mm, --mmproj=: path to a multimodal projector file
+      -mmu, --mmproj-url=: URL to a multimodal projector file
+      --mmproj-auto: 'whether to use multimodal projector file (if available), useful when using -hf (default: enabled) (env: LLAMA_ARG_MMPROJ_AUTO)'
+      --no-mmproj: 'whether to use multimodal projector file (if available), useful when using -hf (default: enabled) (env: LLAMA_ARG_MMPROJ_AUTO)'
+      --no-mmproj-auto: 'whether to use multimodal projector file (if available), useful when using -hf (default: enabled) (env: LLAMA_ARG_MMPROJ_AUTO)'
+      --mmproj-offload: 'whether to enable GPU offloading for multimodal projector (default: enabled) (env: LLAMA_ARG_MMPROJ_OFFLOAD)'
+      --no-mmproj-offload: 'whether to enable GPU offloading for multimodal projector (default: enabled) (env: LLAMA_ARG_MMPROJ_OFFLOAD)'
+      -mmdev, --mmproj-device=: 'device to use for multimodal projector (none = don''t offload, default: follows --device) use --list-devices to see a list of available devices (env: MTMD_BACKEND_DEVICE)'
+      --image-min-tokens=: 'minimum number of tokens each image can take, only used by vision models with dynamic resolution (default: read from model) (env: LLAMA_ARG_IMAGE_MIN_TOKENS)'
+      --image-max-tokens=: 'maximum number of tokens each image can take, only used by vision models with dynamic resolution (default: read from model) (env: LLAMA_ARG_IMAGE_MAX_TOKENS)'
+      --mtmd-batch-max-tokens=: 'maximum number of image tokens per batch when encoding images (default: 1024) (env: LLAMA_ARG_MTMD_BATCH_MAX_TOKENS)'
+      --video-fps=: 'target video frame rate (default: 4.0) (env: LLAMA_ARG_VIDEO_FPS)'
+      --video-timestamp-interval=: 'interval in milliseconds between text timestamps (default: 5000) (env: LLAMA_ARG_VIDEO_TIMESTAMP_INTERVAL)'
+      --video-ffmpeg-dir=: 'path to the directory containing ffmpeg and ffprobe (default: search in PATH) (env: LLAMA_ARG_VIDEO_FFMPEG_DIR)'
+      -a, --alias=*: 'set model name aliases, comma-separated (to be used by API) (env: LLAMA_ARG_ALIAS)'
+      --tags=*: 'set model tags, comma-separated (informational, not used for routing) (env: LLAMA_ARG_TAGS)'
+      --embd-normalize=: 'normalisation for embeddings (default: 2) (-1=none, 0=max absolute int16, 1=taxicab, 2=euclidean, >2=p-norm)'
+      --host=*: 'IP addresses to listen on, comma-separated, or UNIX socket paths ending in .sock; with multiple TCP addresses, :: binds IPv6 only; overlapping addresses result in undefined behavior (default: 127.0.0.1) (env: LLAMA_ARG_HOST)'
+      --port=: 'port to listen (default: 9931) (env: LLAMA_ARG_PORT)'
+      --reuse-port: 'allow multiple sockets to bind to the same port (default: disabled) (env: LLAMA_ARG_REUSE_PORT)'
+      --path=: 'path to serve static files from (default: ) (env: LLAMA_ARG_STATIC_PATH)'
+      --cors-origins=*: 'comma-separated list of allowed origins for CORS (default: *) if set to special value ''localhost'', only allow same-origin requests (e.g. the built-in UI) (env: LLAMA_ARG_CORS_ORIGINS)'
+      --cors-methods=*: 'comma-separated list of allowed methods for CORS (default: GET, POST, DELETE, OPTIONS) (env: LLAMA_ARG_CORS_METHODS)'
+      --cors-headers=*: 'comma-separated list of allowed headers for CORS (default: *) (env: LLAMA_ARG_CORS_HEADERS)'
+      --cors-credentials: 'whether to allow credentials for CORS (default: enabled) note: if this is enabled and --cors-origins is set to * (default), the Origin header will be echoed back, and credentials will always be allowed (env: LLAMA_ARG_CORS_CREDENTIALS)'
+      --no-cors-credentials: 'whether to allow credentials for CORS (default: enabled) note: if this is enabled and --cors-origins is set to * (default), the Origin header will be echoed back, and credentials will always be allowed (env: LLAMA_ARG_CORS_CREDENTIALS)'
+      --api-prefix=: 'prefix path the server serves from, without the trailing slash (default: ) (env: LLAMA_ARG_API_PREFIX)'
+      --ui-config=: 'JSON that provides default UI settings (overrides UI defaults) (env: LLAMA_ARG_UI_CONFIG)'
+      --webui-config=: 'JSON that provides default UI settings (overrides UI defaults) (env: LLAMA_ARG_UI_CONFIG)'
+      --ui-config-file=: 'JSON file that provides default UI settings (overrides UI defaults) (env: LLAMA_ARG_UI_CONFIG_FILE)'
+      --webui-config-file=: 'JSON file that provides default UI settings (overrides UI defaults) (env: LLAMA_ARG_UI_CONFIG_FILE)'
+      --ui-mcp-proxy: 'experimental: whether to enable MCP CORS proxy, for Llama Chat to reach public MCP servers without CORS headers; local and private addresses are refused unless --ui-mcp-proxy-allow-private-urls is set - do not enable in untrusted environments (default: disabled) note: for security reasons, this will limit --cors-origins to localhost by default (env: LLAMA_ARG_UI_MCP_PROXY)'
+      --webui-mcp-proxy: 'experimental: whether to enable MCP CORS proxy, for Llama Chat to reach public MCP servers without CORS headers; local and private addresses are refused unless --ui-mcp-proxy-allow-private-urls is set - do not enable in untrusted environments (default: disabled) note: for security reasons, this will limit --cors-origins to localhost by default (env: LLAMA_ARG_UI_MCP_PROXY)'
+      --no-ui-mcp-proxy: 'experimental: whether to enable MCP CORS proxy, for Llama Chat to reach public MCP servers without CORS headers; local and private addresses are refused unless --ui-mcp-proxy-allow-private-urls is set - do not enable in untrusted environments (default: disabled) note: for security reasons, this will limit --cors-origins to localhost by default (env: LLAMA_ARG_UI_MCP_PROXY)'
+      --no-webui-mcp-proxy: 'experimental: whether to enable MCP CORS proxy, for Llama Chat to reach public MCP servers without CORS headers; local and private addresses are refused unless --ui-mcp-proxy-allow-private-urls is set - do not enable in untrusted environments (default: disabled) note: for security reasons, this will limit --cors-origins to localhost by default (env: LLAMA_ARG_UI_MCP_PROXY)'
+      --ui-mcp-proxy-allow-private-urls: 'allow the MCP CORS proxy to reach local or private addresses (e.g. MCP servers on localhost or LAN) - anyone who can reach the proxy can then reach your local network (default: disabled, only public addresses) note: only has effect with --ui-mcp-proxy (env: LLAMA_ARG_UI_MCP_PROXY_ALLOW_PRIVATE_URLS)'
+      --tools=*: 'experimental: whether to enable built-in tools for AI agents - do not enable in untrusted environments (default: no tools) specify "all" to enable all tools available tools: read_file, file_glob_search, grep_search, exec_shell_command, write_file, edit_file, get_info note: for security reasons, this will limit --cors-origins to localhost by default (env: LLAMA_ARG_TOOLS)'
+      --tools-runtime=: 'experimental: run tools in a separate runtime environment (default: none, use host environment) available options: ''docker:<image>'', ''podman:<image>'': spin up a new container and reuse it for all invocations, clean up on server exit ''docker-container:<id>'', ''podman-container:<id>'': use an existing container by ID, won''t stop on server exit ''ssh:<target>'': run tools on a remote POSIX host over SSH, key-based auth and a trusted host key are required (env: LLAMA_ARG_TOOLS_RUNTIME)'
+      --allow-unauthenticated-tools: 'allow server tools, MCP servers or MCP proxy on a non-loopback address without an API key - only for trusted networks (default: disabled) (env: LLAMA_ARG_ALLOW_UNAUTHENTICATED_TOOLS)'
+      --mcp-servers-config=: 'experimental: path to JSON file with MCP server definitions (Cursor-compatible format) - do not enable in untrusted environments (default: none) note: for security reasons, this will limit --cors-origins to localhost by default (env: LLAMA_ARG_MCP_SERVERS_CONFIG)'
+      --mcp-servers-json=: 'experimental: inline JSON with MCP server definitions (Cursor-compatible format) - do not enable in untrusted environments (default: none) note: for security reasons, this will limit --cors-origins to localhost by default (env: LLAMA_ARG_MCP_SERVERS_JSON)'
+      -ag, --agent: 'whether to enable CORS proxy and all built-in tools - do not enable in untrusted environments (default: disabled) note: for security reasons, this will limit --cors-origins to localhost by default (env: LLAMA_ARG_AGENT)'
+      -no-ag, --no-agent: 'whether to enable CORS proxy and all built-in tools - do not enable in untrusted environments (default: disabled) note: for security reasons, this will limit --cors-origins to localhost by default (env: LLAMA_ARG_AGENT)'
+      --ui-agent: 'enable agent mode in Llama Chat with nothing enabled on the server: the tools that run in the browser and MCP servers the browser reaches itself, no server tools and no MCP proxy (default: disabled) note: not needed with --agent, --tools or --ui-mcp-proxy, they enable agent mode in Llama Chat too (env: LLAMA_ARG_UI_AGENT)'
+      --ui: 'whether to enable Llama Chat, the built-in chat app (default: enabled) (env: LLAMA_ARG_UI)'
+      --webui: 'whether to enable Llama Chat, the built-in chat app (default: enabled) (env: LLAMA_ARG_UI)'
+      --no-ui: 'whether to enable Llama Chat, the built-in chat app (default: enabled) (env: LLAMA_ARG_UI)'
+      --no-webui: 'whether to enable Llama Chat, the built-in chat app (default: enabled) (env: LLAMA_ARG_UI)'
+      --connect: '(experimental) open a peer-to-peer tunnel for server using llama-connect (default: disabled) (env: LLAMA_ARG_CONNECT)'
+      --connect-code=: 'manually specify a 40-character code for --connect (default: generate a new one for each run) (env: LLAMA_ARG_CONNECT_CODE)'
+      --embedding: 'restrict to only support embedding use case; use only with dedicated embedding models (default: disabled) (env: LLAMA_ARG_EMBEDDINGS)'
+      --embeddings: 'restrict to only support embedding use case; use only with dedicated embedding models (default: disabled) (env: LLAMA_ARG_EMBEDDINGS)'
+      --rerank: 'enable reranking endpoint on server (default: disabled) (env: LLAMA_ARG_RERANKING)'
+      --reranking: 'enable reranking endpoint on server (default: disabled) (env: LLAMA_ARG_RERANKING)'
+      --api-key=*: 'API key to use for authentication, multiple keys can be provided as a comma-separated list (default: none) (env: LLAMA_API_KEY)'
+      --api-key-file=: 'path to file containing API keys, one per line; lines starting with a hash are treated as comments (default: none) (env: LLAMA_ARG_API_KEY_FILE)'
+      --ssl-key-file=: 'path to file a PEM-encoded SSL private key (env: LLAMA_ARG_SSL_KEY_FILE)'
+      --ssl-cert-file=: 'path to file a PEM-encoded SSL certificate (env: LLAMA_ARG_SSL_CERT_FILE)'
+      --chat-template-kwargs=: 'sets additional params for the json template parser, must be a valid json object string, e.g. ''{"key1":"value1","key2":"value2"}'' (env: LLAMA_ARG_CHAT_TEMPLATE_KWARGS)'
+      -to, --timeout=: 'server read/write timeout in seconds (default: 3600) (env: LLAMA_ARG_TIMEOUT)'
+      --sse-ping-interval=: 'server SSE ping interval in seconds (-1 = disabled, default: 30) (env: LLAMA_ARG_SSE_PING_INTERVAL)'
+      --threads-http=: 'number of threads used to process HTTP requests (default: -1) (env: LLAMA_ARG_THREADS_HTTP)'
+      --cache-prompt: 'whether to enable prompt caching (default: enabled) (env: LLAMA_ARG_CACHE_PROMPT)'
+      --no-cache-prompt: 'whether to enable prompt caching (default: enabled) (env: LLAMA_ARG_CACHE_PROMPT)'
+      --cache-reuse=: 'min chunk size to attempt reusing from the cache via KV shifting, requires prompt caching to be enabled (default: 0) [(card)](https://ggml.ai/f0.png) (env: LLAMA_ARG_CACHE_REUSE)'
+      --metrics: 'enable prometheus compatible metrics endpoint (default: disabled) (env: LLAMA_ARG_ENDPOINT_METRICS)'
+      --props: 'enable changing global properties via POST /props (default: disabled) (env: LLAMA_ARG_ENDPOINT_PROPS)'
+      --slots: 'expose slots monitoring endpoint (default: enabled) (env: LLAMA_ARG_ENDPOINT_SLOTS)'
+      --no-slots: 'expose slots monitoring endpoint (default: enabled) (env: LLAMA_ARG_ENDPOINT_SLOTS)'
+      --slot-save-path=: 'path to save slot kv cache (default: disabled) (env: LLAMA_ARG_SLOT_SAVE_PATH)'
+      --media-path=: 'directory for loading local media files; files can be accessed via file:// URLs using relative paths (default: disabled)'
+      --media-allow-private-urls: 'allow http(s) media URLs (e.g. image_url) that point to local or private addresses (default: disabled, only public addresses) (env: LLAMA_ARG_MEDIA_ALLOW_PRIVATE_URLS)'
+      --models-dir=: 'directory containing models for the router server (default: disabled) (env: LLAMA_ARG_MODELS_DIR)'
+      --models-preset=: 'path to INI file containing model presets for the router server (default: disabled) (env: LLAMA_ARG_MODELS_PRESET)'
+      --models-max=: 'for router server, maximum number of models to load simultaneously (default: 4, 0 = unlimited) (env: LLAMA_ARG_MODELS_MAX)'
+      --models-memory-margin=: 'for router server, MiB of device memory to keep free per device, unload LRU models until a new one fits (default: 0, 0 = disabled) (env: LLAMA_ARG_MODELS_MEMORY_MARGIN)'
+      --models-autoload: 'for router server, whether to automatically load models (default: enabled) (env: LLAMA_ARG_MODELS_AUTOLOAD)'
+      --no-models-autoload: 'for router server, whether to automatically load models (default: enabled) (env: LLAMA_ARG_MODELS_AUTOLOAD)'
+      --jinja: 'whether to use jinja template engine for chat (default: enabled) (env: LLAMA_ARG_JINJA)'
+      --no-jinja: 'whether to use jinja template engine for chat (default: enabled) (env: LLAMA_ARG_JINJA)'
+      --reasoning-format=: 'controls whether thought tags are allowed and/or extracted from the response, and in which format they''re returned; one of: - none: leaves thoughts unparsed in message.content - deepseek: puts thoughts in message.reasoning_content - deepseek-legacy: keeps <think> tags in message.content while also populating message.reasoning_content (default: auto) (env: LLAMA_ARG_THINK)'
+      -rea, --reasoning=: 'Use reasoning/thinking in the chat (''on'', ''off'', or ''auto'', default: ''auto'' (detect from template)) (env: LLAMA_ARG_REASONING)'
+      --reasoning-effort=: 'reasoning effort level given to the chat template: ''default'' to keep the template default, or a level such as ''minimal'', ''low'', ''medium'', ''high'', ''xhigh'' or ''max'' (default: default) (env: LLAMA_ARG_REASONING_EFFORT)'
+      --reasoning-budget=: 'token budget for thinking: -1 for unrestricted, 0 for immediate end, N>0 for token budget (default: -1) (env: LLAMA_ARG_THINK_BUDGET)'
+      --reasoning-budget-message=: 'message injected before the end-of-thinking tag when reasoning budget is exhausted (default: none) (env: LLAMA_ARG_THINK_BUDGET_MESSAGE)'
+      --reasoning-preserve: 'preserve reasoning trace in the full history, not just the last assistant message (default: enabled) compatible with certain templates having ''supports_preserve_reasoning'' capability example: https://docs.z.ai/guides/capabilities/thinking-mode#preserved-thinking (env: LLAMA_ARG_REASONING_PRESERVE)'
+      --no-reasoning-preserve: 'preserve reasoning trace in the full history, not just the last assistant message (default: enabled) compatible with certain templates having ''supports_preserve_reasoning'' capability example: https://docs.z.ai/guides/capabilities/thinking-mode#preserved-thinking (env: LLAMA_ARG_REASONING_PRESERVE)'
+      --chat-template=: 'set custom jinja chat template (default: template taken from model''s metadata) if suffix/prefix are specified, template will be disabled only commonly used templates are accepted (unless --jinja is set before this flag): list of built-in templates: bailing, bailing-think, bailing2, chatglm3, chatglm4, chatml, command-r, deepseek, deepseek-ocr, deepseek2, deepseek3, exaone-moe, exaone3, exaone4, falcon3, gemma, gigachat, glmedge, gpt-oss, granite, granite-4.0, granite-4.1, grok-2, hunyuan-dense, hunyuan-moe, hunyuan-vl, kimi-k2, llama2, llama2-sys, llama2-sys-bos, llama2-sys-strip, llama3, llama4, megrez, minicpm, mistral-v1, mistral-v3, mistral-v3-tekken, mistral-v7, mistral-v7-tekken, monarch, openchat, orion, pangu-embedded, phi3, phi4, rwkv-world, seed_oss, smolvlm, solar-open, vicuna, vicuna-orca, yandex, zephyr (env: LLAMA_ARG_CHAT_TEMPLATE)'
+      --chat-template-file=: 'set custom jinja chat template file (default: template taken from model''s metadata) if suffix/prefix are specified, template will be disabled only commonly used templates are accepted (unless --jinja is set before this flag): list of built-in templates: bailing, bailing-think, bailing2, chatglm3, chatglm4, chatml, command-r, deepseek, deepseek-ocr, deepseek2, deepseek3, exaone-moe, exaone3, exaone4, falcon3, gemma, gigachat, glmedge, gpt-oss, granite, granite-4.0, granite-4.1, grok-2, hunyuan-dense, hunyuan-moe, hunyuan-vl, kimi-k2, llama2, llama2-sys, llama2-sys-bos, llama2-sys-strip, llama3, llama4, megrez, minicpm, mistral-v1, mistral-v3, mistral-v3-tekken, mistral-v7, mistral-v7-tekken, monarch, openchat, orion, pangu-embedded, phi3, phi4, rwkv-world, seed_oss, smolvlm, solar-open, vicuna, vicuna-orca, yandex, zephyr (env: LLAMA_ARG_CHAT_TEMPLATE_FILE)'
+      --skip-chat-parsing: 'force a pure content parser, even if a Jinja template is specified; model will output everything in the content section, including any reasoning and/or tool calls (default: disabled) (env: LLAMA_ARG_SKIP_CHAT_PARSING)'
+      --no-skip-chat-parsing: 'force a pure content parser, even if a Jinja template is specified; model will output everything in the content section, including any reasoning and/or tool calls (default: disabled) (env: LLAMA_ARG_SKIP_CHAT_PARSING)'
+      --prefill-assistant: 'whether to prefill the assistant''s response if the last message is an assistant message (default: prefill enabled) when this flag is set, if the last message is an assistant message then it will be treated as a full message and not prefilled (env: LLAMA_ARG_PREFILL_ASSISTANT)'
+      --no-prefill-assistant: 'whether to prefill the assistant''s response if the last message is an assistant message (default: prefill enabled) when this flag is set, if the last message is an assistant message then it will be treated as a full message and not prefilled (env: LLAMA_ARG_PREFILL_ASSISTANT)'
+      -sps, --slot-prompt-similarity=: 'how much the prompt of a request must match the prompt of a slot in order to use that slot (default: 0.10, 0.0 = disabled)'
+      --lora-init-without-apply: 'load LoRA adapters without applying them (apply later via POST /lora-adapters) (default: disabled)'
+      --sleep-idle-seconds=: 'number of seconds of idleness after which the server will sleep (default: -1; -1 = disabled)'
+      --log-prompts-dir=: 'Log prompts to directory (auto-created if not present; only used for debugging, default: disabled)'
+      --tts-lang=: language (ISO 639-1) for audio generation see docs/multimodal/tts.md for per-model usage notes
+      --tts-voice=: voice for audio generation (model-dependent) see docs/multimodal/tts.md for per-model usage notes
+      --embd-gemma-default: 'use default EmbeddingGemma model (note: can download weights from the internet)'
+      --fim-qwen-1.5b-default: 'use default Qwen 2.5 Coder 1.5B (note: can download weights from the internet)'
+      --fim-qwen-3b-default: 'use default Qwen 2.5 Coder 3B (note: can download weights from the internet)'
+      --fim-qwen-7b-default: 'use default Qwen 2.5 Coder 7B (note: can download weights from the internet)'
+      --fim-qwen-7b-spec: 'use Qwen 2.5 Coder 7B + 0.5B draft for speculative decoding (note: can download weights from the internet)'
+      --fim-qwen-14b-spec: 'use Qwen 2.5 Coder 14B + 0.5B draft for speculative decoding (note: can download weights from the internet)'
+      --fim-qwen-30b-default: 'use default Qwen 3 Coder 30B A3B Instruct (note: can download weights from the internet)'
+      --gpt-oss-20b-default: 'use gpt-oss-20b (note: can download weights from the internet)'
+      --gpt-oss-120b-default: 'use gpt-oss-120b (note: can download weights from the internet)'
+      --vision-gemma-4b-default: 'use Gemma 3 4B QAT (note: can download weights from the internet)'
+      --vision-gemma-12b-default: 'use Gemma 3 12B QAT (note: can download weights from the internet)'
+      --spec-default: enable default speculative decoding config
+    completion:
+      flag:
+        cpu-strict:
+          - "0"
+          - "1"
+        cpu-strict-batch:
+          - "0"
+          - "1"
+        poll-batch:
+          - "0"
+          - "1"
+        flash-attn:
+          - on
+          - off
+          - auto
+        rope-scaling:
+          - none
+          - linear
+          - yarn
+        cache-type-k:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-v:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        load-mode:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_load_mode load_mode serve) ||| $nospace(=:/,)
+        lazy-mode:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_lazy_mode lazy_mode serve) ||| $nospace(=:/,)
+        numa:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_numa numa serve) ||| $nospace(=:/,)
+        device:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_device device serve) ||| $nospace(=:/,)
+        split-mode:
+          - none
+          - layer
+          - row
+          - tensor
+        fit:
+          - on
+          - off
+        lora:
+          - $uniquelist(,)
+          - $files
+        control-vector:
+          - $uniquelist(,)
+          - $files
+        model:
+          - $files
+        ple:
+          - $uniquelist(,)
+          - $files
+        shard:
+          - $uniquelist(,)
+          - $files
+        hf-file:
+          - $files
+        log-file:
+          - $files
+        log-colors:
+          - on
+          - off
+          - auto
+        spec-draft-type-k:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-k-draft:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        spec-draft-type-v:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-v-draft:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        grammar-file:
+          - $files
+        json-schema-file:
+          - $files
+        spec-draft-cpu-strict:
+          - "0"
+          - "1"
+        cpu-strict-draft:
+          - "0"
+          - "1"
+        spec-draft-poll:
+          - "0"
+          - "1"
+        poll-draft:
+          - "0"
+          - "1"
+        spec-draft-cpu-strict-batch:
+          - "0"
+          - "1"
+        cpu-strict-batch-draft:
+          - "0"
+          - "1"
+        spec-draft-poll-batch:
+          - "0"
+          - "1"
+        poll-batch-draft:
+          - "0"
+          - "1"
+        spec-draft-sampling:
+          - greedy
+          - probabilistic
+        spec-draft-model:
+          - $files
+        model-draft:
+          - $files
+        spec-type:
+          - $uniquelist(,)
+          - none
+          - draft-simple
+          - draft-eagle3
+          - draft-mtp
+          - draft-dflash
+          - draft-dspark
+          - draft-dflash2
+          - draft-lilicorr
+          - ngram-simple
+          - ngram-map-k
+          - ngram-map-k4v
+          - ngram-mod
+          - ngram-cache
+        lookup-cache-static:
+          - $files
+        lookup-cache-dynamic:
+          - $files
+        pooling:
+          - none
+          - mean
+          - cls
+          - last
+          - rank
+        mmproj:
+          - $files
+        video-ffmpeg-dir:
+          - $directories
+        path:
+          - $files
+        ui-config-file:
+          - $files
+        webui-config-file:
+          - $files
+        mcp-servers-config:
+          - $files
+        api-key-file:
+          - $files
+        ssl-key-file:
+          - $files
+        ssl-cert-file:
+          - $files
+        slot-save-path:
+          - $files
+        media-path:
+          - $files
+        models-dir:
+          - $files
+        models-preset:
+          - $files
+        reasoning:
+          - on
+          - off
+          - auto
+        chat-template-file:
+          - $files
+        log-prompts-dir:
+          - $files
+        tts-lang:
+          - $files
+  - name: cli
+    description: Command-line interactive interface
+    flags:
+      -h, --help: print usage and exit
+      --usage: print usage and exit
+      --version: show version and build info
+      -cl, --cache-list: show list of models in cache
+      --completion-bash: print source-able bash completion script for llama.cpp
+      -t, --threads=: 'number of CPU threads to use during generation (default: -1) (env: LLAMA_ARG_THREADS)'
+      -tb, --threads-batch=: 'number of threads to use during batch and prompt processing (default: same as --threads)'
+      -C, --cpu-mask=: 'CPU affinity mask: arbitrarily long hex'
+      -Cr, --cpu-range=: range of CPUs for affinity
+      --cpu-strict=: 'use strict CPU placement (default: 0)'
+      --prio=: 'set process/thread priority : low(-1), normal(0), medium(1), high(2), realtime(3) (default: 0)'
+      --poll=: 'use polling level to wait for work (0 - no polling, default: 50)'
+      -Cb, --cpu-mask-batch=: 'CPU affinity mask: arbitrarily long hex'
+      -Crb, --cpu-range-batch=: ranges of CPUs for affinity
+      --cpu-strict-batch=: 'use strict CPU placement (default: same as --cpu-strict)'
+      --prio-batch=: 'set process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --poll-batch=: 'use polling to wait for work (default: same as --poll)'
+      -c, --ctx-size=: 'size of the prompt context (default: 0, 0 = loaded from model) (env: LLAMA_ARG_CTX_SIZE)'
+      -n, --predict=: 'number of tokens to predict (default: -1, -1 = infinity) (env: LLAMA_ARG_N_PREDICT)'
+      --n-predict=: 'number of tokens to predict (default: -1, -1 = infinity) (env: LLAMA_ARG_N_PREDICT)'
+      -b, --batch-size=: 'logical maximum batch size (default: 2048) (env: LLAMA_ARG_BATCH)'
+      -ub, --ubatch-size=: 'physical maximum batch size (default: 512) (env: LLAMA_ARG_UBATCH)'
+      --keep=: 'number of tokens to keep from the initial prompt (default: 0, -1 = all)'
+      --swa-full: 'use full-size SWA cache (default: false) [(more info)](https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055) (env: LLAMA_ARG_SWA_FULL)'
+      -fa, --flash-attn=: 'set Flash Attention use (''on'', ''off'', or ''auto'', default: ''auto'') (env: LLAMA_ARG_FLASH_ATTN)'
+      -p, --prompt=: prompt to start generation with; for system message, use -sys
+      --perf: 'whether to enable internal libllama performance timings (default: false) (env: LLAMA_ARG_PERF)'
+      --no-perf: 'whether to enable internal libllama performance timings (default: false) (env: LLAMA_ARG_PERF)'
+      -f, --file=: 'a file containing the prompt (default: none)'
+      -bf, --binary-file=: 'binary file containing the prompt (default: none)'
+      -e, --escape: 'whether to process escapes sequences (\n, \r, \t, \'', \", \\) (default: true)'
+      --no-escape: 'whether to process escapes sequences (\n, \r, \t, \'', \", \\) (default: true)'
+      --rope-scaling=: 'RoPE frequency scaling method, defaults to linear unless specified by the model (env: LLAMA_ARG_ROPE_SCALING_TYPE)'
+      --rope-scale=: 'RoPE context scaling factor, expands context by a factor of N (env: LLAMA_ARG_ROPE_SCALE)'
+      --rope-freq-base=: 'RoPE base frequency, used by NTK-aware scaling (default: loaded from model) (env: LLAMA_ARG_ROPE_FREQ_BASE)'
+      --rope-freq-scale=: 'RoPE frequency scaling factor, expands context by a factor of 1/N (env: LLAMA_ARG_ROPE_FREQ_SCALE)'
+      --yarn-orig-ctx=: 'YaRN: original context size of model (default: 0 = model training context size) (env: LLAMA_ARG_YARN_ORIG_CTX)'
+      --yarn-ext-factor=: 'YaRN: extrapolation mix factor (default: -1.00, 0.0 = full interpolation) (env: LLAMA_ARG_YARN_EXT_FACTOR)'
+      --yarn-attn-factor=: 'YaRN: scale sqrt(t) or attention magnitude (default: -1.00) (env: LLAMA_ARG_YARN_ATTN_FACTOR)'
+      --yarn-beta-slow=: 'YaRN: high correction dim or alpha (default: -1.00) (env: LLAMA_ARG_YARN_BETA_SLOW)'
+      --yarn-beta-fast=: 'YaRN: low correction dim or beta (default: -1.00) (env: LLAMA_ARG_YARN_BETA_FAST)'
+      -kvo, --kv-offload: 'whether to enable KV cache offloading (default: enabled) (env: LLAMA_ARG_KV_OFFLOAD)'
+      -nkvo, --no-kv-offload: 'whether to enable KV cache offloading (default: enabled) (env: LLAMA_ARG_KV_OFFLOAD)'
+      --repack: 'whether to enable weight repacking (default: enabled) (env: LLAMA_ARG_REPACK)'
+      -nr, --no-repack: 'whether to enable weight repacking (default: enabled) (env: LLAMA_ARG_REPACK)'
+      --no-host: 'bypass host buffer allowing extra buffers to be used (env: LLAMA_ARG_NO_HOST)'
+      -ctk, --cache-type-k=: 'KV cache data type for K allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_CACHE_TYPE_K)'
+      -ctv, --cache-type-v=: 'KV cache data type for V allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_CACHE_TYPE_V)'
+      -np, --parallel=: 'number of parallel sequences to decode (default: 1) (env: LLAMA_ARG_N_PARALLEL)'
+      --rpc=: 'comma-separated list of RPC servers (host:port) (env: LLAMA_ARG_RPC)'
+      -lm, --load-mode=: 'model loading mode (default: auto) - auto: mmap, unless a device does not support it - none: no special loading mode - mmap: memory-map model (if mmap disabled, slower load but may reduce pageouts if not using mlock) - mlock: force system to keep model in RAM rather than swapping or compressing - mmap+mlock: mmap + force system to keep model in RAM rather than swapping or compressing - dio: use DirectIO if available (env: LLAMA_ARG_LOAD_MODE)'
+      -lzm, --lazy-mode=: 'on-demand reading of certain tensors, for example per-layer embeddings (default: auto) - on: read the rows of such tensors from disk on demand instead of keeping them resident (requires mmap) - auto: on, but only for tensors larger than 4 GiB - off: always keep them resident (env: LLAMA_ARG_LAZY_MODE)'
+      --numa=: 'attempt optimizations that help on some NUMA systems - distribute: spread execution evenly over all nodes - isolate: only spawn threads on CPUs on the node that execution started on - numactl: use the CPU map provided by numactl if run without this previously, it is recommended to drop the system page cache before using this see https://github.com/ggml-org/llama.cpp/issues/1437 (env: LLAMA_ARG_NUMA)'
+      -dev, --device=: 'comma-separated list of devices to use for offloading (none = don''t offload) use --list-devices to see a list of available devices (env: LLAMA_ARG_DEVICE)'
+      --list-devices: print list of available devices and exit
+      -ot, --override-tensor=: 'override tensor buffer type (env: LLAMA_ARG_OVERRIDE_TENSOR)'
+      -cmoe, --cpu-moe: 'keep all Mixture of Experts (MoE) weights in the CPU (env: LLAMA_ARG_CPU_MOE)'
+      -ncmoe, --n-cpu-moe=: 'keep the Mixture of Experts (MoE) weights of the first N layers in the CPU (env: LLAMA_ARG_N_CPU_MOE)'
+      --moe-cache-mib=: GPU cache size in MiB for the MoE experts kept in the CPU
+      --moe-cache-cpu-share=: 'share of the MoE cache misses that the CPU computes from the host experts instead of uploading them to the GPU once the cache is full, from 0 to 1 (default: 0.00) (env: LLAMA_ARG_MOE_CACHE_CPU_SHARE)'
+      -ncffn, --n-cpu-ffn=: 'keep the dense FFN weights of the first N layers in the CPU (dense models; for MoE expert weights use --n-cpu-moe) (env: LLAMA_ARG_N_CPU_FFN)'
+      -ngl, --gpu-layers=: max
+      --n-gpu-layers=: max
+      -sm, --split-mode=: 'how to split the model across multiple GPUs, one of: - none: use one GPU only - layer (default): split layers and KV across GPUs (pipelined) - row: split weight across GPUs by rows (parallelized) - tensor: split weights and KV across GPUs (parallelized, EXPERIMENTAL) (env: LLAMA_ARG_SPLIT_MODE)'
+      -ts, --tensor-split=: 'fraction of the model to offload to each GPU, comma-separated list of proportions, e.g. 3,1 (env: LLAMA_ARG_TENSOR_SPLIT)'
+      -mg, --main-gpu=: 'the GPU to use for the model (with split-mode = none), or for intermediate results and KV (with split-mode = row) (default: 0) (env: LLAMA_ARG_MAIN_GPU)'
+      --fit=: 'whether to adjust unset arguments to fit in device memory (''on'' or ''off'', default: ''on'') (env: LLAMA_ARG_FIT)'
+      -fitt, --fit-target=: 'target margin per device for --fit, comma-separated list of values, single value is broadcast across all devices, default: 1024 (env: LLAMA_ARG_FIT_TARGET)'
+      -fitc, --fit-ctx=: 'minimum ctx size that can be set by --fit option, default: 4096 (env: LLAMA_ARG_FIT_CTX)'
+      --check-tensors: 'check model tensor data for invalid values (default: false)'
+      --override-kv=: advanced option to override model metadata by key
+      --op-offload: 'whether to offload host tensor operations to device (default: true)'
+      --no-op-offload: 'whether to offload host tensor operations to device (default: true)'
+      --lora=: path to LoRA adapter (use comma-separated values to load multiple adapters)
+      --lora-scaled=: 'path to LoRA adapter with user defined scaling (format: FNAME:SCALE,...) note: use comma-separated values'
+      --control-vector=: 'add a control vector note: use comma-separated values to add multiple control vectors'
+      --control-vector-scaled=: 'add a control vector with user defined scaling SCALE note: use comma-separated values (format: FNAME:SCALE,...)'
+      --control-vector-layer-range=:
+        description: layer range to apply the control vector(s) to, start and end inclusive
+        nargs: 2
+      -m, --model=: 'model path to load (env: LLAMA_ARG_MODEL)'
+      --ple=*: 'extra GGUF shards for the model, comma separated; may be given more than once paths may live anywhere, including on different drives; --ple is an alias for --shard (env: LLAMA_ARG_SHARD)'
+      --shard=*: 'extra GGUF shards for the model, comma separated; may be given more than once paths may live anywhere, including on different drives; --ple is an alias for --shard (env: LLAMA_ARG_SHARD)'
+      -mu, --model-url=: 'model download url (default: unused) (env: LLAMA_ARG_MODEL_URL)'
+      -dr, --docker-repo=: Docker Hub model repository
+      -hf, --hf-repo=: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+      -hfr=: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+      -hff, --hf-file=: Hugging Face model file
+      -hft, --hf-token=: 'Hugging Face access token (default: value from HF_TOKEN environment variable) (env: HF_TOKEN)'
+      --log-disable: Log disable
+      --log-file=: 'Log to file (env: LLAMA_ARG_LOG_FILE)'
+      --log-jsonl: 'Log as JSONL (one JSON object per line) to stdout, this also disables colored logging (default: disabled) (env: LLAMA_ARG_LOG_JSONL)'
+      --no-log-jsonl: 'Log as JSONL (one JSON object per line) to stdout, this also disables colored logging (default: disabled) (env: LLAMA_ARG_LOG_JSONL)'
+      --log-colors=: 'Set colored logging (''on'', ''off'', or ''auto'', default: ''auto'') ''auto'' enables colors when output is to a terminal (env: LLAMA_ARG_LOG_COLORS)'
+      -v, --verbose: Set verbosity level to infinity (i.e. log all messages, useful for debugging)
+      --log-verbose: Set verbosity level to infinity (i.e. log all messages, useful for debugging)
+      --offline: 'Offline mode: forces use of cache, prevents network access (env: LLAMA_ARG_OFFLINE)'
+      -lv, --verbosity=: Set the verbosity threshold
+      --log-verbosity=: Set the verbosity threshold
+      --log-prefix: 'Enable prefix in log messages (env: LLAMA_ARG_LOG_PREFIX)'
+      --no-log-prefix: 'Enable prefix in log messages (env: LLAMA_ARG_LOG_PREFIX)'
+      --log-timestamps: 'Enable timestamps in log messages (env: LLAMA_ARG_LOG_TIMESTAMPS)'
+      --no-log-timestamps: 'Enable timestamps in log messages (env: LLAMA_ARG_LOG_TIMESTAMPS)'
+      -ctkd, --spec-draft-type-k=: 'KV cache data type for K for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K)'
+      --cache-type-k-draft=: 'KV cache data type for K for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K)'
+      -ctvd, --spec-draft-type-v=: 'KV cache data type for V for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V)'
+      --cache-type-v-draft=: 'KV cache data type for V for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V)'
+      --samplers=: 'samplers that will be used for generation in the order, separated by '';'' (default: penalties;dry;top_n_sigma;top_k;typ_p;top_p;min_p;xtc;temperature)'
+      -s, --seed=: 'RNG seed (default: -1, use random seed for -1)'
+      --sampler-seq=: 'simplified sequence for samplers that will be used (default: edskypmxt)'
+      --sampling-seq=: 'simplified sequence for samplers that will be used (default: edskypmxt)'
+      --ignore-eos: ignore end of stream token and continue generating (implies --logit-bias EOS-inf)
+      --temp=: 'temperature (default: 0.80) (env: LLAMA_ARG_TEMPERATURE)'
+      --temperature=: 'temperature (default: 0.80) (env: LLAMA_ARG_TEMPERATURE)'
+      --top-k=: 'top-k sampling (default: 40, 0 = disabled) (env: LLAMA_ARG_TOP_K)'
+      --top-p=: 'top-p sampling (default: 0.95, 1.0 = disabled) (env: LLAMA_ARG_TOP_P)'
+      --min-p=: 'min-p sampling (default: 0.05, 0.0 = disabled) (env: LLAMA_ARG_MIN_P)'
+      --top-nsigma=: 'top-n-sigma sampling (default: -1.00, -1.0 = disabled)'
+      --top-n-sigma=: 'top-n-sigma sampling (default: -1.00, -1.0 = disabled)'
+      --xtc-probability=: 'xtc probability (default: 0.00, 0.0 = disabled)'
+      --xtc-threshold=: 'xtc threshold (default: 0.10, 1.0 = disabled)'
+      --typical=: 'locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)'
+      --typical-p=: 'locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)'
+      --repeat-last-n=: 'last n tokens to consider for penalize (default: 64, 0 = disabled)'
+      --repeat-penalty=: 'penalize repeat sequence of tokens (default: 1.00, 1.0 = disabled) (env: LLAMA_ARG_REPEAT_PENALTY)'
+      --presence-penalty=: 'repeat alpha presence penalty (default: 0.00, 0.0 = disabled) (env: LLAMA_ARG_PRESENCE_PENALTY)'
+      --frequency-penalty=: 'repeat alpha frequency penalty (default: 0.00, 0.0 = disabled) (env: LLAMA_ARG_FREQUENCY_PENALTY)'
+      --dry-multiplier=: 'set DRY sampling multiplier (default: 0.00, 0.0 = disabled)'
+      --dry-base=: 'set DRY sampling base value (default: 1.75)'
+      --dry-allowed-length=: 'set allowed length for DRY sampling (default: 2)'
+      --dry-penalty-last-n=: 'set DRY penalty for the last n tokens (default: 64, 0 = disable)'
+      --dry-sequence-breaker=: add sequence breaker for DRY sampling, clearing out default breakers ('\n', ':', '"', '*') in the process; use "none" to not use any sequence breakers
+      --adaptive-target=: 'adaptive-p: select tokens near this probability (valid range 0.0 to 1.0; negative = disabled) (default: -1.00) [(more info)](https://github.com/ggml-org/llama.cpp/pull/17927)'
+      --adaptive-decay=: 'adaptive-p: decay rate for target adaptation over time'
+      --dynatemp-range=: 'dynamic temperature range (default: 0.00, 0.0 = disabled)'
+      --dynatemp-exp=: 'dynamic temperature exponent (default: 1.00)'
+      --mirostat=: use Mirostat sampling
+      --mirostat-lr=: 'Mirostat learning rate, parameter eta (default: 0.10)'
+      --mirostat-ent=: 'Mirostat target entropy, parameter tau (default: 5.00)'
+      -l, --logit-bias=: modifies the likelihood of token appearing in the completion, i.e. --logit-bias 15043+1 to increase likelihood of token ' Hello', or --logit-bias 15043-1 to decrease likelihood of token ' Hello'
+      --grammar=: BNF-like grammar to constrain generations (see samples in grammars/ dir)
+      --grammar-file=: file to read grammar from
+      -j, --json-schema=: 'JSON schema to constrain generations (https://json-schema.org/), e.g. {"type": "object"} for any JSON object'
+      -jf, --json-schema-file=: 'File containing a JSON schema to constrain generations (https://json-schema.org/), e.g. {"type": "object"} for any JSON object'
+      -bs, --backend-sampling: 'enable backend sampling (experimental) (default: disabled) (env: LLAMA_ARG_BACKEND_SAMPLING)'
+      -hfd, --spec-draft-hf=: 'Same as --hf-repo, but for the draft model (default: unused) (env: LLAMA_ARG_SPEC_DRAFT_HF_REPO)'
+      -hfrd=: 'Same as --hf-repo, but for the draft model (default: unused) (env: LLAMA_ARG_SPEC_DRAFT_HF_REPO)'
+      --hf-repo-draft=: 'Same as --hf-repo, but for the draft model (default: unused) (env: LLAMA_ARG_SPEC_DRAFT_HF_REPO)'
+      -td, --spec-draft-threads=: 'number of threads to use during generation (default: same as --threads)'
+      --threads-draft=: 'number of threads to use during generation (default: same as --threads)'
+      -tbd, --spec-draft-threads-batch=: 'number of threads to use during batch and prompt processing (default: same as --threads-draft)'
+      --threads-batch-draft=: 'number of threads to use during batch and prompt processing (default: same as --threads-draft)'
+      -Cd, --spec-draft-cpu-mask=: Draft model CPU affinity mask
+      --cpu-mask-draft=: Draft model CPU affinity mask
+      -Crd, --spec-draft-cpu-range=: Ranges of CPUs for affinity
+      --cpu-range-draft=: Ranges of CPUs for affinity
+      --spec-draft-cpu-strict=: 'Use strict CPU placement for draft model (default: same as --cpu-strict)'
+      --cpu-strict-draft=: 'Use strict CPU placement for draft model (default: same as --cpu-strict)'
+      --spec-draft-prio=: 'set draft process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --prio-draft=: 'set draft process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --spec-draft-poll=: 'Use polling to wait for draft model work (default: same as --poll)'
+      --poll-draft=: 'Use polling to wait for draft model work (default: same as --poll)'
+      -Cbd, --spec-draft-cpu-mask-batch=: Draft model CPU affinity mask
+      --cpu-mask-batch-draft=: Draft model CPU affinity mask
+      --spec-draft-cpu-strict-batch=: 'Use strict CPU placement for draft model (default: --cpu-strict-draft)'
+      --cpu-strict-batch-draft=: 'Use strict CPU placement for draft model (default: --cpu-strict-draft)'
+      --spec-draft-prio-batch=: 'set draft process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --prio-batch-draft=: 'set draft process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --spec-draft-poll-batch=: 'Use polling to wait for draft model work (default: --poll-draft)'
+      --poll-batch-draft=: 'Use polling to wait for draft model work (default: --poll-draft)'
+      -otd, --spec-draft-override-tensor=: override tensor buffer type for draft model
+      --override-tensor-draft=: override tensor buffer type for draft model
+      -cmoed, --spec-draft-cpu-moe: 'keep all Mixture of Experts (MoE) weights in the CPU for the draft model (env: LLAMA_ARG_SPEC_DRAFT_CPU_MOE)'
+      --cpu-moe-draft: 'keep all Mixture of Experts (MoE) weights in the CPU for the draft model (env: LLAMA_ARG_SPEC_DRAFT_CPU_MOE)'
+      -ncmoed, --spec-draft-n-cpu-moe=: 'keep the Mixture of Experts (MoE) weights of the first N layers in the CPU for the draft model (env: LLAMA_ARG_SPEC_DRAFT_N_CPU_MOE)'
+      --spec-draft-ncmoe=: 'keep the Mixture of Experts (MoE) weights of the first N layers in the CPU for the draft model (env: LLAMA_ARG_SPEC_DRAFT_N_CPU_MOE)'
+      --n-cpu-moe-draft=: 'keep the Mixture of Experts (MoE) weights of the first N layers in the CPU for the draft model (env: LLAMA_ARG_SPEC_DRAFT_N_CPU_MOE)'
+      --spec-draft-n-max=: 'number of tokens to draft for speculative decoding (default: 3) (env: LLAMA_ARG_SPEC_DRAFT_N_MAX)'
+      --spec-draft-n-min=: 'minimum number of draft tokens to use for speculative decoding (default: 0) (env: LLAMA_ARG_SPEC_DRAFT_N_MIN)'
+      --spec-draft-n-ubatch=: 'physical maximum batch size of the draft context, use a smaller value to spare VRAM (default: 0 - same as --n-ubatch) (env: LLAMA_ARG_SPEC_DRAFT_N_UBATCH)'
+      --spec-synth-len=: 'target mean synthetic acceptance length, including the target token (benchmarking only) (env: LLAMA_ARG_SPEC_SYNTH_LEN)'
+      --spec-synth-rates=: 'comma-separated unconditional per-position synthetic acceptance probabilities (benchmarking only) (env: LLAMA_ARG_SPEC_SYNTH_RATES)'
+      --spec-draft-p-split=: 'speculative decoding split probability (default: 0.10) (env: LLAMA_ARG_SPEC_DRAFT_P_SPLIT)'
+      --draft-p-split=: 'speculative decoding split probability (default: 0.10) (env: LLAMA_ARG_SPEC_DRAFT_P_SPLIT)'
+      --spec-draft-p-min=: 'minimum speculative decoding probability (greedy) (default: 0.00) (env: LLAMA_ARG_SPEC_DRAFT_P_MIN)'
+      --draft-p-min=: 'minimum speculative decoding probability (greedy) (default: 0.00) (env: LLAMA_ARG_SPEC_DRAFT_P_MIN)'
+      --spec-draft-backend-sampling: 'offload draft sampling to the backend (default: enabled) (env: LLAMA_ARG_SPEC_DRAFT_BACKEND_SAMPLING)'
+      --no-spec-draft-backend-sampling: 'offload draft sampling to the backend (default: enabled) (env: LLAMA_ARG_SPEC_DRAFT_BACKEND_SAMPLING)'
+      --spec-draft-sampling=: 'how the draft is sampled: greedy takes its argmax, probabilistic samples it and has the target verify by rejection sampling (default: greedy) (env: LLAMA_ARG_SPEC_DRAFT_SAMPLING)'
+      -devd, --spec-draft-device=: 'comma-separated list of devices to use for offloading the draft model (none = don''t offload, default: follows --device) use --list-devices to see a list of available devices'
+      --device-draft=: 'comma-separated list of devices to use for offloading the draft model (none = don''t offload, default: follows --device) use --list-devices to see a list of available devices'
+      -ngld, --spec-draft-ngl=: max
+      --gpu-layers-draft=: max
+      --n-gpu-layers-draft=: max
+      -md, --spec-draft-model=: 'draft model for speculative decoding (default: unused) (env: LLAMA_ARG_SPEC_DRAFT_MODEL)'
+      --model-draft=: 'draft model for speculative decoding (default: unused) (env: LLAMA_ARG_SPEC_DRAFT_MODEL)'
+      --spec-type=: 'comma-separated list of types of speculative decoding to use (default: none) (env: LLAMA_ARG_SPEC_TYPE)'
+      --spec-ngram-mod-n-min=: 'minimum number of ngram tokens to use for ngram-based speculative decoding (default: 48)'
+      --spec-ngram-mod-n-max=: 'maximum number of ngram tokens to use for ngram-based speculative decoding (default: 64)'
+      --spec-ngram-mod-n-match=: 'ngram-mod lookup length (default: 24)'
+      --spec-ngram-simple-size-n=: 'ngram size N for ngram-simple speculative decoding, length of lookup n-gram (default: 12)'
+      --spec-ngram-simple-size-m=: 'ngram size M for ngram-simple speculative decoding, length of draft m-gram (default: 48)'
+      --spec-ngram-simple-min-hits=: 'minimum hits for ngram-simple speculative decoding (default: 1)'
+      --spec-ngram-map-k-size-n=: 'ngram size N for ngram-map-k speculative decoding, length of lookup n-gram (default: 12)'
+      --spec-ngram-map-k-size-m=: 'ngram size M for ngram-map-k speculative decoding, length of draft m-gram (default: 48)'
+      --spec-ngram-map-k-min-hits=: 'minimum hits for ngram-map-k speculative decoding (default: 1)'
+      --spec-ngram-map-k4v-size-n=: 'ngram size N for ngram-map-k4v speculative decoding, length of lookup n-gram (default: 12)'
+      --spec-ngram-map-k4v-size-m=: 'ngram size M for ngram-map-k4v speculative decoding, length of draft m-gram (default: 48)'
+      --spec-ngram-map-k4v-min-hits=: 'minimum hits for ngram-map-k4v speculative decoding (default: 1)'
+      --draft=: the argument has been removed
+      --draft-n=: the argument has been removed
+      --draft-max=: the argument has been removed
+      --draft-min=: the argument has been removed
+      --draft-n-min=: the argument has been removed
+      --server-base=: 'connect to this server instead of starting a new one, example: ''http://localhost:9931'' (default: none)'
+      --verbose-prompt: 'print a verbose prompt before generation (default: false)'
+      --display-prompt: 'whether to print prompt at generation (default: true)'
+      --no-display-prompt: 'whether to print prompt at generation (default: true)'
+      -co, --color=: 'Colorize output to distinguish prompt and user input from generations (''on'', ''off'', or ''auto'', default: ''auto'') ''auto'' enables colors when output is to a terminal'
+      -ctxcp, --ctx-checkpoints=: 'max number of context checkpoints to create per slot (default: 32)[(more info)](https://github.com/ggml-org/llama.cpp/pull/15293) (env: LLAMA_ARG_CTX_CHECKPOINTS)'
+      --swa-checkpoints=: 'max number of context checkpoints to create per slot (default: 32)[(more info)](https://github.com/ggml-org/llama.cpp/pull/15293) (env: LLAMA_ARG_CTX_CHECKPOINTS)'
+      -cram, --cache-ram=: 'set the maximum cache size in MiB (default: 8192, 0 for decision models, -1 - no limit, 0 - disable)[(more info)](https://github.com/ggml-org/llama.cpp/pull/16391) (env: LLAMA_ARG_CACHE_RAM)'
+      --context-shift: 'whether to use context shift on infinite text generation (default: disabled) (env: LLAMA_ARG_CONTEXT_SHIFT)'
+      --no-context-shift: 'whether to use context shift on infinite text generation (default: disabled) (env: LLAMA_ARG_CONTEXT_SHIFT)'
+      -sys, --system-prompt=: system prompt to use with model (if applicable, depending on chat template)
+      --show-timings: 'whether to show timing information after each response (default: true) (env: LLAMA_ARG_SHOW_TIMINGS)'
+      --no-show-timings: 'whether to show timing information after each response (default: true) (env: LLAMA_ARG_SHOW_TIMINGS)'
+      -sysf, --system-prompt-file=: 'a file containing the system prompt (default: none)'
+      -r, --reverse-prompt=: halt generation at PROMPT, return control in interactive mode
+      -sp, --special: 'special tokens output enabled (default: false)'
+      -st, --single-turn: 'run conversation for a single turn only, then exit when done will not be interactive if first turn is predefined with --prompt (default: false)'
+      -mli, --multiline-input: allows you to write or paste multiple lines without ending each in '\'
+      --warmup: 'whether to perform warmup with an empty run (default: enabled)'
+      --no-warmup: 'whether to perform warmup with an empty run (default: enabled)'
+      -mm, --mmproj=: path to a multimodal projector file
+      -mmu, --mmproj-url=: URL to a multimodal projector file
+      --mmproj-auto: 'whether to use multimodal projector file (if available), useful when using -hf (default: enabled) (env: LLAMA_ARG_MMPROJ_AUTO)'
+      --no-mmproj: 'whether to use multimodal projector file (if available), useful when using -hf (default: enabled) (env: LLAMA_ARG_MMPROJ_AUTO)'
+      --no-mmproj-auto: 'whether to use multimodal projector file (if available), useful when using -hf (default: enabled) (env: LLAMA_ARG_MMPROJ_AUTO)'
+      --mmproj-offload: 'whether to enable GPU offloading for multimodal projector (default: enabled) (env: LLAMA_ARG_MMPROJ_OFFLOAD)'
+      --no-mmproj-offload: 'whether to enable GPU offloading for multimodal projector (default: enabled) (env: LLAMA_ARG_MMPROJ_OFFLOAD)'
+      -mmdev, --mmproj-device=: 'device to use for multimodal projector (none = don''t offload, default: follows --device) use --list-devices to see a list of available devices (env: MTMD_BACKEND_DEVICE)'
+      --image=: path to an image, audio, or video file
+      --audio=: path to an image, audio, or video file
+      --video=: path to an image, audio, or video file
+      --image-min-tokens=: 'minimum number of tokens each image can take, only used by vision models with dynamic resolution (default: read from model) (env: LLAMA_ARG_IMAGE_MIN_TOKENS)'
+      --image-max-tokens=: 'maximum number of tokens each image can take, only used by vision models with dynamic resolution (default: read from model) (env: LLAMA_ARG_IMAGE_MAX_TOKENS)'
+      --video-fps=: 'target video frame rate (default: 4.0) (env: LLAMA_ARG_VIDEO_FPS)'
+      --video-timestamp-interval=: 'interval in milliseconds between text timestamps (default: 5000) (env: LLAMA_ARG_VIDEO_TIMESTAMP_INTERVAL)'
+      --video-ffmpeg-dir=: 'path to the directory containing ffmpeg and ffprobe (default: search in PATH) (env: LLAMA_ARG_VIDEO_FFMPEG_DIR)'
+      -o, --output=: 'output file (default: '''')'
+      --output-file=: 'output file (default: '''')'
+      --chat-template-kwargs=: 'sets additional params for the json template parser, must be a valid json object string, e.g. ''{"key1":"value1","key2":"value2"}'' (env: LLAMA_ARG_CHAT_TEMPLATE_KWARGS)'
+      --jinja: 'whether to use jinja template engine for chat (default: enabled) (env: LLAMA_ARG_JINJA)'
+      --no-jinja: 'whether to use jinja template engine for chat (default: enabled) (env: LLAMA_ARG_JINJA)'
+      --reasoning-format=: 'controls whether thought tags are allowed and/or extracted from the response, and in which format they''re returned; one of: - none: leaves thoughts unparsed in message.content - deepseek: puts thoughts in message.reasoning_content - deepseek-legacy: keeps <think> tags in message.content while also populating message.reasoning_content (default: auto) (env: LLAMA_ARG_THINK)'
+      -rea, --reasoning=: 'Use reasoning/thinking in the chat (''on'', ''off'', or ''auto'', default: ''auto'' (detect from template)) (env: LLAMA_ARG_REASONING)'
+      --reasoning-effort=: 'reasoning effort level given to the chat template: ''default'' to keep the template default, or a level such as ''minimal'', ''low'', ''medium'', ''high'', ''xhigh'' or ''max'' (default: default) (env: LLAMA_ARG_REASONING_EFFORT)'
+      --reasoning-budget=: 'token budget for thinking: -1 for unrestricted, 0 for immediate end, N>0 for token budget (default: -1) (env: LLAMA_ARG_THINK_BUDGET)'
+      --reasoning-budget-message=: 'message injected before the end-of-thinking tag when reasoning budget is exhausted (default: none) (env: LLAMA_ARG_THINK_BUDGET_MESSAGE)'
+      --reasoning-preserve: 'preserve reasoning trace in the full history, not just the last assistant message (default: enabled) compatible with certain templates having ''supports_preserve_reasoning'' capability example: https://docs.z.ai/guides/capabilities/thinking-mode#preserved-thinking (env: LLAMA_ARG_REASONING_PRESERVE)'
+      --no-reasoning-preserve: 'preserve reasoning trace in the full history, not just the last assistant message (default: enabled) compatible with certain templates having ''supports_preserve_reasoning'' capability example: https://docs.z.ai/guides/capabilities/thinking-mode#preserved-thinking (env: LLAMA_ARG_REASONING_PRESERVE)'
+      --chat-template=: 'set custom jinja chat template (default: template taken from model''s metadata) if suffix/prefix are specified, template will be disabled only commonly used templates are accepted (unless --jinja is set before this flag): list of built-in templates: bailing, bailing-think, bailing2, chatglm3, chatglm4, chatml, command-r, deepseek, deepseek-ocr, deepseek2, deepseek3, exaone-moe, exaone3, exaone4, falcon3, gemma, gigachat, glmedge, gpt-oss, granite, granite-4.0, granite-4.1, grok-2, hunyuan-dense, hunyuan-moe, hunyuan-vl, kimi-k2, llama2, llama2-sys, llama2-sys-bos, llama2-sys-strip, llama3, llama4, megrez, minicpm, mistral-v1, mistral-v3, mistral-v3-tekken, mistral-v7, mistral-v7-tekken, monarch, openchat, orion, pangu-embedded, phi3, phi4, rwkv-world, seed_oss, smolvlm, solar-open, vicuna, vicuna-orca, yandex, zephyr (env: LLAMA_ARG_CHAT_TEMPLATE)'
+      --chat-template-file=: 'set custom jinja chat template file (default: template taken from model''s metadata) if suffix/prefix are specified, template will be disabled only commonly used templates are accepted (unless --jinja is set before this flag): list of built-in templates: bailing, bailing-think, bailing2, chatglm3, chatglm4, chatml, command-r, deepseek, deepseek-ocr, deepseek2, deepseek3, exaone-moe, exaone3, exaone4, falcon3, gemma, gigachat, glmedge, gpt-oss, granite, granite-4.0, granite-4.1, grok-2, hunyuan-dense, hunyuan-moe, hunyuan-vl, kimi-k2, llama2, llama2-sys, llama2-sys-bos, llama2-sys-strip, llama3, llama4, megrez, minicpm, mistral-v1, mistral-v3, mistral-v3-tekken, mistral-v7, mistral-v7-tekken, monarch, openchat, orion, pangu-embedded, phi3, phi4, rwkv-world, seed_oss, smolvlm, solar-open, vicuna, vicuna-orca, yandex, zephyr (env: LLAMA_ARG_CHAT_TEMPLATE_FILE)'
+      --skip-chat-parsing: 'force a pure content parser, even if a Jinja template is specified; model will output everything in the content section, including any reasoning and/or tool calls (default: disabled) (env: LLAMA_ARG_SKIP_CHAT_PARSING)'
+      --no-skip-chat-parsing: 'force a pure content parser, even if a Jinja template is specified; model will output everything in the content section, including any reasoning and/or tool calls (default: disabled) (env: LLAMA_ARG_SKIP_CHAT_PARSING)'
+      --simple-io: use basic IO for better compatibility in subprocesses and limited consoles
+      --log-prompts-dir=: 'Log prompts to directory (auto-created if not present; only used for debugging, default: disabled)'
+      --gpt-oss-20b-default: 'use gpt-oss-20b (note: can download weights from the internet)'
+      --gpt-oss-120b-default: 'use gpt-oss-120b (note: can download weights from the internet)'
+      --vision-gemma-4b-default: 'use Gemma 3 4B QAT (note: can download weights from the internet)'
+      --vision-gemma-12b-default: 'use Gemma 3 12B QAT (note: can download weights from the internet)'
+      --spec-default: enable default speculative decoding config
+    completion:
+      flag:
+        cpu-strict:
+          - "0"
+          - "1"
+        cpu-strict-batch:
+          - "0"
+          - "1"
+        poll-batch:
+          - "0"
+          - "1"
+        flash-attn:
+          - on
+          - off
+          - auto
+        file:
+          - $files
+        binary-file:
+          - $files
+        rope-scaling:
+          - none
+          - linear
+          - yarn
+        load-mode:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_load_mode load_mode cli) ||| $nospace(=:/,)
+        lazy-mode:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_lazy_mode lazy_mode cli) ||| $nospace(=:/,)
+        numa:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_numa numa cli) ||| $nospace(=:/,)
+        device:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_device device cli) ||| $nospace(=:/,)
+        split-mode:
+          - none
+          - layer
+          - row
+          - tensor
+        fit:
+          - on
+          - off
+        lora:
+          - $files
+        control-vector:
+          - $files
+        model:
+          - $files
+        hf-file:
+          - $files
+        log-file:
+          - $files
+        log-colors:
+          - on
+          - off
+          - auto
+        grammar-file:
+          - $files
+        json-schema-file:
+          - $files
+        spec-draft-cpu-strict:
+          - "0"
+          - "1"
+        cpu-strict-draft:
+          - "0"
+          - "1"
+        spec-draft-poll:
+          - "0"
+          - "1"
+        poll-draft:
+          - "0"
+          - "1"
+        spec-draft-cpu-strict-batch:
+          - "0"
+          - "1"
+        cpu-strict-batch-draft:
+          - "0"
+          - "1"
+        spec-draft-poll-batch:
+          - "0"
+          - "1"
+        poll-batch-draft:
+          - "0"
+          - "1"
+        spec-draft-sampling:
+          - greedy
+          - probabilistic
+        spec-draft-model:
+          - $files
+        model-draft:
+          - $files
+        color:
+          - on
+          - off
+          - auto
+        system-prompt-file:
+          - $files
+        mmproj:
+          - $files
+        image:
+          - $files
+        audio:
+          - $files
+        video:
+          - $files
+        video-ffmpeg-dir:
+          - $directories
+        output:
+          - $files
+        output-file:
+          - $files
+        reasoning:
+          - on
+          - off
+          - auto
+        chat-template-file:
+          - $files
+        log-prompts-dir:
+          - $files
+  - name: update
+    description: Update llama to the latest release
+    flags:
+      -h, --help: ""
+  - name: download
+    description: Download a model
+    flags:
+      -h, --help: print usage and exit
+      --usage: print usage and exit
+      --mmproj-auto: 'whether to use multimodal projector file (if available), useful when using -hf (default: enabled)'
+      --no-mmproj: 'whether to use multimodal projector file (if available), useful when using -hf (default: enabled)'
+      --no-mmproj-auto: 'whether to use multimodal projector file (if available), useful when using -hf (default: enabled)'
+      -m, --model=: model path to load
+      -mu, --model-url=: 'model download url (default: unused)'
+      -dr, --docker-repo=: Docker Hub model repository
+      -hf, --hf-repo=: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M does not exist
+      -hfr=: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M does not exist
+      -hff, --hf-file=: Hugging Face model file
+      -hft, --hf-token=: 'Hugging Face access token (default: value from HF_TOKEN environment variable)'
+      --mtp: 'also download the multi-token prediction (MTP) head, if available (default: unused)'
+      --dflash: 'also download the DFlash sidecar, if available (default: unused)'
+      --eagle3: 'also download the Eagle3 sidecar, if available (default: unused)'
+      --offline: 'Offline mode: forces use of cache, prevents network access'
+    completion:
+      flag:
+        model:
+          - $files
+        hf-file:
+          - $files
+  - name: completion
+    description: Text completion
+    flags:
+      -h, --help: print usage and exit
+      --usage: print usage and exit
+      --version: show version and build info
+      -cl, --cache-list: show list of models in cache
+      --completion-bash: print source-able bash completion script for llama.cpp
+      -t, --threads=: 'number of CPU threads to use during generation (default: -1) (env: LLAMA_ARG_THREADS)'
+      -tb, --threads-batch=: 'number of threads to use during batch and prompt processing (default: same as --threads)'
+      -C, --cpu-mask=: 'CPU affinity mask: arbitrarily long hex'
+      -Cr, --cpu-range=: range of CPUs for affinity
+      --cpu-strict=: 'use strict CPU placement (default: 0)'
+      --prio=: 'set process/thread priority : low(-1), normal(0), medium(1), high(2), realtime(3) (default: 0)'
+      --poll=: 'use polling level to wait for work (0 - no polling, default: 50)'
+      -Cb, --cpu-mask-batch=: 'CPU affinity mask: arbitrarily long hex'
+      -Crb, --cpu-range-batch=: ranges of CPUs for affinity
+      --cpu-strict-batch=: 'use strict CPU placement (default: same as --cpu-strict)'
+      --prio-batch=: 'set process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --poll-batch=: 'use polling to wait for work (default: same as --poll)'
+      -c, --ctx-size=: 'size of the prompt context (default: 0, 0 = loaded from model) (env: LLAMA_ARG_CTX_SIZE)'
+      -n, --predict=: 'number of tokens to predict (default: -1, -1 = infinity, -2 = until context filled) (env: LLAMA_ARG_N_PREDICT)'
+      --n-predict=: 'number of tokens to predict (default: -1, -1 = infinity, -2 = until context filled) (env: LLAMA_ARG_N_PREDICT)'
+      -b, --batch-size=: 'logical maximum batch size (default: 2048) (env: LLAMA_ARG_BATCH)'
+      -ub, --ubatch-size=: 'physical maximum batch size (default: 512) (env: LLAMA_ARG_UBATCH)'
+      --keep=: 'number of tokens to keep from the initial prompt (default: 0, -1 = all)'
+      --swa-full: 'use full-size SWA cache (default: false) [(more info)](https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055) (env: LLAMA_ARG_SWA_FULL)'
+      -fa, --flash-attn=: 'set Flash Attention use (''on'', ''off'', or ''auto'', default: ''auto'') (env: LLAMA_ARG_FLASH_ATTN)'
+      -p, --prompt=: prompt to start generation with; for system message, use -sys
+      --perf: 'whether to enable internal libllama performance timings (default: false) (env: LLAMA_ARG_PERF)'
+      --no-perf: 'whether to enable internal libllama performance timings (default: false) (env: LLAMA_ARG_PERF)'
+      -f, --file=: 'a file containing the prompt (default: none)'
+      -bf, --binary-file=: 'binary file containing the prompt (default: none)'
+      -e, --escape: 'whether to process escapes sequences (\n, \r, \t, \'', \", \\) (default: true)'
+      --no-escape: 'whether to process escapes sequences (\n, \r, \t, \'', \", \\) (default: true)'
+      --rope-scaling=: 'RoPE frequency scaling method, defaults to linear unless specified by the model (env: LLAMA_ARG_ROPE_SCALING_TYPE)'
+      --rope-scale=: 'RoPE context scaling factor, expands context by a factor of N (env: LLAMA_ARG_ROPE_SCALE)'
+      --rope-freq-base=: 'RoPE base frequency, used by NTK-aware scaling (default: loaded from model) (env: LLAMA_ARG_ROPE_FREQ_BASE)'
+      --rope-freq-scale=: 'RoPE frequency scaling factor, expands context by a factor of 1/N (env: LLAMA_ARG_ROPE_FREQ_SCALE)'
+      --yarn-orig-ctx=: 'YaRN: original context size of model (default: 0 = model training context size) (env: LLAMA_ARG_YARN_ORIG_CTX)'
+      --yarn-ext-factor=: 'YaRN: extrapolation mix factor (default: -1.00, 0.0 = full interpolation) (env: LLAMA_ARG_YARN_EXT_FACTOR)'
+      --yarn-attn-factor=: 'YaRN: scale sqrt(t) or attention magnitude (default: -1.00) (env: LLAMA_ARG_YARN_ATTN_FACTOR)'
+      --yarn-beta-slow=: 'YaRN: high correction dim or alpha (default: -1.00) (env: LLAMA_ARG_YARN_BETA_SLOW)'
+      --yarn-beta-fast=: 'YaRN: low correction dim or beta (default: -1.00) (env: LLAMA_ARG_YARN_BETA_FAST)'
+      -kvo, --kv-offload: 'whether to enable KV cache offloading (default: enabled) (env: LLAMA_ARG_KV_OFFLOAD)'
+      -nkvo, --no-kv-offload: 'whether to enable KV cache offloading (default: enabled) (env: LLAMA_ARG_KV_OFFLOAD)'
+      --repack: 'whether to enable weight repacking (default: enabled) (env: LLAMA_ARG_REPACK)'
+      -nr, --no-repack: 'whether to enable weight repacking (default: enabled) (env: LLAMA_ARG_REPACK)'
+      --no-host: 'bypass host buffer allowing extra buffers to be used (env: LLAMA_ARG_NO_HOST)'
+      -ctk, --cache-type-k=: 'KV cache data type for K allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_CACHE_TYPE_K)'
+      -ctv, --cache-type-v=: 'KV cache data type for V allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_CACHE_TYPE_V)'
+      -np, --parallel=: 'number of parallel sequences to decode (default: 1) (env: LLAMA_ARG_N_PARALLEL)'
+      --rpc=*: 'comma-separated list of RPC servers (host:port) (env: LLAMA_ARG_RPC)'
+      -lm, --load-mode=: 'model loading mode (default: auto) - auto: mmap, unless a device does not support it - none: no special loading mode - mmap: memory-map model (if mmap disabled, slower load but may reduce pageouts if not using mlock) - mlock: force system to keep model in RAM rather than swapping or compressing - mmap+mlock: mmap + force system to keep model in RAM rather than swapping or compressing - dio: use DirectIO if available'
+      -lzm, --lazy-mode=: 'on-demand reading of certain tensors, for example per-layer embeddings (default: auto) - on: read the rows of such tensors from disk on demand instead of keeping them resident (requires mmap) - auto: on, but only for tensors larger than 4 GiB - off: always keep them resident (env: LLAMA_ARG_LAZY_MODE)'
+      --numa=: 'attempt optimizations that help on some NUMA systems - distribute: spread execution evenly over all nodes - isolate: only spawn threads on CPUs on the node that execution started on - numactl: use the CPU map provided by numactl if run without this previously, it is recommended to drop the system page cache before using this see https://github.com/ggml-org/llama.cpp/issues/1437 (env: LLAMA_ARG_NUMA)'
+      -dev, --device=*: 'comma-separated list of devices to use for offloading (none = don''t offload) use --list-devices to see a list of available devices (env: LLAMA_ARG_DEVICE)'
+      --list-devices: print list of available devices and exit
+      -ot, --override-tensor=:
+        description: 'override tensor buffer type (env: LLAMA_ARG_OVERRIDE_TENSOR)'
+        nargs: 2
+      -cmoe, --cpu-moe: 'keep all Mixture of Experts (MoE) weights in the CPU (env: LLAMA_ARG_CPU_MOE)'
+      -ncmoe, --n-cpu-moe=: 'keep the Mixture of Experts (MoE) weights of the first N layers in the CPU (env: LLAMA_ARG_N_CPU_MOE)'
+      --moe-cache-mib=: GPU cache size in MiB for the MoE experts kept in the CPU
+      --moe-cache-cpu-share=: 'share of the MoE cache misses that the CPU computes from the host experts instead of uploading them to the GPU once the cache is full, from 0 to 1 (default: 0.00) (env: LLAMA_ARG_MOE_CACHE_CPU_SHARE)'
+      -ncffn, --n-cpu-ffn=: 'keep the dense FFN weights of the first N layers in the CPU (dense models; for MoE expert weights use --n-cpu-moe) (env: LLAMA_ARG_N_CPU_FFN)'
+      -ngl, --gpu-layers=: max
+      --n-gpu-layers=: max
+      -sm, --split-mode=: 'how to split the model across multiple GPUs, one of: - none: use one GPU only - layer (default): split layers and KV across GPUs (pipelined) - row: split weight across GPUs by rows (parallelized) - tensor: split weights and KV across GPUs (parallelized, EXPERIMENTAL) (env: LLAMA_ARG_SPLIT_MODE)'
+      -ts, --tensor-split=*: 'fraction of the model to offload to each GPU, comma-separated list of proportions, e.g. 3,1 (env: LLAMA_ARG_TENSOR_SPLIT)'
+      -mg, --main-gpu=: 'the GPU to use for the model (with split-mode = none), or for intermediate results and KV (with split-mode = row) (default: 0) (env: LLAMA_ARG_MAIN_GPU)'
+      --fit=: 'whether to adjust unset arguments to fit in device memory (''on'' or ''off'', default: ''on'') (env: LLAMA_ARG_FIT)'
+      -fitt, --fit-target=*: 'target margin per device for --fit, comma-separated list of values, single value is broadcast across all devices, default: 1024 (env: LLAMA_ARG_FIT_TARGET)'
+      -fitc, --fit-ctx=: 'minimum ctx size that can be set by --fit option, default: 4096 (env: LLAMA_ARG_FIT_CTX)'
+      --check-tensors: 'check model tensor data for invalid values (default: false)'
+      --override-kv=*: advanced option to override model metadata by key
+      --op-offload: 'whether to offload host tensor operations to device (default: true)'
+      --no-op-offload: 'whether to offload host tensor operations to device (default: true)'
+      --lora=*: path to LoRA adapter (use comma-separated values to load multiple adapters)
+      --lora-scaled=*: 'path to LoRA adapter with user defined scaling (format: FNAME:SCALE,...) note: use comma-separated values'
+      --control-vector=*: 'add a control vector note: use comma-separated values to add multiple control vectors'
+      --control-vector-scaled=*: 'add a control vector with user defined scaling SCALE note: use comma-separated values (format: FNAME:SCALE,...)'
+      --control-vector-layer-range=:
+        description: layer range to apply the control vector(s) to, start and end inclusive
+        nargs: 2
+      -m, --model=: 'model path to load (env: LLAMA_ARG_MODEL)'
+      --ple=*: 'extra GGUF shards for the model, comma separated; may be given more than once paths may live anywhere, including on different drives; --ple is an alias for --shard (env: LLAMA_ARG_SHARD)'
+      --shard=*: 'extra GGUF shards for the model, comma separated; may be given more than once paths may live anywhere, including on different drives; --ple is an alias for --shard (env: LLAMA_ARG_SHARD)'
+      -mu, --model-url=: 'model download url (default: unused) (env: LLAMA_ARG_MODEL_URL)'
+      -dr, --docker-repo=:
+        description: Docker Hub model repository
+        nargs: 3
+      -hf, --hf-repo=:
+        description: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+        nargs: 3
+      -hfr=:
+        description: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+        nargs: 3
+      -hff, --hf-file=: Hugging Face model file
+      -hft, --hf-token=: 'Hugging Face access token (default: value from HF_TOKEN environment variable) (env: HF_TOKEN)'
+      --log-disable: Log disable
+      --log-file=: 'Log to file (env: LLAMA_ARG_LOG_FILE)'
+      --log-jsonl: 'Log as JSONL (one JSON object per line) to stdout, this also disables colored logging (default: disabled) (env: LLAMA_ARG_LOG_JSONL)'
+      --no-log-jsonl: 'Log as JSONL (one JSON object per line) to stdout, this also disables colored logging (default: disabled) (env: LLAMA_ARG_LOG_JSONL)'
+      --log-colors=: 'Set colored logging (''on'', ''off'', or ''auto'', default: ''auto'') ''auto'' enables colors when output is to a terminal (env: LLAMA_ARG_LOG_COLORS)'
+      -v, --verbose: Set verbosity level to infinity (i.e. log all messages, useful for debugging)
+      --log-verbose: Set verbosity level to infinity (i.e. log all messages, useful for debugging)
+      --offline: 'Offline mode: forces use of cache, prevents network access (env: LLAMA_ARG_OFFLINE)'
+      -lv, --verbosity=: Set the verbosity threshold
+      --log-verbosity=: Set the verbosity threshold
+      --log-prefix: 'Enable prefix in log messages (env: LLAMA_ARG_LOG_PREFIX)'
+      --no-log-prefix: 'Enable prefix in log messages (env: LLAMA_ARG_LOG_PREFIX)'
+      --log-timestamps: 'Enable timestamps in log messages (env: LLAMA_ARG_LOG_TIMESTAMPS)'
+      --no-log-timestamps: 'Enable timestamps in log messages (env: LLAMA_ARG_LOG_TIMESTAMPS)'
+      -ctkd, --spec-draft-type-k=: 'KV cache data type for K for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K)'
+      --cache-type-k-draft=: 'KV cache data type for K for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K)'
+      -ctvd, --spec-draft-type-v=: 'KV cache data type for V for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V)'
+      --cache-type-v-draft=: 'KV cache data type for V for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V)'
+      --samplers=*: 'samplers that will be used for generation in the order, separated by '';'' (default: penalties;dry;top_n_sigma;top_k;typ_p;top_p;min_p;xtc;temperature)'
+      -s, --seed=: 'RNG seed (default: -1, use random seed for -1)'
+      --sampler-seq=: 'simplified sequence for samplers that will be used (default: edskypmxt)'
+      --sampling-seq=: 'simplified sequence for samplers that will be used (default: edskypmxt)'
+      --ignore-eos: ignore end of stream token and continue generating (implies --logit-bias EOS-inf)
+      --temp=: 'temperature (default: 0.80) (env: LLAMA_ARG_TEMPERATURE)'
+      --temperature=: 'temperature (default: 0.80) (env: LLAMA_ARG_TEMPERATURE)'
+      --top-k=: 'top-k sampling (default: 40, 0 = disabled) (env: LLAMA_ARG_TOP_K)'
+      --top-p=: 'top-p sampling (default: 0.95, 1.0 = disabled) (env: LLAMA_ARG_TOP_P)'
+      --min-p=: 'min-p sampling (default: 0.05, 0.0 = disabled) (env: LLAMA_ARG_MIN_P)'
+      --top-nsigma=: 'top-n-sigma sampling (default: -1.00, -1.0 = disabled)'
+      --top-n-sigma=: 'top-n-sigma sampling (default: -1.00, -1.0 = disabled)'
+      --xtc-probability=: 'xtc probability (default: 0.00, 0.0 = disabled)'
+      --xtc-threshold=: 'xtc threshold (default: 0.10, 1.0 = disabled)'
+      --typical=: 'locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)'
+      --typical-p=: 'locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)'
+      --repeat-last-n=: 'last n tokens to consider for penalize (default: 64, 0 = disabled)'
+      --repeat-penalty=: 'penalize repeat sequence of tokens (default: 1.00, 1.0 = disabled) (env: LLAMA_ARG_REPEAT_PENALTY)'
+      --presence-penalty=: 'repeat alpha presence penalty (default: 0.00, 0.0 = disabled) (env: LLAMA_ARG_PRESENCE_PENALTY)'
+      --frequency-penalty=: 'repeat alpha frequency penalty (default: 0.00, 0.0 = disabled) (env: LLAMA_ARG_FREQUENCY_PENALTY)'
+      --dry-multiplier=: 'set DRY sampling multiplier (default: 0.00, 0.0 = disabled)'
+      --dry-base=: 'set DRY sampling base value (default: 1.75)'
+      --dry-allowed-length=: 'set allowed length for DRY sampling (default: 2)'
+      --dry-penalty-last-n=: 'set DRY penalty for the last n tokens (default: 64, 0 = disable)'
+      --dry-sequence-breaker=: add sequence breaker for DRY sampling, clearing out default breakers ('\n', ':', '"', '*') in the process; use "none" to not use any sequence breakers
+      --adaptive-target=: 'adaptive-p: select tokens near this probability (valid range 0.0 to 1.0; negative = disabled) (default: -1.00) [(more info)](https://github.com/ggml-org/llama.cpp/pull/17927)'
+      --adaptive-decay=: 'adaptive-p: decay rate for target adaptation over time'
+      --dynatemp-range=: 'dynamic temperature range (default: 0.00, 0.0 = disabled)'
+      --dynatemp-exp=: 'dynamic temperature exponent (default: 1.00)'
+      --mirostat=: use Mirostat sampling
+      --mirostat-lr=: 'Mirostat learning rate, parameter eta (default: 0.10)'
+      --mirostat-ent=: 'Mirostat target entropy, parameter tau (default: 5.00)'
+      -l, --logit-bias=: modifies the likelihood of token appearing in the completion, i.e. --logit-bias 15043+1 to increase likelihood of token ' Hello', or --logit-bias 15043-1 to decrease likelihood of token ' Hello'
+      --grammar=: BNF-like grammar to constrain generations (see samples in grammars/ dir)
+      --grammar-file=: file to read grammar from
+      -j, --json-schema=: 'JSON schema to constrain generations (https://json-schema.org/), e.g. {"type": "object"} for any JSON object'
+      -jf, --json-schema-file=: 'File containing a JSON schema to constrain generations (https://json-schema.org/), e.g. {"type": "object"} for any JSON object'
+      -bs, --backend-sampling: 'enable backend sampling (experimental) (default: disabled) (env: LLAMA_ARG_BACKEND_SAMPLING)'
+      --verbose-prompt: 'print a verbose prompt before generation (default: false)'
+      --display-prompt: 'whether to print prompt at generation (default: true)'
+      --no-display-prompt: 'whether to print prompt at generation (default: true)'
+      -co, --color=: 'Colorize output to distinguish prompt and user input from generations (''on'', ''off'', or ''auto'', default: ''auto'') ''auto'' enables colors when output is to a terminal'
+      --context-shift: 'whether to use context shift on infinite text generation (default: disabled) (env: LLAMA_ARG_CONTEXT_SHIFT)'
+      --no-context-shift: 'whether to use context shift on infinite text generation (default: disabled) (env: LLAMA_ARG_CONTEXT_SHIFT)'
+      -sys, --system-prompt=: system prompt to use with model (if applicable, depending on chat template)
+      -sysf, --system-prompt-file=: 'a file containing the system prompt (default: none)'
+      -ptc, --print-token-count=: 'print token count every N tokens (default: -1)'
+      --prompt-cache=: 'file to cache prompt state for faster startup (default: none)'
+      --prompt-cache-all: if specified, saves user input and generations to cache as well
+      --prompt-cache-ro: if specified, uses the prompt cache but does not update it
+      -r, --reverse-prompt=: halt generation at PROMPT, return control in interactive mode
+      -sp, --special: 'special tokens output enabled (default: false)'
+      -cnv, --conversation: 'whether to run in conversation mode: - does not print special tokens and suffix/prefix - interactive mode is also enabled (default: auto enabled if chat template is available)'
+      -no-cnv, --no-conversation: 'whether to run in conversation mode: - does not print special tokens and suffix/prefix - interactive mode is also enabled (default: auto enabled if chat template is available)'
+      -st, --single-turn: 'run conversation for a single turn only, then exit when done will not be interactive if first turn is predefined with --prompt (default: false)'
+      -i, --interactive: 'run in interactive mode (default: false)'
+      -if, --interactive-first: 'run in interactive mode and wait for input right away (default: false)'
+      -mli, --multiline-input: allows you to write or paste multiple lines without ending each in '\'
+      --in-prefix-bos: prefix BOS to user inputs, preceding the --in-prefix string
+      --in-prefix=: 'string to prefix user inputs with (default: empty)'
+      --in-suffix=: 'string to suffix after user inputs with (default: empty)'
+      --warmup: 'whether to perform warmup with an empty run (default: enabled)'
+      --no-warmup: 'whether to perform warmup with an empty run (default: enabled)'
+      -gan, --grp-attn-n=: 'group-attention factor (default: 1) (env: LLAMA_ARG_GRP_ATTN_N)'
+      -gaw, --grp-attn-w=: 'group-attention width (default: 512) (env: LLAMA_ARG_GRP_ATTN_W)'
+      --jinja: 'whether to use jinja template engine for chat (default: disabled) (env: LLAMA_ARG_JINJA)'
+      --no-jinja: 'whether to use jinja template engine for chat (default: disabled) (env: LLAMA_ARG_JINJA)'
+      --reasoning-format=: 'controls whether thought tags are allowed and/or extracted from the response, and in which format they''re returned; one of: - none: leaves thoughts unparsed in message.content - deepseek: puts thoughts in message.reasoning_content - deepseek-legacy: keeps <think> tags in message.content while also populating message.reasoning_content (default: auto) (env: LLAMA_ARG_THINK)'
+      -rea, --reasoning=: 'Use reasoning/thinking in the chat (''on'', ''off'', or ''auto'', default: ''auto'' (detect from template)) (env: LLAMA_ARG_REASONING)'
+      --reasoning-effort=: 'reasoning effort level given to the chat template: ''default'' to keep the template default, or a level such as ''minimal'', ''low'', ''medium'', ''high'', ''xhigh'' or ''max'' (default: default) (env: LLAMA_ARG_REASONING_EFFORT)'
+      --reasoning-budget=: 'token budget for thinking: -1 for unrestricted, 0 for immediate end, N>0 for token budget (default: -1) (env: LLAMA_ARG_THINK_BUDGET)'
+      --reasoning-budget-message=: 'message injected before the end-of-thinking tag when reasoning budget is exhausted (default: none) (env: LLAMA_ARG_THINK_BUDGET_MESSAGE)'
+      --reasoning-preserve: 'preserve reasoning trace in the full history, not just the last assistant message (default: enabled) compatible with certain templates having ''supports_preserve_reasoning'' capability example: https://docs.z.ai/guides/capabilities/thinking-mode#preserved-thinking (env: LLAMA_ARG_REASONING_PRESERVE)'
+      --no-reasoning-preserve: 'preserve reasoning trace in the full history, not just the last assistant message (default: enabled) compatible with certain templates having ''supports_preserve_reasoning'' capability example: https://docs.z.ai/guides/capabilities/thinking-mode#preserved-thinking (env: LLAMA_ARG_REASONING_PRESERVE)'
+      --chat-template=: 'set custom jinja chat template (default: template taken from model''s metadata) if suffix/prefix are specified, template will be disabled only commonly used templates are accepted (unless --jinja is set before this flag): list of built-in templates: bailing, bailing-think, bailing2, chatglm3, chatglm4, chatml, command-r, deepseek, deepseek-ocr, deepseek2, deepseek3, exaone-moe, exaone3, exaone4, falcon3, gemma, gigachat, glmedge, gpt-oss, granite, granite-4.0, granite-4.1, grok-2, hunyuan-dense, hunyuan-moe, hunyuan-vl, kimi-k2, llama2, llama2-sys, llama2-sys-bos, llama2-sys-strip, llama3, llama4, megrez, minicpm, mistral-v1, mistral-v3, mistral-v3-tekken, mistral-v7, mistral-v7-tekken, monarch, openchat, orion, pangu-embedded, phi3, phi4, rwkv-world, seed_oss, smolvlm, solar-open, vicuna, vicuna-orca, yandex, zephyr (env: LLAMA_ARG_CHAT_TEMPLATE)'
+      --chat-template-file=: 'set custom jinja chat template file (default: template taken from model''s metadata) if suffix/prefix are specified, template will be disabled only commonly used templates are accepted (unless --jinja is set before this flag): list of built-in templates: bailing, bailing-think, bailing2, chatglm3, chatglm4, chatml, command-r, deepseek, deepseek-ocr, deepseek2, deepseek3, exaone-moe, exaone3, exaone4, falcon3, gemma, gigachat, glmedge, gpt-oss, granite, granite-4.0, granite-4.1, grok-2, hunyuan-dense, hunyuan-moe, hunyuan-vl, kimi-k2, llama2, llama2-sys, llama2-sys-bos, llama2-sys-strip, llama3, llama4, megrez, minicpm, mistral-v1, mistral-v3, mistral-v3-tekken, mistral-v7, mistral-v7-tekken, monarch, openchat, orion, pangu-embedded, phi3, phi4, rwkv-world, seed_oss, smolvlm, solar-open, vicuna, vicuna-orca, yandex, zephyr (env: LLAMA_ARG_CHAT_TEMPLATE_FILE)'
+      --skip-chat-parsing: 'force a pure content parser, even if a Jinja template is specified; model will output everything in the content section, including any reasoning and/or tool calls (default: disabled) (env: LLAMA_ARG_SKIP_CHAT_PARSING)'
+      --no-skip-chat-parsing: 'force a pure content parser, even if a Jinja template is specified; model will output everything in the content section, including any reasoning and/or tool calls (default: disabled) (env: LLAMA_ARG_SKIP_CHAT_PARSING)'
+      --simple-io: use basic IO for better compatibility in subprocesses and limited consoles
+    completion:
+      flag:
+        cpu-strict:
+          - "0"
+          - "1"
+        cpu-strict-batch:
+          - "0"
+          - "1"
+        poll-batch:
+          - "0"
+          - "1"
+        flash-attn:
+          - on
+          - off
+          - auto
+        file:
+          - $files
+        binary-file:
+          - $files
+        rope-scaling:
+          - none
+          - linear
+          - yarn
+        cache-type-k:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-v:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        load-mode:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_load_mode load_mode completion) ||| $nospace(=:/,)
+        lazy-mode:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_lazy_mode lazy_mode completion) ||| $nospace(=:/,)
+        numa:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_numa numa completion) ||| $nospace(=:/,)
+        device:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_device device completion) ||| $nospace(=:/,)
+        split-mode:
+          - "none\tuse one GPU only"
+          - "layer\tsplit layers and KV across GPUs (pipelined)"
+          - "row\tsplit weight across GPUs by rows (parallelized)"
+          - "tensor\tsplit weights and KV across GPUs (parallelized, EXPERIMENTAL)"
+        fit:
+          - on
+          - off
+        lora:
+          - $uniquelist(,)
+          - $files
+        control-vector:
+          - $uniquelist(,)
+          - $files
+        model:
+          - $files
+        ple:
+          - $uniquelist(,)
+          - $files
+        shard:
+          - $uniquelist(,)
+          - $files
+        hf-file:
+          - $files
+        log-file:
+          - $files
+        log-colors:
+          - on
+          - off
+          - auto
+        verbosity:
+          - "0\tgeneric output"
+          - "1\terror"
+          - "2\twarning"
+          - "3\tinfo"
+          - "4\ttrace (more info)"
+          - "5\tdebug"
+        log-verbosity:
+          - "0\tgeneric output"
+          - "1\terror"
+          - "2\twarning"
+          - "3\tinfo"
+          - "4\ttrace (more info)"
+          - "5\tdebug"
+        spec-draft-type-k:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-k-draft:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        spec-draft-type-v:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-v-draft:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        grammar-file:
+          - $files
+        json-schema-file:
+          - $files
+        color:
+          - on
+          - off
+          - auto
+        system-prompt-file:
+          - $files
+        prompt-cache:
+          - $files
+        reasoning-format:
+          - "none\tleaves thoughts unparsed in message.content"
+          - "deepseek\tputs thoughts in message.reasoning_content"
+          - "deepseek-legacy\tkeeps <think> tags in message.content while also populating message.reasoning_content"
+        reasoning:
+          - on
+          - off
+          - auto
+        chat-template-file:
+          - $files
+  - name: bench
+    description: Benchmark prompt processing and text generation
+    flags:
+      -h, --help: ""
+      --version: show version and build info
+      --numa=*: 'numa mode (default: disabled)'
+      -r, --repetitions=*: 'number of times to repeat each test (default: 5)'
+      --prio=*: 'process/thread priority (default: 0)'
+      --delay=*: 'delay between each test (default: 0)'
+      -o, --output=*: 'output format printed to stdout (default: md)'
+      -oe, --output-err=*: 'output format printed to stderr (default: none)'
+      --list-devices: list available devices and exit
+      -v, --verbose: verbose output
+      --progress: print test progress indicators
+      --no-warmup: skip warmup runs before benchmarking
+      -fitt, --fit-target=*: 'fit model to device memory with this margin per device in MiB (default: off)'
+      -fitc, --fit-ctx=*: 'minimum ctx size for --fit-target (default: 0)'
+      -m, --model=*: '(default: models/7B/ggml-model-q4_0.gguf)'
+      -hf, --hf-repo=*: Hugging Face model repository; quant is optional, case-insensitive default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+      -hfr=*: Hugging Face model repository; quant is optional, case-insensitive default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+      -hff, --hf-file=*: Hugging Face model file
+      -hft, --hf-token=*: 'Hugging Face access token (default: value from HF_TOKEN environment variable)'
+      --offline: 'Offline mode: forces use of cache, prevents network access (default: disabled)'
+      -p, --n-prompt=*: '(default: 512)'
+      -n, --n-gen=*: '(default: 128)'
+      -pg=*: '(default: )'
+      -d, --n-depth=*: '(default: 0)'
+      -b, --batch-size=*: '(default: 2048)'
+      -ub, --ubatch-size=*: '(default: 512)'
+      -ctk, --cache-type-k=*: '(default: f16)'
+      -ctv, --cache-type-v=*: '(default: f16)'
+      -t, --threads=*: '(default: 10)'
+      -C, --cpu-mask=*: '(default: 0x0)'
+      --cpu-strict=*: '(default: 0)'
+      --poll=*: '(default: 50)'
+      -ngl, --n-gpu-layers=*: '(default: -1)'
+      -ncmoe, --n-cpu-moe=*: '(default: 0)'
+      -sm, --split-mode=*: '(default: layer)'
+      -mg, --main-gpu=*: '(default: 0)'
+      -nkvo, --no-kv-offload=*: '(default: 0)'
+      -fa, --flash-attn=*: '(default: auto)'
+      -dev, --device=*: '(default: auto)'
+      -lm, --load-mode=*: '(default: auto)'
+      -lzm, --lazy-mode=*: '(default: auto)'
+      -embd, --embeddings=*: '(default: 0)'
+      -ts, --tensor-split=*: '(default: 0)'
+      -ot, --override-tensor=*: '(default: disabled)'
+      -nopo, --no-op-offload=*: '(default: 0)'
+      --no-host=*: '(default: 0)'
+      --repack=*: '(default: 1)'
+    completion:
+      flag:
+        numa:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_numa numa bench) ||| $nospace(=:/,)
+        prio:
+          - $uniquelist(,)
+          - "-1"
+          - "0"
+          - "1"
+          - "2"
+          - "3"
+        output:
+          - $uniquelist(,)
+          - csv
+          - json
+          - jsonl
+          - md
+          - sql
+        output-err:
+          - $uniquelist(,)
+          - csv
+          - json
+          - jsonl
+          - md
+          - sql
+        model:
+          - $uniquelist(,)
+          - $files
+        hf-file:
+          - $uniquelist(,)
+          - $files
+        cpu-strict:
+          - $uniquelist(,)
+          - "0"
+          - "1"
+        split-mode:
+          - $uniquelist(,)
+          - none
+          - layer
+          - row
+          - tensor
+        no-kv-offload:
+          - $uniquelist(,)
+          - "0"
+          - "1"
+        flash-attn:
+          - $uniquelist(,)
+          - on
+          - off
+          - auto
+        device:
+          - $uniquelist(/)
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_device device bench) ||| $nospace(=:/,)
+        load-mode:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_load_mode load_mode bench) ||| $nospace(=:/,)
+        lazy-mode:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_lazy_mode lazy_mode bench) ||| $nospace(=:/,)
+        embeddings:
+          - $uniquelist(,)
+          - "0"
+          - "1"
+        no-op-offload:
+          - $uniquelist(,)
+          - "0"
+          - "1"
+        no-host:
+          - $uniquelist(,)
+          - "0"
+          - "1"
+        repack:
+          - $uniquelist(,)
+          - "0"
+          - "1"
+  - name: batched-bench
+    description: Benchmark batched decoding performance
+    flags:
+      -h, --help: print usage and exit
+      --usage: print usage and exit
+      --version: show version and build info
+      -cl, --cache-list: show list of models in cache
+      --completion-bash: print source-able bash completion script for llama.cpp
+      -t, --threads=: 'number of CPU threads to use during generation (default: -1) (env: LLAMA_ARG_THREADS)'
+      -tb, --threads-batch=: 'number of threads to use during batch and prompt processing (default: same as --threads)'
+      -C, --cpu-mask=: 'CPU affinity mask: arbitrarily long hex'
+      -Cr, --cpu-range=: range of CPUs for affinity
+      --cpu-strict=: 'use strict CPU placement (default: 0)'
+      --prio=: 'set process/thread priority : low(-1), normal(0), medium(1), high(2), realtime(3) (default: 0)'
+      --poll=: 'use polling level to wait for work (0 - no polling, default: 50)'
+      -Cb, --cpu-mask-batch=: 'CPU affinity mask: arbitrarily long hex'
+      -Crb, --cpu-range-batch=: ranges of CPUs for affinity
+      --cpu-strict-batch=: 'use strict CPU placement (default: same as --cpu-strict)'
+      --prio-batch=: 'set process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --poll-batch=: 'use polling to wait for work (default: same as --poll)'
+      -c, --ctx-size=: 'size of the prompt context (default: 0, 0 = loaded from model) (env: LLAMA_ARG_CTX_SIZE)'
+      -n, --predict=: 'number of tokens to predict (default: -1, -1 = infinity) (env: LLAMA_ARG_N_PREDICT)'
+      --n-predict=: 'number of tokens to predict (default: -1, -1 = infinity) (env: LLAMA_ARG_N_PREDICT)'
+      -b, --batch-size=: 'logical maximum batch size (default: 2048) (env: LLAMA_ARG_BATCH)'
+      -ub, --ubatch-size=: 'physical maximum batch size (default: 512) (env: LLAMA_ARG_UBATCH)'
+      --keep=: 'number of tokens to keep from the initial prompt (default: 0, -1 = all)'
+      --swa-full: 'use full-size SWA cache (default: false) [(more info)](https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055) (env: LLAMA_ARG_SWA_FULL)'
+      -fa, --flash-attn=: 'set Flash Attention use (''on'', ''off'', or ''auto'', default: ''auto'') (env: LLAMA_ARG_FLASH_ATTN)'
+      -p, --prompt=: prompt to start generation with; for system message, use -sys
+      --perf: 'whether to enable internal libllama performance timings (default: false) (env: LLAMA_ARG_PERF)'
+      --no-perf: 'whether to enable internal libllama performance timings (default: false) (env: LLAMA_ARG_PERF)'
+      -f, --file=: 'a file containing the prompt (default: none)'
+      -bf, --binary-file=: 'binary file containing the prompt (default: none)'
+      -e, --escape: 'whether to process escapes sequences (\n, \r, \t, \'', \", \\) (default: true)'
+      --no-escape: 'whether to process escapes sequences (\n, \r, \t, \'', \", \\) (default: true)'
+      --rope-scaling=: 'RoPE frequency scaling method, defaults to linear unless specified by the model (env: LLAMA_ARG_ROPE_SCALING_TYPE)'
+      --rope-scale=: 'RoPE context scaling factor, expands context by a factor of N (env: LLAMA_ARG_ROPE_SCALE)'
+      --rope-freq-base=: 'RoPE base frequency, used by NTK-aware scaling (default: loaded from model) (env: LLAMA_ARG_ROPE_FREQ_BASE)'
+      --rope-freq-scale=: 'RoPE frequency scaling factor, expands context by a factor of 1/N (env: LLAMA_ARG_ROPE_FREQ_SCALE)'
+      --yarn-orig-ctx=: 'YaRN: original context size of model (default: 0 = model training context size) (env: LLAMA_ARG_YARN_ORIG_CTX)'
+      --yarn-ext-factor=: 'YaRN: extrapolation mix factor (default: -1.00, 0.0 = full interpolation) (env: LLAMA_ARG_YARN_EXT_FACTOR)'
+      --yarn-attn-factor=: 'YaRN: scale sqrt(t) or attention magnitude (default: -1.00) (env: LLAMA_ARG_YARN_ATTN_FACTOR)'
+      --yarn-beta-slow=: 'YaRN: high correction dim or alpha (default: -1.00) (env: LLAMA_ARG_YARN_BETA_SLOW)'
+      --yarn-beta-fast=: 'YaRN: low correction dim or beta (default: -1.00) (env: LLAMA_ARG_YARN_BETA_FAST)'
+      -kvo, --kv-offload: 'whether to enable KV cache offloading (default: enabled) (env: LLAMA_ARG_KV_OFFLOAD)'
+      -nkvo, --no-kv-offload: 'whether to enable KV cache offloading (default: enabled) (env: LLAMA_ARG_KV_OFFLOAD)'
+      --repack: 'whether to enable weight repacking (default: enabled) (env: LLAMA_ARG_REPACK)'
+      -nr, --no-repack: 'whether to enable weight repacking (default: enabled) (env: LLAMA_ARG_REPACK)'
+      --no-host: 'bypass host buffer allowing extra buffers to be used (env: LLAMA_ARG_NO_HOST)'
+      -ctk, --cache-type-k=: 'KV cache data type for K allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_CACHE_TYPE_K)'
+      -ctv, --cache-type-v=: 'KV cache data type for V allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_CACHE_TYPE_V)'
+      -np, --parallel=: 'number of parallel sequences to decode (default: 1) (env: LLAMA_ARG_N_PARALLEL)'
+      --rpc=*: 'comma-separated list of RPC servers (host:port) (env: LLAMA_ARG_RPC)'
+      -lm, --load-mode=: 'model loading mode (default: auto) - auto: mmap, unless a device does not support it - none: no special loading mode - mmap: memory-map model (if mmap disabled, slower load but may reduce pageouts if not using mlock) - mlock: force system to keep model in RAM rather than swapping or compressing - mmap+mlock: mmap + force system to keep model in RAM rather than swapping or compressing - dio: use DirectIO if available (env: LLAMA_ARG_LOAD_MODE)'
+      -lzm, --lazy-mode=: 'on-demand reading of certain tensors, for example per-layer embeddings (default: auto) - on: read the rows of such tensors from disk on demand instead of keeping them resident (requires mmap) - auto: on, but only for tensors larger than 4 GiB - off: always keep them resident (env: LLAMA_ARG_LAZY_MODE)'
+      --numa=: 'attempt optimizations that help on some NUMA systems - distribute: spread execution evenly over all nodes - isolate: only spawn threads on CPUs on the node that execution started on - numactl: use the CPU map provided by numactl if run without this previously, it is recommended to drop the system page cache before using this see https://github.com/ggml-org/llama.cpp/issues/1437 (env: LLAMA_ARG_NUMA)'
+      -dev, --device=*: 'comma-separated list of devices to use for offloading (none = don''t offload) use --list-devices to see a list of available devices (env: LLAMA_ARG_DEVICE)'
+      --list-devices: print list of available devices and exit
+      -ot, --override-tensor=*:
+        description: 'override tensor buffer type (env: LLAMA_ARG_OVERRIDE_TENSOR)'
+        nargs: 2
+      -cmoe, --cpu-moe: 'keep all Mixture of Experts (MoE) weights in the CPU (env: LLAMA_ARG_CPU_MOE)'
+      -ncmoe, --n-cpu-moe=: 'keep the Mixture of Experts (MoE) weights of the first N layers in the CPU (env: LLAMA_ARG_N_CPU_MOE)'
+      --moe-cache-mib=: GPU cache size in MiB for the MoE experts kept in the CPU
+      --moe-cache-cpu-share=: 'share of the MoE cache misses that the CPU computes from the host experts instead of uploading them to the GPU once the cache is full, from 0 to 1 (default: 0.00) (env: LLAMA_ARG_MOE_CACHE_CPU_SHARE)'
+      -ncffn, --n-cpu-ffn=: 'keep the dense FFN weights of the first N layers in the CPU (dense models; for MoE expert weights use --n-cpu-moe) (env: LLAMA_ARG_N_CPU_FFN)'
+      -ngl, --gpu-layers=: max
+      --n-gpu-layers=: max
+      -sm, --split-mode=: 'how to split the model across multiple GPUs, one of: - none: use one GPU only - layer (default): split layers and KV across GPUs (pipelined) - row: split weight across GPUs by rows (parallelized) - tensor: split weights and KV across GPUs (parallelized, EXPERIMENTAL) (env: LLAMA_ARG_SPLIT_MODE)'
+      -ts, --tensor-split=*: 'fraction of the model to offload to each GPU, comma-separated list of proportions, e.g. 3,1 (env: LLAMA_ARG_TENSOR_SPLIT)'
+      -mg, --main-gpu=: 'the GPU to use for the model (with split-mode = none), or for intermediate results and KV (with split-mode = row) (default: 0) (env: LLAMA_ARG_MAIN_GPU)'
+      --fit=: 'whether to adjust unset arguments to fit in device memory (''on'' or ''off'', default: ''on'') (env: LLAMA_ARG_FIT)'
+      -fitt, --fit-target=*: 'target margin per device for --fit, comma-separated list of values, single value is broadcast across all devices, default: 1024 (env: LLAMA_ARG_FIT_TARGET)'
+      -fitc, --fit-ctx=: 'minimum ctx size that can be set by --fit option, default: 4096 (env: LLAMA_ARG_FIT_CTX)'
+      --check-tensors: 'check model tensor data for invalid values (default: false)'
+      --override-kv=*: advanced option to override model metadata by key
+      --op-offload: 'whether to offload host tensor operations to device (default: true)'
+      --no-op-offload: 'whether to offload host tensor operations to device (default: true)'
+      --lora=*: path to LoRA adapter (use comma-separated values to load multiple adapters)
+      --lora-scaled=*: 'path to LoRA adapter with user defined scaling (format: FNAME:SCALE,...) note: use comma-separated values'
+      --control-vector=*: 'add a control vector note: use comma-separated values to add multiple control vectors'
+      --control-vector-scaled=*: 'add a control vector with user defined scaling SCALE note: use comma-separated values (format: FNAME:SCALE,...)'
+      --control-vector-layer-range=:
+        description: layer range to apply the control vector(s) to, start and end inclusive
+        nargs: 2
+      -m, --model=: 'model path to load (env: LLAMA_ARG_MODEL)'
+      --ple=*: 'extra GGUF shards for the model, comma separated; may be given more than once paths may live anywhere, including on different drives; --ple is an alias for --shard (env: LLAMA_ARG_SHARD)'
+      --shard=*: 'extra GGUF shards for the model, comma separated; may be given more than once paths may live anywhere, including on different drives; --ple is an alias for --shard (env: LLAMA_ARG_SHARD)'
+      -mu, --model-url=: 'model download url (default: unused) (env: LLAMA_ARG_MODEL_URL)'
+      -dr, --docker-repo=:
+        description: Docker Hub model repository
+        nargs: 3
+      -hf, --hf-repo=:
+        description: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+        nargs: 3
+      -hfr=:
+        description: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+        nargs: 3
+      -hff, --hf-file=: Hugging Face model file
+      -hft, --hf-token=: 'Hugging Face access token (default: value from HF_TOKEN environment variable) (env: HF_TOKEN)'
+      --log-disable: Log disable
+      --log-file=: 'Log to file (env: LLAMA_ARG_LOG_FILE)'
+      --log-jsonl: 'Log as JSONL (one JSON object per line) to stdout, this also disables colored logging (default: disabled) (env: LLAMA_ARG_LOG_JSONL)'
+      --no-log-jsonl: 'Log as JSONL (one JSON object per line) to stdout, this also disables colored logging (default: disabled) (env: LLAMA_ARG_LOG_JSONL)'
+      --log-colors=: 'Set colored logging (''on'', ''off'', or ''auto'', default: ''auto'') ''auto'' enables colors when output is to a terminal (env: LLAMA_ARG_LOG_COLORS)'
+      -v, --verbose: Set verbosity level to infinity (i.e. log all messages, useful for debugging)
+      --log-verbose: Set verbosity level to infinity (i.e. log all messages, useful for debugging)
+      --offline: 'Offline mode: forces use of cache, prevents network access (env: LLAMA_ARG_OFFLINE)'
+      -lv, --verbosity=: Set the verbosity threshold
+      --log-verbosity=: Set the verbosity threshold
+      --log-prefix: 'Enable prefix in log messages (env: LLAMA_ARG_LOG_PREFIX)'
+      --no-log-prefix: 'Enable prefix in log messages (env: LLAMA_ARG_LOG_PREFIX)'
+      --log-timestamps: 'Enable timestamps in log messages (env: LLAMA_ARG_LOG_TIMESTAMPS)'
+      --no-log-timestamps: 'Enable timestamps in log messages (env: LLAMA_ARG_LOG_TIMESTAMPS)'
+      -ctkd, --spec-draft-type-k=: 'KV cache data type for K for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K)'
+      --cache-type-k-draft=: 'KV cache data type for K for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K)'
+      -ctvd, --spec-draft-type-v=: 'KV cache data type for V for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V)'
+      --cache-type-v-draft=: 'KV cache data type for V for the draft model allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default: f16) (env: LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V)'
+      --samplers=*: 'samplers that will be used for generation in the order, separated by '';'' (default: penalties;dry;top_n_sigma;top_k;typ_p;top_p;min_p;xtc;temperature)'
+      -s, --seed=: 'RNG seed (default: -1, use random seed for -1)'
+      --sampler-seq=: 'simplified sequence for samplers that will be used (default: edskypmxt)'
+      --sampling-seq=: 'simplified sequence for samplers that will be used (default: edskypmxt)'
+      --ignore-eos: ignore end of stream token and continue generating (implies --logit-bias EOS-inf)
+      --temp=: 'temperature (default: 0.80) (env: LLAMA_ARG_TEMPERATURE)'
+      --temperature=: 'temperature (default: 0.80) (env: LLAMA_ARG_TEMPERATURE)'
+      --top-k=: 'top-k sampling (default: 40, 0 = disabled) (env: LLAMA_ARG_TOP_K)'
+      --top-p=: 'top-p sampling (default: 0.95, 1.0 = disabled) (env: LLAMA_ARG_TOP_P)'
+      --min-p=: 'min-p sampling (default: 0.05, 0.0 = disabled) (env: LLAMA_ARG_MIN_P)'
+      --top-nsigma=: 'top-n-sigma sampling (default: -1.00, -1.0 = disabled)'
+      --top-n-sigma=: 'top-n-sigma sampling (default: -1.00, -1.0 = disabled)'
+      --xtc-probability=: 'xtc probability (default: 0.00, 0.0 = disabled)'
+      --xtc-threshold=: 'xtc threshold (default: 0.10, 1.0 = disabled)'
+      --typical=: 'locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)'
+      --typical-p=: 'locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)'
+      --repeat-last-n=: 'last n tokens to consider for penalize (default: 64, 0 = disabled)'
+      --repeat-penalty=: 'penalize repeat sequence of tokens (default: 1.00, 1.0 = disabled) (env: LLAMA_ARG_REPEAT_PENALTY)'
+      --presence-penalty=: 'repeat alpha presence penalty (default: 0.00, 0.0 = disabled) (env: LLAMA_ARG_PRESENCE_PENALTY)'
+      --frequency-penalty=: 'repeat alpha frequency penalty (default: 0.00, 0.0 = disabled) (env: LLAMA_ARG_FREQUENCY_PENALTY)'
+      --dry-multiplier=: 'set DRY sampling multiplier (default: 0.00, 0.0 = disabled)'
+      --dry-base=: 'set DRY sampling base value (default: 1.75)'
+      --dry-allowed-length=: 'set allowed length for DRY sampling (default: 2)'
+      --dry-penalty-last-n=: 'set DRY penalty for the last n tokens (default: 64, 0 = disable)'
+      --dry-sequence-breaker=: add sequence breaker for DRY sampling, clearing out default breakers ('\n', ':', '"', '*') in the process; use "none" to not use any sequence breakers
+      --adaptive-target=: 'adaptive-p: select tokens near this probability (valid range 0.0 to 1.0; negative = disabled) (default: -1.00) [(more info)](https://github.com/ggml-org/llama.cpp/pull/17927)'
+      --adaptive-decay=: 'adaptive-p: decay rate for target adaptation over time'
+      --dynatemp-range=: 'dynamic temperature range (default: 0.00, 0.0 = disabled)'
+      --dynatemp-exp=: 'dynamic temperature exponent (default: 1.00)'
+      --mirostat=: use Mirostat sampling
+      --mirostat-lr=: 'Mirostat learning rate, parameter eta (default: 0.10)'
+      --mirostat-ent=: 'Mirostat target entropy, parameter tau (default: 5.00)'
+      -l, --logit-bias=: modifies the likelihood of token appearing in the completion, i.e. --logit-bias 15043+1 to increase likelihood of token ' Hello', or --logit-bias 15043-1 to decrease likelihood of token ' Hello'
+      --grammar=: BNF-like grammar to constrain generations (see samples in grammars/ dir)
+      --grammar-file=: file to read grammar from
+      -j, --json-schema=: 'JSON schema to constrain generations (https://json-schema.org/), e.g. {"type": "object"} for any JSON object'
+      -jf, --json-schema-file=: 'File containing a JSON schema to constrain generations (https://json-schema.org/), e.g. {"type": "object"} for any JSON object'
+      -bs, --backend-sampling: 'enable backend sampling (experimental) (default: disabled) (env: LLAMA_ARG_BACKEND_SAMPLING)'
+      -kvu, --kv-unified: 'use single unified KV buffer shared across all sequences (default: enabled if number of slots is auto) (env: LLAMA_ARG_KV_UNIFIED)'
+      -no-kvu, --no-kv-unified: 'use single unified KV buffer shared across all sequences (default: enabled if number of slots is auto) (env: LLAMA_ARG_KV_UNIFIED)'
+      -pps: 'is the prompt shared across parallel sequences (default: false)'
+      -tgs: 'is the text generation separated across the different sequences (default: false)'
+      -npp=*: number of prompt tokens
+      -ntg=*: number of text generation tokens
+      -npl=*: number of parallel prompts
+      --output-format=: 'output format for batched-bench results (default: md)'
+    completion:
+      flag:
+        cpu-strict:
+          - "0"
+          - "1"
+        cpu-strict-batch:
+          - "0"
+          - "1"
+        poll-batch:
+          - "0"
+          - "1"
+        flash-attn:
+          - on
+          - off
+          - auto
+        file:
+          - $files
+        binary-file:
+          - $files
+        rope-scaling:
+          - none
+          - linear
+          - yarn
+        cache-type-k:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-v:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        load-mode:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_load_mode load_mode batched-bench) ||| $nospace(=:/,)
+        lazy-mode:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_lazy_mode lazy_mode batched-bench) ||| $nospace(=:/,)
+        numa:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_numa numa batched-bench) ||| $nospace(=:/,)
+        device:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_device device batched-bench) ||| $nospace(=:/,)
+        split-mode:
+          - "none\tuse one GPU only"
+          - "layer\tsplit layers and KV across GPUs (pipelined)"
+          - "row\tsplit weight across GPUs by rows (parallelized)"
+          - "tensor\tsplit weights and KV across GPUs (parallelized, EXPERIMENTAL)"
+        fit:
+          - on
+          - off
+        lora:
+          - $uniquelist(,)
+          - $files
+        control-vector:
+          - $uniquelist(,)
+          - $files
+        model:
+          - $files
+        ple:
+          - $uniquelist(,)
+          - $files
+        shard:
+          - $uniquelist(,)
+          - $files
+        hf-file:
+          - $files
+        log-file:
+          - $files
+        log-colors:
+          - on
+          - off
+          - auto
+        spec-draft-type-k:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-k-draft:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        spec-draft-type-v:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-v-draft:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        grammar-file:
+          - $files
+        json-schema-file:
+          - $files
+        output-format:
+          - md
+          - jsonl
+  - name: fit-params
+    description: Compute parameters to fit a model in device memory
+    flags:
+      -h, --help: print usage and exit
+      --usage: print usage and exit
+      --version: show version and build info
+      -cl, --cache-list: show list of models in cache
+      --completion-bash: print source-able bash completion script for llama.cpp
+      -t, --threads=: 'number of CPU threads to use during generation (default: -1)'
+      -tb, --threads-batch=: 'number of threads to use during batch and prompt processing (default: same as --threads)'
+      -C, --cpu-mask=: 'CPU affinity mask: arbitrarily long hex'
+      -Cr, --cpu-range=: range of CPUs for affinity
+      --cpu-strict=: 'use strict CPU placement (default: 0)'
+      --prio=: 'set process/thread priority : low(-1), normal(0), medium(1), high(2), realtime(3) (default: 0)'
+      --poll=: 'use polling level to wait for work (0 - no polling, default: 50)'
+      -Cb, --cpu-mask-batch=: 'CPU affinity mask: arbitrarily long hex'
+      -Crb, --cpu-range-batch=: ranges of CPUs for affinity
+      --cpu-strict-batch=: 'use strict CPU placement (default: same as --cpu-strict)'
+      --prio-batch=: 'set process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --poll-batch=: 'use polling to wait for work (default: same as --poll)'
+      -c, --ctx-size=: 'size of the prompt context (default: 0, 0 = loaded from model)'
+      -n, --predict=: 'number of tokens to predict (default: -1, -1 = infinity)'
+      --n-predict=: 'number of tokens to predict (default: -1, -1 = infinity)'
+      -b, --batch-size=: 'logical maximum batch size (default: 2048)'
+      -ub, --ubatch-size=: 'physical maximum batch size (default: 512)'
+      --keep=: 'number of tokens to keep from the initial prompt (default: 0, -1 = all)'
+      --swa-full: 'use full-size SWA cache (default: false) [(more info)](https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)'
+      -fa, --flash-attn=: 'set Flash Attention use (''on'', ''off'', or ''auto'', default: ''auto'')'
+      -p, --prompt=: prompt to start generation with; for system message, use -sys
+      --perf: 'whether to enable internal libllama performance timings (default: false)'
+      --no-perf: 'whether to enable internal libllama performance timings (default: false)'
+      -f, --file=: 'a file containing the prompt (default: none)'
+      -bf, --binary-file=: 'binary file containing the prompt (default: none)'
+      -e, --escape: 'whether to process escapes sequences (\n, \r, \t, \'', \", \\) (default: true)'
+      --no-escape: 'whether to process escapes sequences (\n, \r, \t, \'', \", \\) (default: true)'
+      --rope-scaling=: RoPE frequency scaling method, defaults to linear unless specified by the model
+      --rope-scale=: RoPE context scaling factor, expands context by a factor of N
+      --rope-freq-base=: 'RoPE base frequency, used by NTK-aware scaling (default: loaded from model)'
+      --rope-freq-scale=: RoPE frequency scaling factor, expands context by a factor of 1/N
+      --yarn-orig-ctx=: 'YaRN: original context size of model (default: 0 = model training context size)'
+      --yarn-ext-factor=: 'YaRN: extrapolation mix factor (default: -1.00, 0.0 = full interpolation)'
+      --yarn-attn-factor=: 'YaRN: scale sqrt(t) or attention magnitude (default: -1.00)'
+      --yarn-beta-slow=: 'YaRN: high correction dim or alpha (default: -1.00)'
+      --yarn-beta-fast=: 'YaRN: low correction dim or beta (default: -1.00)'
+      -kvo, --kv-offload: 'whether to enable KV cache offloading (default: enabled)'
+      -nkvo, --no-kv-offload: 'whether to enable KV cache offloading (default: enabled)'
+      --repack: 'whether to enable weight repacking (default: enabled)'
+      -nr, --no-repack: 'whether to enable weight repacking (default: enabled)'
+      --no-host: bypass host buffer allowing extra buffers to be used
+      -ctk, --cache-type-k=: KV cache data type for K
+      -ctv, --cache-type-v=: KV cache data type for V
+      -np, --parallel=: 'number of parallel sequences to decode (default: 1)'
+      --rpc=*: comma-separated list of RPC servers (host:port)
+      -lm, --load-mode=: 'model loading mode (default: auto)'
+      -lzm, --lazy-mode=: 'on-demand reading of certain tensors, for example per-layer embeddings (default: auto)'
+      --numa=: attempt optimizations that help on some NUMA systems
+      -dev, --device=*: comma-separated list of devices to use for offloading (none = don't offload) use --list-devices to see a list of available devices
+      --list-devices: print list of available devices and exit
+      -ot, --override-tensor=*: override tensor buffer type
+      -cmoe, --cpu-moe: keep all Mixture of Experts (MoE) weights in the CPU
+      -ncmoe, --n-cpu-moe=: keep the Mixture of Experts (MoE) weights of the first N layers in the CPU
+      --moe-cache-mib=: GPU cache size in MiB for the MoE experts kept in the CPU
+      --moe-cache-cpu-share=: 'share of the MoE cache misses that the CPU computes from the host experts instead of uploading them to the GPU once the cache is full, from 0 to 1 (default: 0.00)'
+      -ncffn, --n-cpu-ffn=: keep the dense FFN weights of the first N layers in the CPU (dense models; for MoE expert weights use --n-cpu-moe)
+      -ngl, --gpu-layers=: max
+      --n-gpu-layers=: max
+      -sm, --split-mode=: how to split the model across multiple GPUs
+      -ts, --tensor-split=*: fraction of the model to offload to each GPU, comma-separated list of proportions, e.g. 3,1
+      -mg, --main-gpu=: 'the GPU to use for the model (with split-mode = none), or for intermediate results and KV (with split-mode = row) (default: 0)'
+      --fit=: 'whether to adjust unset arguments to fit in device memory (''on'' or ''off'', default: ''on'')'
+      -fitt, --fit-target=*: 'target margin per device for --fit, comma-separated list of values, single value is broadcast across all devices, default: 1024'
+      -fitc, --fit-ctx=: 'minimum ctx size that can be set by --fit option, default: 4096'
+      --check-tensors: 'check model tensor data for invalid values (default: false)'
+      --override-kv=*: advanced option to override model metadata by key
+      --op-offload: 'whether to offload host tensor operations to device (default: true)'
+      --no-op-offload: 'whether to offload host tensor operations to device (default: true)'
+      --lora=*: path to LoRA adapter (use comma-separated values to load multiple adapters)
+      --lora-scaled=*: 'path to LoRA adapter with user defined scaling (format: FNAME:SCALE,...) note: use comma-separated values'
+      --control-vector=*: 'add a control vector note: use comma-separated values to add multiple control vectors'
+      --control-vector-scaled=*: 'add a control vector with user defined scaling SCALE note: use comma-separated values (format: FNAME:SCALE,...)'
+      --control-vector-layer-range=:
+        description: layer range to apply the control vector(s) to, start and end inclusive
+        nargs: 2
+      -m, --model=: model path to load
+      --ple=*: extra GGUF shards for the model, comma separated; may be given more than once paths may live anywhere, including on different drives; --ple is an alias for --shard
+      --shard=*: extra GGUF shards for the model, comma separated; may be given more than once paths may live anywhere, including on different drives; --ple is an alias for --shard
+      -mu, --model-url=: 'model download url (default: unused)'
+      -dr, --docker-repo=: Docker Hub model repository
+      -hf, --hf-repo=: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+      -hfr=: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+      -hff, --hf-file=: Hugging Face model file
+      -hft, --hf-token=: 'Hugging Face access token (default: value from HF_TOKEN environment variable)'
+      --log-disable: Log disable
+      --log-file=: Log to file
+      --log-jsonl: 'Log as JSONL (one JSON object per line) to stdout, this also disables colored logging (default: disabled)'
+      --no-log-jsonl: 'Log as JSONL (one JSON object per line) to stdout, this also disables colored logging (default: disabled)'
+      --log-colors=: 'Set colored logging (''on'', ''off'', or ''auto'', default: ''auto'') ''auto'' enables colors when output is to a terminal'
+      -v, --verbose: Set verbosity level to infinity (i.e. log all messages, useful for debugging)
+      --log-verbose: Set verbosity level to infinity (i.e. log all messages, useful for debugging)
+      --offline: 'Offline mode: forces use of cache, prevents network access'
+      -lv, --verbosity=: Set the verbosity threshold
+      --log-verbosity=: Set the verbosity threshold
+      --log-prefix: Enable prefix in log messages
+      --no-log-prefix: Enable prefix in log messages
+      --log-timestamps: Enable timestamps in log messages
+      --no-log-timestamps: Enable timestamps in log messages
+      -ctkd, --spec-draft-type-k=: KV cache data type for K for the draft model
+      --cache-type-k-draft=: KV cache data type for K for the draft model
+      -ctvd, --spec-draft-type-v=: KV cache data type for V for the draft model
+      --cache-type-v-draft=: KV cache data type for V for the draft model
+      --samplers=*: 'samplers that will be used for generation in the order, separated by '';'' (default: penalties;dry;top_n_sigma;top_k;typ_p;top_p;min_p;xtc;temperature)'
+      -s, --seed=: 'RNG seed (default: -1, use random seed for -1)'
+      --sampler-seq=: 'simplified sequence for samplers that will be used (default: edskypmxt)'
+      --sampling-seq=: 'simplified sequence for samplers that will be used (default: edskypmxt)'
+      --ignore-eos: ignore end of stream token and continue generating (implies --logit-bias EOS-inf)
+      --temp=: 'temperature (default: 0.80)'
+      --temperature=: 'temperature (default: 0.80)'
+      --top-k=: 'top-k sampling (default: 40, 0 = disabled)'
+      --top-p=: 'top-p sampling (default: 0.95, 1.0 = disabled)'
+      --min-p=: 'min-p sampling (default: 0.05, 0.0 = disabled)'
+      --top-nsigma=: 'top-n-sigma sampling (default: -1.00, -1.0 = disabled)'
+      --top-n-sigma=: 'top-n-sigma sampling (default: -1.00, -1.0 = disabled)'
+      --xtc-probability=: 'xtc probability (default: 0.00, 0.0 = disabled)'
+      --xtc-threshold=: 'xtc threshold (default: 0.10, 1.0 = disabled)'
+      --typical=: 'locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)'
+      --typical-p=: 'locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)'
+      --repeat-last-n=: 'last n tokens to consider for penalize (default: 64, 0 = disabled)'
+      --repeat-penalty=: 'penalize repeat sequence of tokens (default: 1.00, 1.0 = disabled)'
+      --presence-penalty=: 'repeat alpha presence penalty (default: 0.00, 0.0 = disabled)'
+      --frequency-penalty=: 'repeat alpha frequency penalty (default: 0.00, 0.0 = disabled)'
+      --dry-multiplier=: 'set DRY sampling multiplier (default: 0.00, 0.0 = disabled)'
+      --dry-base=: 'set DRY sampling base value (default: 1.75)'
+      --dry-allowed-length=: 'set allowed length for DRY sampling (default: 2)'
+      --dry-penalty-last-n=: 'set DRY penalty for the last n tokens (default: 64, 0 = disable)'
+      --dry-sequence-breaker=: add sequence breaker for DRY sampling, clearing out default breakers ('\n', ':', '"', '*') in the process; use "none" to not use any sequence breakers
+      --adaptive-target=: 'adaptive-p: select tokens near this probability (valid range 0.0 to 1.0; negative = disabled) (default: -1.00) [(more info)](https://github.com/ggml-org/llama.cpp/pull/17927)'
+      --adaptive-decay=: 'adaptive-p: decay rate for target adaptation over time'
+      --dynatemp-range=: 'dynamic temperature range (default: 0.00, 0.0 = disabled)'
+      --dynatemp-exp=: 'dynamic temperature exponent (default: 1.00)'
+      --mirostat=: use Mirostat sampling
+      --mirostat-lr=: 'Mirostat learning rate, parameter eta (default: 0.10)'
+      --mirostat-ent=: 'Mirostat target entropy, parameter tau (default: 5.00)'
+      -l, --logit-bias=: modifies the likelihood of token appearing in the completion, i.e. --logit-bias 15043+1 to increase likelihood of token ' Hello', or --logit-bias 15043-1 to decrease likelihood of token ' Hello'
+      --grammar=: BNF-like grammar to constrain generations (see samples in grammars/ dir)
+      --grammar-file=: file to read grammar from
+      -j, --json-schema=: 'JSON schema to constrain generations (https://json-schema.org/), e.g. {"type": "object"} for any JSON object'
+      -jf, --json-schema-file=: 'File containing a JSON schema to constrain generations (https://json-schema.org/), e.g. {"type": "object"} for any JSON object'
+      -bs, --backend-sampling: 'enable backend sampling (experimental) (default: disabled)'
+      -fitp, --fit-print=: 'print the estimated required memory (''on'' or ''off'', default: ''off'')'
+    completion:
+      flag:
+        cpu-strict:
+          - "0"
+          - "1"
+        cpu-strict-batch:
+          - "0"
+          - "1"
+        poll-batch:
+          - "0"
+          - "1"
+        flash-attn:
+          - on
+          - off
+          - auto
+        file:
+          - $files
+        binary-file:
+          - $files
+        rope-scaling:
+          - none
+          - linear
+          - yarn
+        cache-type-k:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-v:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        load-mode:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_load_mode load_mode fit-params) ||| $nospace(=:/,)
+        lazy-mode:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_lazy_mode lazy_mode fit-params) ||| $nospace(=:/,)
+        numa:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_numa numa fit-params) ||| $nospace(=:/,)
+        device:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_device device fit-params) ||| $nospace(=:/,)
+        split-mode:
+          - "none\tuse one GPU only"
+          - "layer\tsplit layers and KV across GPUs (pipelined)"
+          - "row\tsplit weight across GPUs by rows (parallelized)"
+          - "tensor\tsplit weights and KV across GPUs (parallelized, EXPERIMENTAL)"
+        fit:
+          - on
+          - off
+        lora:
+          - $uniquelist(,)
+          - $files
+        control-vector:
+          - $uniquelist(,)
+          - $files
+        model:
+          - $files
+        ple:
+          - $uniquelist(,)
+          - $files
+        shard:
+          - $uniquelist(,)
+          - $files
+        hf-file:
+          - $files
+        log-file:
+          - $files
+        log-colors:
+          - on
+          - off
+          - auto
+        verbosity:
+          - "0\tgeneric output"
+          - "1\terror"
+          - "2\twarning"
+          - "3\tinfo"
+          - "4\ttrace (more info)"
+          - "5\tdebug (default: 3)"
+        log-verbosity:
+          - "0\tgeneric output"
+          - "1\terror"
+          - "2\twarning"
+          - "3\tinfo"
+          - "4\ttrace (more info)"
+          - "5\tdebug (default: 3)"
+        spec-draft-type-k:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-k-draft:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        spec-draft-type-v:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-v-draft:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        grammar-file:
+          - $files
+        json-schema-file:
+          - $files
+        fit-print:
+          - on
+          - off
+  - name: quantize
+    description: Quantize a model
+    flags:
+      --help: ""
+      --allow-requantize: 'allow requantizing tensors that have already been quantized WARNING: this can severely reduce quality compared to quantizing from 16bit or 32bit'
+      --leave-output-tensor: leave output.weight un(re)quantized increases model size but may also increase quality, especially when requantizing
+      --pure: disable k-quant mixtures and quantize all tensors to the same type
+      --imatrix=: use data in file_name as importance matrix for quant optimizations
+      --include-weights=: use importance matrix for this/these tensor(s)
+      --exclude-weights=: do not use importance matrix for this/these tensor(s)
+      --output-tensor-type=: use this ggml_type for the output.weight tensor
+      --token-embedding-type=: use this ggml_type for the token embeddings tensor
+      --tensor-type=*: quantize this tensor to this ggml_type this is an advanced option to selectively quantize tensors; may be specified multiple times
+      --tensor-type-file=: list of tensors to quantize to a specific ggml_type this is an advanced option to selectively quantize a long list of tensors
+      --prune-layers=*: 'comma-separated list of layer numbers to prune from the model WARNING: this is an advanced option, use with care'
+      --keep-split: generate quantized model in the same shards as input
+      --override-kv=*: override model metadata by key in the quantized model; may be specified multiple times
+      --dry-run: 'calculate and show the final quantization size without performing quantization example: llama-quantize --dry-run model-f32.gguf Q4_K'
+      --max-buffer-size=: 'max amount of tensor rows kept in memory while quantizing one tensor (default: 8192) lower it to quantize models with very large tensors on a machine with little RAM'
+      --target-bpw=: target a bits per weight (bpw); must be a number between 0.0 and 16.0, 0 means the smallest possible model advanced option to automatically select quantization types to achieve a total bits per weight (bpw) target
+      --target-size=: 'target a file size; must be 0 or more, 0 means the smallest possible model advanced option to automatically select a total file size allowed units: b, k|kib, m|mib, g|gib, t|tib; defaults to b (bytes) if none is provided'
+      --state-file?: file name to use/save; if none is provided, the default name will be used
+      --target-exclude=*: comma-separated ggml_type (names or ordinals) that automatic quant type selection must ignore advanced option for --target-bpw/--target-size; may be specified multiple times
+    completion:
+      flag:
+        imatrix:
+          - $files
+        output-tensor-type:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_ggml_type output_tensor_type quantize model-f32.gguf model-quant.gguf type nthreads) ||| $nospace(=:/,)
+        token-embedding-type:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_ggml_type token_embedding_type quantize model-f32.gguf model-quant.gguf type nthreads) ||| $nospace(=:/,)
+        tensor-type:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_tensor_type tensor_type quantize model-f32.gguf model-quant.gguf type nthreads) ||| $nospace(=:/,)
+        tensor-type-file:
+          - $files
+        state-file:
+          - $files
+        target-exclude:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_target_exclude target_exclude quantize model-f32.gguf model-quant.gguf type nthreads) ||| $nospace(=:/,)
+      positional:
+        - - $files
+        - - $files
+        - - $(bash ~/.config/carapace/argc/run.bash llama _choice_ggml_type - quantize model-f32.gguf model-quant.gguf type nthreads) ||| $nospace(=:/,)
+        - []
+  - name: perplexity
+    description: Compute model perplexity and KL divergence
+    flags:
+      -h, --help: print usage and exit
+      --usage: print usage and exit
+      --version: show version and build info
+      -cl, --cache-list: show list of models in cache
+      --completion-bash: print source-able bash completion script for llama.cpp
+      -t, --threads=: 'number of CPU threads to use during generation (default: -1)'
+      -tb, --threads-batch=: 'number of threads to use during batch and prompt processing (default: same as --threads)'
+      -C, --cpu-mask=: 'CPU affinity mask: arbitrarily long hex'
+      -Cr, --cpu-range=: range of CPUs for affinity
+      --cpu-strict=: 'use strict CPU placement (default: 0)'
+      --prio=: 'set process/thread priority : low(-1), normal(0), medium(1), high(2), realtime(3) (default: 0)'
+      --poll=: 'use polling level to wait for work (0 - no polling, default: 50)'
+      -Cb, --cpu-mask-batch=: 'CPU affinity mask: arbitrarily long hex'
+      -Crb, --cpu-range-batch=: ranges of CPUs for affinity
+      --cpu-strict-batch=: 'use strict CPU placement (default: same as --cpu-strict)'
+      --prio-batch=: 'set process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime (default: 0)'
+      --poll-batch=: 'use polling to wait for work (default: same as --poll)'
+      -c, --ctx-size=: 'size of the prompt context (default: 512, 0 = loaded from model)'
+      -n, --predict=: 'number of tokens to predict (default: -1, -1 = infinity)'
+      --n-predict=: 'number of tokens to predict (default: -1, -1 = infinity)'
+      -b, --batch-size=: 'logical maximum batch size (default: 2048)'
+      -ub, --ubatch-size=: 'physical maximum batch size (default: 512)'
+      --keep=: 'number of tokens to keep from the initial prompt (default: 0, -1 = all)'
+      --swa-full: 'use full-size SWA cache (default: false)'
+      -fa, --flash-attn=: 'set Flash Attention use (''on'', ''off'', or ''auto'', default: ''auto'')'
+      -p, --prompt=: prompt to start generation with; for system message, use -sys
+      --perf: 'whether to enable internal libllama performance timings (default: false)'
+      --no-perf: 'whether to enable internal libllama performance timings (default: false)'
+      -f, --file=: 'a file containing the prompt (default: none)'
+      -bf, --binary-file=: 'binary file containing the prompt (default: none)'
+      -e, --escape: 'whether to process escapes sequences (\n, \r, \t, \'', \", \\) (default: false)'
+      --no-escape: 'whether to process escapes sequences (\n, \r, \t, \'', \", \\) (default: false)'
+      --rope-scaling=: RoPE frequency scaling method, defaults to linear unless specified by the model
+      --rope-scale=: RoPE context scaling factor, expands context by a factor of N
+      --rope-freq-base=: 'RoPE base frequency, used by NTK-aware scaling (default: loaded from model)'
+      --rope-freq-scale=: RoPE frequency scaling factor, expands context by a factor of 1/N
+      --yarn-orig-ctx=: 'YaRN: original context size of model (default: 0 = model training context size)'
+      --yarn-ext-factor=: 'YaRN: extrapolation mix factor (default: -1.00, 0.0 = full interpolation)'
+      --yarn-attn-factor=: 'YaRN: scale sqrt(t) or attention magnitude (default: -1.00)'
+      --yarn-beta-slow=: 'YaRN: high correction dim or alpha (default: -1.00)'
+      --yarn-beta-fast=: 'YaRN: low correction dim or beta (default: -1.00)'
+      -kvo, --kv-offload: 'whether to enable KV cache offloading (default: enabled)'
+      -nkvo, --no-kv-offload: 'whether to enable KV cache offloading (default: enabled)'
+      --repack: 'whether to enable weight repacking (default: enabled)'
+      -nr, --no-repack: 'whether to enable weight repacking (default: enabled)'
+      --no-host: bypass host buffer allowing extra buffers to be used
+      -ctk, --cache-type-k=: KV cache data type for K
+      -ctv, --cache-type-v=: KV cache data type for V
+      -np, --parallel=: 'number of parallel sequences to decode (default: 1)'
+      --rpc=*: comma-separated list of RPC servers (host:port)
+      -lm, --load-mode=: 'model loading mode (default: auto)'
+      -lzm, --lazy-mode=: 'on-demand reading of certain tensors, for example per-layer embeddings (default: auto)'
+      --numa=: attempt optimizations that help on some NUMA systems
+      -dev, --device=*: comma-separated list of devices to use for offloading (none = don't offload) use --list-devices to see a list of available devices
+      --list-devices: print list of available devices and exit
+      -ot, --override-tensor=*: override tensor buffer type
+      -cmoe, --cpu-moe: keep all Mixture of Experts (MoE) weights in the CPU
+      -ncmoe, --n-cpu-moe=: keep the Mixture of Experts (MoE) weights of the first N layers in the CPU
+      --moe-cache-mib=: GPU cache size in MiB for the MoE experts kept in the CPU
+      --moe-cache-cpu-share=: 'share of the MoE cache misses that the CPU computes from the host experts instead of uploading them to the GPU once the cache is full, from 0 to 1 (default: 0.00)'
+      -ncffn, --n-cpu-ffn=: keep the dense FFN weights of the first N layers in the CPU (dense models; for MoE expert weights use --n-cpu-moe)
+      -ngl, --gpu-layers=: max
+      --n-gpu-layers=: max
+      -sm, --split-mode=: 'how to split the model across multiple GPUs, one of:'
+      -ts, --tensor-split=*: fraction of the model to offload to each GPU, comma-separated list of proportions, e.g. 3,1
+      -mg, --main-gpu=: 'the GPU to use for the model (with split-mode = none), or for intermediate results and KV (with split-mode = row) (default: 0)'
+      --fit=: 'whether to adjust unset arguments to fit in device memory (''on'' or ''off'', default: ''on'')'
+      -fitt, --fit-target=*: 'target margin per device for --fit, comma-separated list of values, single value is broadcast across all devices, default: 1024'
+      -fitc, --fit-ctx=: 'minimum ctx size that can be set by --fit option, default: 4096'
+      --check-tensors: 'check model tensor data for invalid values (default: false)'
+      --override-kv=*: advanced option to override model metadata by key
+      --op-offload: 'whether to offload host tensor operations to device (default: true)'
+      --no-op-offload: 'whether to offload host tensor operations to device (default: true)'
+      --lora=*: path to LoRA adapter (use comma-separated values to load multiple adapters)
+      --lora-scaled=*: 'path to LoRA adapter with user defined scaling (format: FNAME:SCALE,...) note: use comma-separated values'
+      --control-vector=*: 'add a control vector note: use comma-separated values to add multiple control vectors'
+      --control-vector-scaled=*: 'add a control vector with user defined scaling SCALE note: use comma-separated values (format: FNAME:SCALE,...)'
+      --control-vector-layer-range=:
+        description: layer range to apply the control vector(s) to, start and end inclusive
+        nargs: 2
+      -m, --model=: model path to load
+      --ple=*: extra GGUF shards for the model, comma separated; may be given more than once paths may live anywhere, including on different drives; --ple is an alias for --shard
+      --shard=*: extra GGUF shards for the model, comma separated; may be given more than once paths may live anywhere, including on different drives; --ple is an alias for --shard
+      -mu, --model-url=: 'model download url (default: unused)'
+      -dr, --docker-repo=: Docker Hub model repository
+      -hf, --hf-repo=: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+      -hfr=: Hugging Face model repository; quant is optional, case-insensitive, default to Q4_K_M, or falls back to the first file in the repo if Q4_K_M doesn't exist
+      -hff, --hf-file=: Hugging Face model file
+      -hft, --hf-token=: 'Hugging Face access token (default: value from HF_TOKEN environment variable)'
+      --log-disable: Log disable
+      --log-file=: Log to file
+      --log-jsonl: 'Log as JSONL (one JSON object per line) to stdout, this also disables colored logging (default: disabled)'
+      --no-log-jsonl: 'Log as JSONL (one JSON object per line) to stdout, this also disables colored logging (default: disabled)'
+      --log-colors=: 'Set colored logging (''on'', ''off'', or ''auto'', default: ''auto'') ''auto'' enables colors when output is to a terminal'
+      -v, --verbose: Set verbosity level to infinity (i.e. log all messages, useful for debugging)
+      --log-verbose: Set verbosity level to infinity (i.e. log all messages, useful for debugging)
+      --offline: 'Offline mode: forces use of cache, prevents network access'
+      -lv, --verbosity=: Set the verbosity threshold
+      --log-verbosity=: Set the verbosity threshold
+      --log-prefix: Enable prefix in log messages
+      --no-log-prefix: Enable prefix in log messages
+      --log-timestamps: Enable timestamps in log messages
+      --no-log-timestamps: Enable timestamps in log messages
+      -ctkd, --spec-draft-type-k=: KV cache data type for K for the draft model
+      --cache-type-k-draft=: KV cache data type for K for the draft model
+      -ctvd, --spec-draft-type-v=: KV cache data type for V for the draft model
+      --cache-type-v-draft=: KV cache data type for V for the draft model
+      --samplers=*: 'samplers that will be used for generation in the order, separated by '';'' (default: penalties;dry;top_n_sigma;top_k;typ_p;top_p;min_p;xtc;temperature)'
+      -s, --seed=: 'RNG seed (default: -1, use random seed for -1)'
+      --sampler-seq=: 'simplified sequence for samplers that will be used (default: edskypmxt)'
+      --sampling-seq=: 'simplified sequence for samplers that will be used (default: edskypmxt)'
+      --ignore-eos: ignore end of stream token and continue generating (implies --logit-bias EOS-inf)
+      --temp=: 'temperature (default: 0.80)'
+      --temperature=: 'temperature (default: 0.80)'
+      --top-k=: 'top-k sampling (default: 40, 0 = disabled)'
+      --top-p=: 'top-p sampling (default: 0.95, 1.0 = disabled)'
+      --min-p=: 'min-p sampling (default: 0.05, 0.0 = disabled)'
+      --top-nsigma=: 'top-n-sigma sampling (default: -1.00, -1.0 = disabled)'
+      --top-n-sigma=: 'top-n-sigma sampling (default: -1.00, -1.0 = disabled)'
+      --xtc-probability=: 'xtc probability (default: 0.00, 0.0 = disabled)'
+      --xtc-threshold=: 'xtc threshold (default: 0.10, 1.0 = disabled)'
+      --typical=: 'locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)'
+      --typical-p=: 'locally typical sampling, parameter p (default: 1.00, 1.0 = disabled)'
+      --repeat-last-n=: 'last n tokens to consider for penalize (default: 64, 0 = disabled)'
+      --repeat-penalty=: 'penalize repeat sequence of tokens (default: 1.00, 1.0 = disabled)'
+      --presence-penalty=: 'repeat alpha presence penalty (default: 0.00, 0.0 = disabled)'
+      --frequency-penalty=: 'repeat alpha frequency penalty (default: 0.00, 0.0 = disabled)'
+      --dry-multiplier=: 'set DRY sampling multiplier (default: 0.00, 0.0 = disabled)'
+      --dry-base=: 'set DRY sampling base value (default: 1.75)'
+      --dry-allowed-length=: 'set allowed length for DRY sampling (default: 2)'
+      --dry-penalty-last-n=: 'set DRY penalty for the last n tokens (default: 64, 0 = disable)'
+      --dry-sequence-breaker=: add sequence breaker for DRY sampling, clearing out default breakers ('\n', ':', '"', '*') in the process; use "none" to not use any sequence breakers
+      --adaptive-target=: 'adaptive-p: select tokens near this probability (valid range 0.0 to 1.0; negative = disabled) (default: -1.00)'
+      --adaptive-decay=: 'adaptive-p: decay rate for target adaptation over time'
+      --dynatemp-range=: 'dynamic temperature range (default: 0.00, 0.0 = disabled)'
+      --dynatemp-exp=: 'dynamic temperature exponent (default: 1.00)'
+      --mirostat=: use Mirostat sampling
+      --mirostat-lr=: 'Mirostat learning rate, parameter eta (default: 0.10)'
+      --mirostat-ent=: 'Mirostat target entropy, parameter tau (default: 5.00)'
+      -l, --logit-bias=: modifies the likelihood of token appearing in the completion, i.e. --logit-bias 15043+1 to increase likelihood of token ' Hello', or --logit-bias 15043-1 to decrease likelihood of token ' Hello'
+      --grammar=: BNF-like grammar to constrain generations (see samples in grammars/ dir)
+      --grammar-file=: file to read grammar from
+      -j, --json-schema=: 'JSON schema to constrain generations (https://json-schema.org/), e.g. {"type": "object"} for any JSON object'
+      -jf, --json-schema-file=: 'File containing a JSON schema to constrain generations (https://json-schema.org/), e.g. {"type": "object"} for any JSON object'
+      -bs, --backend-sampling: 'enable backend sampling (experimental) (default: disabled)'
+      -kvu, --kv-unified: 'use single unified KV buffer shared across all sequences (default: enabled if number of slots is auto)'
+      -no-kvu, --no-kv-unified: 'use single unified KV buffer shared across all sequences (default: enabled if number of slots is auto)'
+      --context-shift: 'whether to use context shift on infinite text generation (default: disabled)'
+      --no-context-shift: 'whether to use context shift on infinite text generation (default: disabled)'
+      --chunks=: 'max number of chunks to process (default: -1, -1 = all)'
+      --warmup: 'whether to perform warmup with an empty run (default: enabled)'
+      --no-warmup: 'whether to perform warmup with an empty run (default: enabled)'
+      --hellaswag: compute HellaSwag score over random tasks from datafile supplied with -f
+      --hellaswag-tasks=: 'number of tasks to use when computing the HellaSwag score (default: 400)'
+      --winogrande: compute Winogrande score over random tasks from datafile supplied with -f
+      --winogrande-tasks=: 'number of tasks to use when computing the Winogrande score (default: 0)'
+      --multiple-choice: compute multiple choice score over random tasks from datafile supplied with -f
+      --multiple-choice-tasks=: 'number of tasks to use when computing the multiple choice score (default: 0)'
+      --kl-divergence: computes KL-divergence to logits provided via --kl-divergence-base
+      --save-all-logits=: set logits file
+      --kl-divergence-base=: set logits file
+      --ppl-stride=: 'stride for perplexity calculation (default: 0)'
+      --ppl-output-type=: 'output type for perplexity calculation (default: 0)'
+    completion:
+      flag:
+        cpu-strict:
+          - "0"
+          - "1"
+        cpu-strict-batch:
+          - "0"
+          - "1"
+        poll-batch:
+          - "0"
+          - "1"
+        flash-attn:
+          - on
+          - off
+          - auto
+        file:
+          - $files
+        binary-file:
+          - $files
+        rope-scaling:
+          - none
+          - linear
+          - yarn
+        cache-type-k:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-v:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        load-mode:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_load_mode load_mode perplexity) ||| $nospace(=:/,)
+        lazy-mode:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_lazy_mode lazy_mode perplexity) ||| $nospace(=:/,)
+        numa:
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_numa numa perplexity) ||| $nospace(=:/,)
+        device:
+          - $uniquelist(,)
+          - $(bash ~/.config/carapace/argc/run.bash llama _choice_device device perplexity) ||| $nospace(=:/,)
+        split-mode:
+          - "none\tuse one GPU only"
+          - "layer\tsplit layers and KV across GPUs (pipelined)"
+          - "row\tsplit weight across GPUs by rows (parallelized)"
+          - "tensor\tsplit weights and KV across GPUs (parallelized, EXPERIMENTAL)"
+        fit:
+          - on
+          - off
+        lora:
+          - $uniquelist(,)
+          - $files
+        control-vector:
+          - $uniquelist(,)
+          - $files
+        model:
+          - $files
+        hf-file:
+          - $files
+        log-file:
+          - $files
+        log-colors:
+          - on
+          - off
+          - auto
+        spec-draft-type-k:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-k-draft:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        spec-draft-type-v:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        cache-type-v-draft:
+          - f32
+          - f16
+          - bf16
+          - f8_e4m3
+          - q8_0
+          - q4_0
+          - q4_1
+          - iq4_nl
+          - q5_0
+          - q5_1
+        grammar-file:
+          - $files
+        json-schema-file:
+          - $files
+        save-all-logits:
+          - $files
+        kl-divergence-base:
+          - $files
+        ppl-output-type:
+          - "0"
+          - "1"
+  - name: version
+    description: Show version
+    flags:
+      -h, --help: ""
+  - name: licenses
+    description: Show third-party licenses
+    flags:
+      -h, --help: ""

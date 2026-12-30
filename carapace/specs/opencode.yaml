@@ -1,0 +1,1524 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+# argc-completions (f140bf8) から ../argc/generate.sh で生成。直接編集しない (MIT License: ../argc/LICENSE)
+name: opencode
+description: OpenCode command line interface
+flags:
+  --standalone: Run with a private server instead of the background service
+  --server=: Connect to a server URL instead of the background service
+  --auto: Auto-approve permissions that are not explicitly denied
+  -c, --continue: Continue the last session
+  -s, --session=: Session ID to continue, or to create if it does not exist
+  --prompt=: Prompt to use
+  -h, --help: Show help information
+  -v, --version: Show version information
+  --wizard: Start wizard mode for a command
+  --completions=: Print shell completion script
+  --log-level=: Sets the minimum log level
+  --print-logs: Print logs to stderr (server logs require --standalone)
+completion:
+  flag:
+    session:
+      - $(bash ~/.config/carapace/argc/run.bash opencode _choice_session session opencode directory) ||| $nospace(=:/,)
+    completions:
+      - bash
+      - zsh
+      - fish
+      - powershell
+      - sh
+      - pwsh
+    log-level:
+      - all
+      - trace
+      - debug
+      - info
+      - warn
+      - warning
+      - error
+      - fatal
+      - none
+  positional:
+    - - $directories
+commands:
+  - name: upgrade
+    aliases:
+      - update
+    description: Upgrade OpenCode to the latest or a specific version
+    flags:
+      -m, --method=: Installation method to use
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+    completion:
+      flag:
+        method:
+          - curl
+          - npm
+          - pnpm
+          - bun
+          - yarn
+          - vp
+          - brew
+          - winget
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+  - name: uninstall
+    description: Uninstall OpenCode, keeping session data, configuration, and state
+    flags:
+      --dry-run: Show what would be removed without removing
+      -f, --force: Skip confirmation prompts
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+  - name: acp
+    description: Start an Agent Client Protocol server
+    flags:
+      --login: Run auth login instead of starting the server
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+  - name: api
+    description: Make a request to the running server
+    flags:
+      -d, --data=: Request body
+      -H, --header=: Request header in name:value form
+      --param=: OpenAPI path or query parameter
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+      --standalone: Run with a private server instead of the background service
+      --server=: Connect to a server URL instead of the background service
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+  - name: debug
+    description: Debugging and troubleshooting tools
+    flags:
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+    commands:
+      - name: agents
+        description: List all agents
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: config
+        description: List configuration sources
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: heap-dump
+        description: Write a heap snapshot of the running server and print its path
+        flags:
+          --directory=: Directory to write the snapshot into instead of the server's log directory
+          -h, --help: Print help
+        completion:
+          flag:
+            directory:
+              - $directories
+      - name: paths
+        description: Show global paths (data, config, cache, state)
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+          positional:
+            - - db
+              - home
+              - data
+              - config
+              - cache
+              - state
+              - tmp
+              - bin
+              - log
+              - repos
+  - name: auth
+    description: manage integrations and credentials
+    flags:
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+      --standalone: Run with a private server instead of the background service
+      --server=: Connect to a server URL instead of the background service
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+    commands:
+      - name: list
+        description: list integrations and credentials
+        flags:
+          --format=: Output format
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            format:
+              - default
+              - json
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: login
+        description: connect an integration
+        flags:
+          --method=: Authentication method ID
+          --answer=*: Provider form answer (key=value; repeat for multiple fields)
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash opencode _choice_auth_target - auth::login target) ||| $nospace(=:/,)
+      - name: logout
+        description: log out of a saved account
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash opencode _choice_auth_target - auth::logout target credential) ||| $nospace(=:/,)
+            - - $(bash ~/.config/carapace/argc/run.bash opencode _choice_auth_credential - auth::logout target credential) ||| $nospace(=:/,)
+      - name: export
+        description: print stored credentials, including secrets, as JSON
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: import
+        description: import credentials exported by auth export
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+          positional:
+            - - $files
+      - name: switch
+        description: switch the active account for an integration
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash opencode _choice_auth_target - auth::switch target credential) ||| $nospace(=:/,)
+            - - $(bash ~/.config/carapace/argc/run.bash opencode _choice_auth_credential - auth::switch target credential) ||| $nospace(=:/,)
+  - name: mcp
+    description: Manage MCP (Model Context Protocol) servers
+    flags:
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+    commands:
+      - name: list
+        description: List configured MCP servers and their status
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: add
+        description: Add an MCP server to your configuration
+        flags:
+          --url=: URL for a remote MCP server
+          --header=: HTTP header for a remote server, as name=value
+          --env=: Environment variable for a local server, as name=value
+          --global: Write to the global config instead of the project config
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+          positional:
+            - []
+          positionalany:
+            - $(bash ~/.config/carapace/argc/run.bash opencode _choice_mcp_add_command_args - mcp::add name command) ||| $nospace(=:/,)
+      - name: auth
+        description: Authenticate with an OAuth-capable remote MCP server
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: logout
+        description: Remove stored OAuth credentials for an MCP server
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+  - name: plugin
+    description: Manage plugins
+    flags:
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+    commands:
+      - name: list
+        description: List plugins
+        flags:
+          --builtin: Include built-in server plugins
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: add
+        description: Install a plugin and add it to the global configuration
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: check
+        description: Check package plugins for updates
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash opencode _choice_plugin - plugin::check target) ||| $nospace(=:/,)
+      - name: update
+        description: Update package plugins
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash opencode _choice_plugin - plugin::update target) ||| $nospace(=:/,)
+      - name: remove
+        description: Remove a plugin from global configuration
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash opencode _choice_plugin - plugin::remove package) ||| $nospace(=:/,)
+  - name: models
+    description: List all available models
+    flags:
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+      --standalone: Run with a private server instead of the background service
+      --server=: Connect to a server URL instead of the background service
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+  - name: stats
+    description: Show shareable usage statistics
+    flags:
+      --days=: Show the last N days; 0 means today
+      --year=: Show a calendar year
+      --all: Show lifetime statistics
+      --project=: Filter by project ID, or use "." for the current project
+      --models: Show model usage
+      --tools: Show tool reliability
+      --cost: Show cost and token details
+      --full: Show every detailed section
+      --limit=: Number of rows in detailed sections
+      --json: Output statistics as JSON
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+      --standalone: Run with a private server instead of the background service
+      --server=: Connect to a server URL instead of the background service
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+  - name: mini
+    description: Start the minimal interactive interface
+    flags:
+      -c, --continue: Continue the last session
+      -s, --session=: Session ID to continue, or to create if it does not exist
+      --fork: Fork the session when continuing
+      --replay: Restore session history on resume and resize (disable with --no-replay)
+      --replay-limit=: 'Limit replay to the newest N messages (default: 200)'
+      -m, --model=: Model to use in the format provider/model
+      --agent=: Agent to use
+      --prompt=: Prompt to use
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+      --standalone: Run with a private server instead of the background service
+      --server=: Connect to a server URL instead of the background service
+    completion:
+      flag:
+        session:
+          - $(bash ~/.config/carapace/argc/run.bash opencode _choice_session session mini) ||| $nospace(=:/,)
+        model:
+          - $(bash ~/.config/carapace/argc/run.bash opencode _choice_model model mini) ||| $nospace(=:/,)
+        agent:
+          - $(bash ~/.config/carapace/argc/run.bash opencode _choice_agent agent mini) ||| $nospace(=:/,)
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+  - name: run
+    description: Run OpenCode with a message
+    flags:
+      -c, --continue: Continue the last session
+      -s, --session=: Session ID to continue, or to create if it does not exist
+      --fork: Fork the session before continuing
+      -m, --model=: Model to use in the format provider/model#variant
+      --agent=: Agent to use
+      --format=: Output format
+      -f, --file=: File to attach to the message
+      --title=: Session title
+      --thinking: Show thinking blocks
+      --auto: Auto-approve permissions that are not explicitly denied
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+      --standalone: Run with a private server instead of the background service
+      --server=: Connect to a server URL instead of the background service
+    completion:
+      flag:
+        session:
+          - $(bash ~/.config/carapace/argc/run.bash opencode _choice_session session run message) ||| $nospace(=:/,)
+        model:
+          - $(bash ~/.config/carapace/argc/run.bash opencode _choice_model model run message) ||| $nospace(=:/,)
+        agent:
+          - $(bash ~/.config/carapace/argc/run.bash opencode _choice_agent agent run message) ||| $nospace(=:/,)
+        format:
+          - default
+          - json
+        file:
+          - $files
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+  - name: session
+    description: Manage sessions
+    flags:
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+      --standalone: Run with a private server instead of the background service
+      --server=: Connect to a server URL instead of the background service
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+    commands:
+      - name: list
+        description: List top-level sessions in the current project, newest first
+        flags:
+          -n, --max-count=: 'Limit to N most recent sessions (default: 100)'
+          --format=: Output format
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            format:
+              - table
+              - json
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: delete
+        description: Delete a session and its child sessions
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash opencode _choice_session - session::delete session_id) ||| $nospace(=:/,)
+      - name: export
+        description: Export session data as JSON
+        flags:
+          --sanitize: Redact sensitive transcript and file data
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+          positional:
+            - - $(bash ~/.config/carapace/argc/run.bash opencode _choice_session - session::export session) ||| $nospace(=:/,)
+      - name: import
+        description: Import session data from a JSON file or URL
+        flags:
+          --directory=: Directory in which to import the session
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+          --standalone: Run with a private server instead of the background service
+          --server=: Connect to a server URL instead of the background service
+        completion:
+          flag:
+            directory:
+              - $directories
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+          positional:
+            - - $files
+  - name: service
+    description: Manage the background server
+    flags:
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+    commands:
+      - name: start
+        description: Start the background server
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: restart
+        description: Restart the background server
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: status
+        description: Show background server status
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: stop
+        description: Stop the background server
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: get
+        description: Get service configuration
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: set
+        description: Set service configuration
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+      - name: unset
+        description: Unset service configuration
+        flags:
+          -h, --help: Show help information
+          -v, --version: Show version information
+          --wizard: Start wizard mode for a command
+          --completions=: Print shell completion script
+          --log-level=: Sets the minimum log level
+          --print-logs: Print logs to stderr (server logs require --standalone)
+        completion:
+          flag:
+            completions:
+              - bash
+              - zsh
+              - fish
+              - powershell
+              - sh
+              - pwsh
+            log-level:
+              - all
+              - trace
+              - debug
+              - info
+              - warn
+              - warning
+              - error
+              - fatal
+              - none
+  - name: reload
+    description: Reload configuration
+    flags:
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: ""
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+      --standalone: Run with a private server instead of the background service
+      --server=: Connect to a server URL instead of the background service
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+  - name: pair
+    description: Print one-time links to connect a browser or app
+    flags:
+      --url=: Use an external HTTP(S) server URL in pairing links
+      --remote: Pair through the OpenTunnel remote address, enabling remote access if needed (exposes the server to the internet)
+      -y, --yes: Accept exposing the server to the internet when --remote enables remote access for the first time (required without an interactive terminal)
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
+  - name: serve
+    description: Start the v2 API and web server
+    flags:
+      --hostname=: ""
+      --port=: ""
+      --cors=*: Additional allowed CORS origin (repeat for multiple origins)
+      --service: ""
+      --stdio: ""
+      -h, --help: Show help information
+      -v, --version: Show version information
+      --wizard: Start wizard mode for a command
+      --completions=: Print shell completion script
+      --log-level=: Sets the minimum log level
+      --print-logs: Print logs to stderr (server logs require --standalone)
+    completion:
+      flag:
+        completions:
+          - bash
+          - zsh
+          - fish
+          - powershell
+          - sh
+          - pwsh
+        log-level:
+          - all
+          - trace
+          - debug
+          - info
+          - warn
+          - warning
+          - error
+          - fatal
+          - none
