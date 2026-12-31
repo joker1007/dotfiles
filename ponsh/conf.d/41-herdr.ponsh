@@ -15,10 +15,12 @@ if type herdr > /dev/null 2>&1 && [[ -n $HERDR_ENV && -n $HERDR_TAB_ID ]]; then
   _HERDR_TITLE_WATCH_INTERVAL=2
 
   _herdr_title_watcher_loop() {
-    local last="" title
+    local last="" pane title
     while :; do
       sleep "$_HERDR_TITLE_WATCH_INTERVAL"
-      title=$(command herdr pane get "$HERDR_PANE_ID" 2> /dev/null | command jq -r '.result.pane.terminal_title_stripped // empty') || return
+      # pane がなくなったら終わる。パイプにすると herdr の失敗が jq の成功で隠れるので分ける。
+      pane=$(command herdr pane get "$HERDR_PANE_ID" 2> /dev/null) || return
+      title=$(command jq -r '.result.pane.terminal_title_stripped // empty' <<< "$pane") || return
       [[ -z $title || $title == "$last" ]] && continue
       last=$title
       command herdr tab rename "$HERDR_TAB_ID" "$title" > /dev/null 2>&1
