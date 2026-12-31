@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: lsar
+description: List the contents of archive files
+flags:
+  -l, -long: Print more information about each file in the archive
+  -L, -verylong: Print all available information about each file in the archive
+  -t, -test: Test the integrity of the files in the archive
+  -p, -password=: The password to use for decrypting protected archives
+  -e, -encoding=: The encoding to use for filenames in the archive
+  -E, -password-encoding=: The encoding to use for the password
+  -pe, -print-encoding: Print the auto-detected encoding and the confidence factor
+  -i, -indexes: Specify the files to list as indexes
+  -j, -json: Print the listing in JSON format
+  -jss, -json-skip-solid-information: Do not print solid object information in the JSON output
+  -ja, -json-ascii: Print the listing in JSON format, encoded as pure ASCII text
+  -nr, -no-recursion: Do not list archives contained in other archives
+  -h, -help: Display help
+  -v, -version: Print version and exit
+completion:
+  flag:
+    encoding: &encodings ['$(lsar -e list | sed -n "s/^  \* \([^ ]*\) *(*\([^)]*\))*$/\1\t\2/p")']
+    password-encoding: *encodings
+  positional:
+    - [$files]
+  positionalany: ['$(lsar -j "$C_ARG0" 2>/dev/null </dev/null | jq -r ".lsarContents[]?.XADFileName | strings")']

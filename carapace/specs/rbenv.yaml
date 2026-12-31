@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: rbenv
+description: Manage your app's Ruby environment
+flags:
+  --version: Display the version of rbenv
+commands:
+  - name: commands
+    description: List all available rbenv commands
+    flags:
+      --sh: List only shell commands
+      --no-sh: List only non-shell commands
+  - name: completions
+    description: List completions for an rbenv command
+    completion:
+      positional:
+        - &commands ['$(rbenv commands)']
+  - name: exec
+    description: Run an executable with the selected Ruby version
+    parsing: disabled
+    completion:
+      positional:
+        - &shims ['$(rbenv shims --short)']
+      positionalany: [$files]
+  - name: global
+    description: Set or show the global Ruby version
+    completion:
+      positional:
+        - &versions ["system\tdefault system Ruby", '$(rbenv versions --bare)']
+  - name: help
+    description: Display help for a command
+    flags:
+      --usage: Print only the usage line
+    completion:
+      positional:
+        - *commands
+  - name: hooks
+    description: List hook scripts for a given rbenv command
+    completion:
+      positional:
+        - [exec, rehash, version-name, version-origin, which, install, uninstall]
+  - name: init
+    description: Configure the shell environment for rbenv
+    flags:
+      --no-rehash: Do not rehash on init
+    completion:
+      positionalany: ["-\tprint the script to be evaluated", bash, fish, ksh, zsh]
+  - name: install
+    description: Install a Ruby version using ruby-build
+    flags:
+      -l, --list: List latest stable versions for each Ruby
+      -L, --list-all: List all local versions, including outdated ones
+      -f, --force: Allow overwriting an existing installed version
+      -s, --skip-existing: Avoid overwriting an existing installed version
+      -v, --verbose: Forward all build output to stdout/stderr
+      -p, --patch: Apply a patch from stdin before building
+      -k, --keep: Keep source tree after installation
+      --version: Show version of ruby-build
+    completion:
+      positional:
+        - ['$(rbenv install --list-all 2>/dev/null)']
+  - name: local
+    description: Set or show the local application-specific Ruby version
+    flags:
+      --unset: Unset the local version
+    completion:
+      positional:
+        - *versions
+  - name: prefix
+    description: Display prefix for a Ruby version
+    completion:
+      positional:
+        - *versions
+  - name: rehash
+    description: Rehash rbenv shims (run this after installing executables)
+  - name: root
+    description: Display the root directory where versions and shims are kept
+  - name: shell
+    description: Set or show the shell-specific Ruby version
+    flags:
+      --unset: Unset the shell-specific version
+    completion:
+      positional:
+        - ["-\tprevious version", "system\tdefault system Ruby", '$(rbenv versions --bare)']
+  - name: shims
+    description: List existing rbenv shims
+    flags:
+      --short: Print only the names
+  - name: uninstall
+    description: Uninstall a specific Ruby version
+    flags:
+      -f, --force: Remove without prompting for confirmation
+    completion:
+      positional:
+        - ['$(rbenv versions --bare)']
+  - name: update
+    description: Update rbenv and its plugins
+    flags:
+      --help: Show help
+      --noop: Show what would be done
+      --quiet: Be quiet
+  - name: version
+    description: Show the current Ruby version and its origin
+  - name: version-file
+    description: Detect the file that sets the current rbenv version
+    completion:
+      positional:
+        - [$directories]
+  - name: version-file-read
+    description: Read the version from a version file
+    completion:
+      positional:
+        - [$files]
+  - name: version-file-write
+    description: Write versions to a version file
+    completion:
+      positional:
+        - [$files]
+      positionalany: *versions
+  - name: version-name
+    description: Show the current Ruby version
+  - name: version-origin
+    description: Explain how the current Ruby version is set
+  - name: versions
+    description: List installed Ruby versions
+    flags:
+      --bare: Print only the version names
+      --skip-aliases: Skip symlinked versions
+  - name: whence
+    description: List all Ruby versions that contain the given executable
+    flags:
+      --path: Print the full paths
+    completion:
+      positional:
+        - *shims
+  - name: which
+    description: Display the full path to an executable
+    completion:
+      positional:
+        - *shims

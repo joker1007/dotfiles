@@ -1,0 +1,262 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: pueue
+description: Interact with the Pueue daemon
+flags:
+  -v, --verbose*: Verbose mode (-v, -vv, -vvv)
+  --color=: Colorize the output
+  -c, --config=: If provided, Pueue only uses this config file
+  -p, --profile=: The name of the profile that should be loaded from your config file
+  -h, --help: Print help
+  -V, --version: Print version
+completion:
+  flag:
+    color: [auto, never, always]
+    config: ["$files([.yml, .yaml])"]
+    profile: ['$(yq ".profiles // {} | keys | .[]" "${C_FLAG_CONFIG:-${PUEUE_CONFIG_PATH:-$HOME/.config/pueue/pueue.yml}}" 2>/dev/null)']
+commands:
+  - name: add
+    description: Enqueue a task for execution
+    flags:
+      -w, --working-directory=: Specify current working directory
+      -e, --escape: Escape any special shell characters
+      -i, --immediate: Immediately start the task
+      --follow: Immediately follow a task, if it's started with --immediate
+      -s, --stashed: Create the task in Stashed state
+      -d, --delay=: Prevents the task from being enqueued until 'delay' elapses
+      -g, --group=: Assign the task to a group
+      -a, --after=*: Start the task once all specified tasks have successfully finished
+      -o, --priority=: Start this task with a higher priority
+      -l, --label=: Add some information for yourself
+      -p, --print-task-id: Only return the task id instead of a text
+      -h, --help: Print help
+    completion:
+      flag:
+        working-directory: [$directories]
+        delay: &delay ["10m\t10 minutes from now", "1h\t1 hour from now", "3h", "1d", "1 week", "18:00\tclosest 18:00", "tomorrow", "monday"]
+        group: &groups ['$(bash ~/.config/carapace/scripts/pueue.bash groups)']
+        after: &tasks ['$(bash ~/.config/carapace/scripts/pueue.bash tasks)']
+      positionalany: &command ['$(bash ~/.config/carapace/scripts/pueue.bash command) ||| $nospace(/=:)']
+      dashany: *command
+  - name: remove
+    description: Remove tasks from the list
+    flags: &help
+      -h, --help: Print help
+    completion:
+      positionalany: ['$(bash ~/.config/carapace/scripts/pueue.bash tasks Queued Stashed Done)']
+  - name: switch
+    description: Switches the queue position of two commands
+    flags: *help
+    completion:
+      positional:
+        - &waiting ['$(bash ~/.config/carapace/scripts/pueue.bash tasks Queued Stashed)']
+        - *waiting
+  - name: stash
+    description: Stash a task. Stashed tasks won't be automatically started
+    flags:
+      -g, --group=: Stash all queued tasks in a group
+      -a, --all: Stash all queued tasks across all groups
+      -d, --delay=: Delay enqueuing these tasks until 'delay' elapses
+      -h, --help: Print help
+    completion:
+      flag:
+        group: *groups
+        delay: *delay
+      positionalany: ['$(bash ~/.config/carapace/scripts/pueue.bash tasks Queued)']
+  - name: enqueue
+    description: Enqueue stashed tasks. They'll be handled normally afterwards
+    flags:
+      -g, --group=: Enqueue all stashed tasks in a group
+      -a, --all: Enqueue all stashed tasks across all groups
+      -d, --delay=: Delay enqueuing these tasks until 'delay' elapses
+      -h, --help: Print help
+    completion:
+      flag:
+        group: *groups
+        delay: *delay
+      positionalany: ['$(bash ~/.config/carapace/scripts/pueue.bash tasks Stashed)']
+  - name: start
+    description: Resume operation of specific tasks or groups of tasks
+    flags:
+      -g, --group=: Resume a specific group and all paused tasks in it
+      -a, --all: Resume all groups
+      -h, --help: Print help
+    completion:
+      flag:
+        group: *groups
+      positionalany: ['$(bash ~/.config/carapace/scripts/pueue.bash tasks Queued Stashed Paused)']
+  - name: restart
+    description: Restart failed or successful task(s)
+    flags:
+      -a, --all-failed: Restart all failed tasks across all groups
+      -g, --failed-in-group=: Restart failed tasks of a specific group
+      -k, --immediate: Immediately start the tasks, no matter how many open slots there are
+      -s, --stashed: Set the restarted task to a "Stashed" state
+      -i, --in-place: Restart the task by reusing the already existing tasks
+      --not-in-place: Restart the task by creating new identical tasks
+      -e, --edit: Edit the task before restarting
+      -h, --help: Print help
+    completion:
+      flag:
+        failed-in-group: *groups
+      positionalany: ['$(bash ~/.config/carapace/scripts/pueue.bash tasks Done)']
+  - name: pause
+    description: Either pause running tasks or specific groups of tasks
+    flags:
+      -g, --group=: Pause a specific group
+      -a, --all: Pause all groups
+      -w, --wait: Let already running tasks finish by themselves
+      -h, --help: Print help
+    completion:
+      flag:
+        group: *groups
+      positionalany: ['$(bash ~/.config/carapace/scripts/pueue.bash tasks Running)']
+  - name: kill
+    description: Kill specific running tasks or whole task groups
+    flags:
+      -g, --group=: Kill all running tasks in a group. This also pauses the group
+      -a, --all: Kill all running tasks across ALL groups. This also pauses all groups
+      -s, --signal=: Send a UNIX signal instead of simply killing the process
+      -h, --help: Print help
+    completion:
+      flag:
+        group: *groups
+        signal: [sigint, sigkill, sigterm, sigcont, sigstop]
+      positionalany: ['$(bash ~/.config/carapace/scripts/pueue.bash tasks Running Paused)']
+  - name: send
+    description: Send something to a task
+    flags: *help
+    completion:
+      positional:
+        - ['$(bash ~/.config/carapace/scripts/pueue.bash tasks Running)']
+  - name: edit
+    description: Adjust editable properties of a task
+    flags: *help
+    completion:
+      positionalany: *waiting
+  - name: env
+    description: Add or remove environment variables from tasks
+    flags: *help
+    commands:
+      - name: set
+        description: Set a variable for a specific task's environment
+        flags: *help
+        completion:
+          positional:
+            - *waiting
+            - &envs ['$(bash ~/.config/carapace/scripts/pueue.bash envs)']
+      - name: unset
+        description: Remove a specific variable from a task's environment
+        flags: *help
+        completion:
+          positional:
+            - *waiting
+            - *envs
+  - name: group
+    description: Add or remove groups
+    flags:
+      -j, --json: Print the list of groups as json
+      -h, --help: Print help
+    commands:
+      - name: add
+        description: Add a group by name
+        flags:
+          -p, --parallel=: Set the amount of parallel tasks this group can have (0 means unlimited)
+          -h, --help: Print help
+      - name: remove
+        description: Remove a group by name
+        flags: *help
+        completion:
+          positional:
+            - *groups
+  - name: status
+    description: Display the current status of all tasks
+    flags:
+      -j, --json: Print the current state as json to stdout
+      -g, --group=: Only show tasks of a specific group
+      -h, --help: Print help
+    completion:
+      flag:
+        group: *groups
+      positionalany:
+        - '$(printf "%s\\t%s\\n" columns= "columns to show, comma separated" command%= "command contains" label= "label equals" label%= "label contains") ||| $nospace(=)'
+        - "status=queued"
+        - "status=stashed"
+        - "status=paused"
+        - "status=running"
+        - "status=success"
+        - "status=failed"
+        - "order_by\tcolumn [asc|desc]"
+        - "first\tlimit to the first n tasks"
+        - "last\tlimit to the last n tasks"
+  - name: log
+    description: Display the log output of finished tasks
+    flags:
+      -g, --group=: View the outputs of this specific group's tasks
+      -a, --all: Show the logs of all groups' tasks
+      -j, --json: Print the resulting tasks and output as json
+      -l, --lines=: Only print the last X lines of each task's output
+      -f, --full: Show the whole output
+      -h, --help: Print help
+    completion:
+      flag:
+        group: *groups
+      positionalany: ['$(bash ~/.config/carapace/scripts/pueue.bash tasks Running Paused Done)']
+  - name: follow
+    description: Follow the output of a currently running task
+    flags:
+      -l, --lines=: Only print the last X lines of the output before following
+      -h, --help: Print help
+    completion:
+      positional:
+        - ['$(bash ~/.config/carapace/scripts/pueue.bash tasks Running Paused)']
+  - name: wait
+    description: Wait until tasks are finished
+    flags:
+      -g, --group=: Wait for all tasks in a specific group
+      -a, --all: Wait for all tasks across all groups and the default group
+      -q, --quiet: Don't show any log output while waiting
+      -s, --status=: Wait for tasks to reach a specific task status
+      -h, --help: Print help
+    completion:
+      flag:
+        group: *groups
+        status: [queued, running, done, success]
+      positionalany: ['$(bash ~/.config/carapace/scripts/pueue.bash tasks Queued Stashed Running Paused)']
+  - name: clean
+    description: Remove all finished tasks from the list
+    flags:
+      -s, --successful-only: Only clean tasks that finished successfully
+      -g, --group=: Only clean tasks of a specific group
+      -h, --help: Print help
+    completion:
+      flag:
+        group: *groups
+  - name: reset
+    description: Kill all tasks, clean up afterwards and reset EVERYTHING!
+    flags:
+      -g, --groups=*: If groups are specified, only those specific groups will be reset
+      -f, --force: Don't ask for any confirmation
+      -h, --help: Print help
+    completion:
+      flag:
+        groups: *groups
+  - name: shutdown
+    description: Remotely shut down the daemon
+    flags: *help
+  - name: parallel
+    description: Set the amount of allowed parallel tasks
+    flags:
+      -g, --group=: Set the amount for a specific group
+      -h, --help: Print help
+    completion:
+      flag:
+        group: *groups
+      positional:
+        - ["0\tunlimited", '$(seq "$(nproc)")']
+  - name: completions
+    description: Generates shell completion files
+    flags: *help
+    completion:
+      positional:
+        - [bash, elvish, fish, power-shell, zsh, nushell]
+        - [$directories]

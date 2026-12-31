@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: unar
+description: Extract the contents of archive files
+flags:
+  -o, -output-directory=: The directory to write the contents of the archive to (- for stdout)
+  -f, -force-overwrite: Always overwrite files that already exist
+  -r, -force-rename: Always rename files that already exist
+  -s, -force-skip: Always skip files that already exist
+  -d, -force-directory: Always create a containing directory
+  -D, -no-directory: Never create a containing directory
+  -p, -password=: The password to use for decrypting protected archives
+  -e, -encoding=: The encoding to use for filenames in the archive
+  -E, -password-encoding=: The encoding to use for the password
+  -i, -indexes: Specify the files to unpack as indexes, as output by lsar
+  -nr, -no-recursion: Do not extract archives contained in other archives
+  -t, -copy-time: Copy the modification time of the archive to the containing directory
+  -k, -forks=: How to handle Mac OS resource forks
+  -q, -quiet: Run in quiet mode
+  -v, -version: Print version and exit
+  -h, -help: Display help
+completion:
+  flag:
+    output-directory: [$directories]
+    encoding: &encodings ['$(lsar -e list | sed -n "s/^  \* \([^ ]*\) *(*\([^)]*\))*$/\1\t\2/p")']
+    password-encoding: *encodings
+    forks: ["visible\tAppleDouble files with the extension .rsrc (default)", "hidden\tAppleDouble files with the prefix ._", "skip\tdiscard all resource forks"]
+  positional:
+    - [$files]
+  positionalany: ['$(lsar -j "$C_ARG0" 2>/dev/null </dev/null | jq -r ".lsarContents[]?.XADFileName | strings")']

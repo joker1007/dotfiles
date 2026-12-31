@@ -23,7 +23,6 @@ fi
 
 # carapace にないツールが自分で出す bash 用の補完。出力はキャッシュされる。
 type kaf > /dev/null 2>&1 && defer eval-cached kaf completion bash
-type pueue > /dev/null 2>&1 && defer eval-cached pueue completions bash
 
 # Google Cloud SDK の bq と gsutil (zsh では completion.zsh.inc を読んでいた)。
 # gcloud は carapace のほうが速いので、ここでの登録は外す。

@@ -1,0 +1,177 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: hyprctl
+description: Control Hyprland from the command line
+flags:
+  -j: Output in JSON
+  -r: Refresh state after issuing command
+  --batch: Execute a batch of commands, separated by ';'
+  -i, --instance=: Use a specific instance (signature or index)
+  -q, --quiet: Disable the output of hyprctl
+  --help: Show help
+completion:
+  flag:
+    instance: ['$(hyprctl instances -j | jq -r "to_entries[] | \"\(.key)\t\(.value.instance)\", \"\(.value.instance)\t\(.value.wl_socket)\"")']
+commands:
+  - name: activewindow
+    description: Get the active window name and its properties
+  - name: activeworkspace
+    description: Get the active workspace and its properties
+  - name: animations
+    description: Get the current info about animations and beziers
+  - name: binds
+    description: List all registered binds
+  - name: clients
+    description: List all windows with their properties
+  - name: configerrors
+    description: List all current config parsing errors
+  - name: cursorpos
+    description: Get the current cursor position in global layout coordinates
+  - name: decorations
+    description: List all decorations and their info
+    completion:
+      positional:
+        - &windows
+          - |-
+            $(hyprctl clients -j | jq -r '.[] | (.title | gsub("[\n\t]"; " ")) as $t | "address:\(.address)\t\(.class): \($t)", "class:^\(.class)$\t\($t)"')
+  - name: devices
+    description: List all connected keyboards and mice
+  - name: dismissnotify
+    description: Dismiss all or up to AMOUNT notifications
+  - name: dispatch
+    description: Call a keybind dispatcher with arguments
+    completion:
+      positional:
+        - ['$(bash ~/.config/carapace/scripts/hyprctl-dispatch.bash) ||| $nospace(\()']
+  - name: eval
+    description: Execute a Lua string
+  - name: getoption
+    description: Get the config option status (values)
+    completion:
+      positional:
+        - ['$(hyprctl descriptions -j | jq -r ".[] | \"\(.name)\t\(.description | gsub(\"\\\\s+\"; \" \"))\"")']
+  - name: globalshortcuts
+    description: List all global shortcuts
+  - name: hyprpaper
+    description: Issue a hyprpaper request
+    commands:
+      - name: wallpaper
+        description: Set a wallpaper. Arguments are [mon],[path],[fit_mode]
+        completion:
+          positional:
+            - ['$(hyprctl monitors -j | jq -r ".[] | \"\(.name),\t\(.description)\"") ||| $nospace(,)']
+  - name: hyprsunset
+    description: Issue a hyprsunset request
+    commands:
+      - name: temperature
+        description: Enable blue-light filter
+        completion:
+          positional:
+            - ["2500", "3500", "4500", "5500", "6000", "6500"]
+      - name: identity
+        description: Disable blue-light filter
+      - name: gamma
+        description: Enable gamma filter
+  - name: instances
+    description: List all running instances of Hyprland with their info
+  - name: keyword
+    description: Call a config keyword dynamically (does not work with a Lua config)
+    completion:
+      positional:
+        - ['$(hyprctl descriptions -j | jq -r ".[] | \"\(.name)\t\(.description | gsub(\"\\\\s+\"; \" \"))\"")']
+  - name: kill
+    description: Get into a kill mode, where you can kill an app by clicking on it
+  - name: layers
+    description: List all the surface layers
+  - name: layouts
+    description: List all layouts available
+  - name: monitors
+    description: List active outputs with their properties
+    completion:
+      positional:
+        - ["all\tactive and inactive outputs"]
+  - name: notify
+    description: Send a notification using the built-in notification system
+    completion:
+      positional:
+        - ["-1\tno icon", "0\twarning", "1\tinfo", "2\thint", "3\terror", "4\tconfused", "5\tok"]
+        - ["2000\t2 seconds", "5000\t5 seconds", "10000\t10 seconds"]
+        - ["0\tdefault color for icon", "rgb(ff0000)", "rgb(00ff00)", "rgb(0000ff)"]
+  - name: output
+    description: Add and remove fake outputs
+    commands:
+      - name: create
+        description: Create new virtual output
+        completion:
+          positional:
+            - [wayland, x11, headless, auto]
+      - name: remove
+        description: Remove virtual output
+        completion:
+          positional:
+            - ['$(hyprctl monitors all -j | jq -r ".[] | \"\(.name)\t\(.description)\"")']
+  - name: plugin
+    description: Issue a plugin request
+    commands:
+      - name: load
+        description: Load a plugin. Path must be absolute
+        completion:
+          positional:
+            - ["$files([.so])"]
+      - name: unload
+        description: Unload a plugin. Path must be absolute
+        completion:
+          positional:
+            - ["$files([.so])"]
+      - name: list
+        description: List all loaded plugins
+  - name: reload
+    description: Force reload the config
+    completion:
+      positional:
+        - ["config-only\tdisable monitor reload"]
+  - name: repl
+    description: Enter interactive Lua REPL mode or print the result of a Lua string
+  - name: rollinglog
+    description: Print tail of the log
+    flags:
+      -f, --follow: Follow the log
+  - name: setcursor
+    description: Set the cursor theme and reload the cursor manager
+    completion:
+      positional:
+        - ['$(ls -d ~/.icons/*/cursors ~/.icons/*/hyprcursors ~/.local/share/icons/*/cursors ~/.local/share/icons/*/hyprcursors /usr/share/icons/*/cursors /usr/share/icons/*/hyprcursors 2>/dev/null | xargs -r -d "\n" dirname | xargs -r -d "\n" -n1 basename | sort -u)']
+        - ["16", "24", "32", "48", "64"]
+  - name: seterror
+    description: Set the hyprctl error string
+  - name: setprop
+    description: Set a window property
+    completion:
+      positional:
+        - *windows
+        - &props [active_border_color, allows_input, border_size, decorate, dim_around, focus_on_activate, force_rgbx, idle_inhibit, immediate, inactive_border_color, keep_aspect_ratio, max_size, min_size, nearest_neighbor, no_anim, no_blur, no_dim, no_focus, no_follow_mouse, no_max_size, no_screen_share, no_shadow, no_shortcuts_inhibit, no_vrr, opacity, opacity_fullscreen, opacity_fullscreen_override, opacity_inactive, opacity_inactive_override, opacity_override, opaque, persistent_size, render_unfocused, rounding, rounding_power, scroll_mouse, scroll_touchpad, stay_focused, sync_fullscreen, xray]
+        - ["true", "false", unset]
+        - ["lock\tdynamic window rules cannot override this"]
+  - name: getprop
+    description: Get a window property
+    completion:
+      positional:
+        - *windows
+        - *props
+  - name: splash
+    description: Get the current splash
+  - name: status
+    description: Get internal status information
+  - name: switchxkblayout
+    description: Set the xkb layout index for a keyboard
+    completion:
+      positional:
+        - ["all\tall keyboards", "current\tmain keyboard", '$(hyprctl devices -j | jq -r ".keyboards[] | \"\(.name)\t\(.active_keymap)\"")']
+        - [next, prev, "0", "1"]
+  - name: systeminfo
+    description: Get system info
+  - name: version
+    description: Print the Hyprland version
+  - name: workspacerules
+    description: List all workspace rules
+  - name: workspaces
+    description: List all workspaces with their properties

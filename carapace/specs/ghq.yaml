@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: ghq
+description: Manage remote repository clones
+flags:
+  -h, --help: show help
+  -v, --version: print the version
+commands:
+  - name: get
+    aliases: [clone]
+    description: Clone/sync with a remote repository
+    flags:
+      -u, --update: Update local repository if cloned already
+      -p: Clone with SSH
+      --shallow: Do a shallow clone
+      -l, --look: Look after get
+      --vcs=: Specify vcs backend for cloning
+      -s, --silent: clone or update silently
+      --no-recursive: prevent recursive fetching
+      -b, --branch=: Specify branch name. This flag implies --single-branch on Git
+      -P, --parallel: Import parallelly
+      --bare: Do a bare clone
+      --clean-bare: Do a clean bare clone. Implies --bare
+      --partial=: Do a partial clone
+      -h, --help: show help
+    completion:
+      flag:
+        vcs: &vcs [git, github, git-svn, subversion, svn, mercurial, hg, darcs, pijul, fossil, bazaar, bzr, codecommit]
+        partial: ["blobless\tomit all blobs", "treeless\tomit all trees and blobs"]
+      positionalany: ['$(ghq list 2>/dev/null)']
+  - name: list
+    description: List local repositories
+    flags:
+      -e, --exact: Perform an exact match
+      --vcs=: Specify vcs backend for matching
+      -p, --full-path: Print full paths
+      --unique: Print unique subpaths
+      --bare: Query bare repositories
+      -h, --help: show help
+    completion:
+      flag:
+        vcs: *vcs
+      positional:
+        - ['$(ghq list --unique 2>/dev/null)']
+  - name: rm
+    description: Remove local repository
+    flags:
+      --dry-run: Do not remove actually
+      --bare: Remove a bare repository
+      -h, --help: show help
+    completion:
+      positional:
+        - ['$(ghq list 2>/dev/null)']
+  - name: root
+    description: Show repositories' root
+    flags:
+      --all: Show all roots
+      -h, --help: show help
+  - name: create
+    description: Create a new repository
+    flags:
+      --vcs=: Specify vcs backend explicitly
+      --bare: Create a bare repository
+      -h, --help: show help
+    completion:
+      flag:
+        vcs: *vcs
+      positional:
+        - ['$(ghq list 2>/dev/null | sed "s|/[^/]*$|/|" | sort -u) ||| $nospace(/)']
+  - name: migrate
+    description: Migrate existing repository to ghq-managed directory
+    flags:
+      -y: Skip confirmation prompt
+      --dry-run: Show what would happen without moving
+      -h, --help: show help
+    completion:
+      positional:
+        - [$directories]
+  - name: help
+    aliases: [h]
+    description: Shows a list of commands or help for one command
+    completion:
+      positional:
+        - [get, list, rm, root, create, migrate]

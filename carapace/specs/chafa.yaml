@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: chafa
+description: Terminal graphics and character art generator
+flags:
+  --files=: Read list of files to process from PATH, or - for stdin
+  --files0=: Similar to --files, using NUL separator instead of newline
+  -h, --help: Show help
+  --probe=: Probe terminal's capabilities and wait for response
+  --probe-mode=: How to probe the terminal
+  --version: Show version
+  -v, --verbose: Be verbose
+  -f, --format=: Set output format
+  -O, --optimize=: Compress the output by using control sequences intelligently (0-9)
+  --relative=: Use relative cursor positioning
+  --passthrough=: Graphics protocol passthrough
+  --polite=: Inhibit escape sequences that may confuse other programs
+  --align=: Horizontal and vertical alignment
+  --clear: Clear screen before processing each file
+  --exact-size=: Try to match the input's size exactly
+  --fit-width: Fit images to view's width, possibly exceeding its height
+  --font-ratio=: Target font's width/height ratio
+  --grid=: Lay out images in a grid of CxR columns/rows per screenful
+  -g: Alias for "--grid auto"
+  --label=: Filenames below images
+  -l: Alias for "--label on"
+  --link=: Turn labels into clickable hyperlinks
+  --margin-bottom=: Reserve at least NUM rows at the bottom
+  --margin-right=: Reserve at least NUM columns on right-hand side
+  --scale=: Scale image, respecting view's dimensions
+  -s, --size=: Set maximum image dimensions in columns and rows (WxH)
+  --stretch: Stretch image to fit output dimensions
+  --view-size=: Set the view size in columns and rows (WxH)
+  --animate=: Whether to allow animation
+  -d, --duration=: How long to show each file, in seconds
+  --speed=: Animation speed (multiplier, or number followed by fps)
+  --watch: Watch a single input file, redisplaying it whenever it changes
+  --bg=: Background color of display (color name or hex)
+  -c, --colors=: Set output color mode
+  --color-extractor=: Method for extracting color from an area
+  --color-space=: Color space used for quantization
+  --dither=: Set output dither mode
+  --dither-grain=: Set dimensions of dither grains in 1/8ths of a cell (WxH)
+  --dither-intensity=: Multiplier for dither intensity
+  --fg=: Foreground color of display (color name or hex)
+  --invert: Swaps --fg and --bg
+  -p, --preprocess=: Image preprocessing
+  -t, --threshold=: Lower threshold for full transparency (0.0 - 1.0)
+  --threads=: Maximum number of CPU threads to use
+  -w, --work=: How hard to work in terms of CPU and memory (1-9)
+  --fg-only: Leave the background color untouched
+  --fill=: Specify character symbols to use for fill/gradients
+  --glyph-file=: Load glyph information from a font file
+  --symbols=: Specify character symbols to employ in final output
+completion:
+  flag:
+    files: [$files]
+    files0: [$files]
+    probe: [auto, on, off]
+    probe-mode: [any, ctty, stdio]
+    format: [iterm, kitty, sixels, symbols]
+    optimize: ["0\tdisabled", "1", "2", "3", "4", "5\tdefault", "6", "7", "8", "9\tevery optimization"]
+    relative: &onoff ["on", "off"]
+    passthrough: [auto, none, screen, tmux]
+    polite: *onoff
+    align: ["$uniquelist(,)", top, bottom, left, right, mid]
+    exact-size: &autoonoff [auto, "on", "off"]
+    grid: [auto]
+    label: *onoff
+    link: *autoonoff
+    scale: ["max\tfit view"]
+    animate: *onoff
+    colors: [none, "2", "8", 16/8, "16", "240", "256", full]
+    color-extractor: [average, median]
+    color-space: [rgb, din99d]
+    dither: [none, ordered, diffusion, noise]
+    dither-grain: [1x1, 2x2, 4x4, 8x8]
+    preprocess: *onoff
+    work: ["1\tcheapest", "2", "3", "4", "5\tdefault", "6", "7", "8", "9\tmost accurate"]
+    fill: &symbols ["$list(+)", all, alnum, alpha, ambiguous, ascii, bad, block, border, braille, diagonal, digit, dot, extra, geometric, half, hhalf, imported, inverted, latin, legacy, narrow, none, quad, sextant, solid, space, stipple, technical, ugly, vhalf, wedge, wide]
+    glyph-file: ["$files([.ttf, .otf, .ttc, .pcf, .pcf.gz])"]
+    symbols: *symbols
+  positionalany: [$files]

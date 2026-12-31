@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: mcat
+description: Terminal image, video, and Markdown viewer
+flags:
+  -h, --help: Print help
+  -V, --version: Print version
+  -t, --theme=: Color theme
+  -o, --output=: Output format
+  -i: Shortcut for --output inline
+  -I: Shortcut for --output interactive
+  -m: Shortcut for --output md
+  --report: Show capabilities and terminal info
+  --no-probe: Don't query the terminal for its capabilities
+  -e, --ext=: Extension hint for stdin input
+  --silent: Remove loading bars
+  --spx=: Pixel bounding box for image rendering (WxH)
+  --sc=: Bounding box in columns x rows (WxH)
+  --scalex=: Scale multiplier applied over both spx and sc width
+  --scaley=: Scale multiplier applied over both spx and sc height
+  -v, --verbose: Enable verbose debug logging
+  --toc: Enable table of contents for markdown
+  --md-kitty-headers: Enable experimental support for kitty text-sizing protocol
+  --no-linenumbers: Disable line numbers in code blocks
+  --md-image=: What images to render in the markdown
+  --map-syntax=: Map file extensions to syntaxes (ext:syntax,...)
+  -f: Shortcut for --md-image none
+  --timeout=: Timeout for fetching images from urls (default 5)
+  --force-embed-images: Embed images as base64 in markdown
+  --header: Shows YAML headers too
+  --padding=: Horizontal padding (default 0)
+  -c: Force ANSI formatting on
+  -C: Force ANSI formatting off
+  --pager=: Modify the default pager (default "less -r")
+  -p: Force paging on
+  -P: Force paging off
+  --kitty: Use Kitty image protocol
+  --iterm: Use iTerm2 image protocol
+  --sixel: Use Sixel image protocol
+  --ascii: Use ASCII art output
+  --no-center: Disable centering the image in the terminal
+  --img-width=: Image render width (80%, 40c, 1920px)
+  --img-height=: Image render height (80%, 40c, 1080px)
+  -a, --hidden: Include hidden files
+  --hyprlink: Add hyperlinks to file names
+  --sort=: Sort method
+  -X: Shortcut for --sort type
+  -S: Shortcut for --sort size
+  -r, --reverse: Reverse the order of items
+  --ls-x-padding=: Cell x padding (default 3c)
+  --ls-y-padding=: Cell y padding (default 2c)
+  --ls-min-width=: Minimum cell width (default 2c)
+  --ls-max-width=: Maximum cell width (default 16c)
+  --ls-height=: Cell height (default 2c)
+  --ls-items-per-row=: Maximum items per row (default 20)
+  --generate=: Generate shell completions
+  --fetch-chromium: Download and prepare chromium
+  --fetch-ffmpeg: Download and prepare ffmpeg
+  --fetch-clean: Clean up local binaries
+completion:
+  flag:
+    theme: [auto, catppuccin, nord, monokai, dracula, gruvbox, one-dark, solarized, tokyo-night, makurai-light, makurai-dark, ayu, ayu-mirage, github, synthwave, material, rose-pine, kanagawa, vscode, everforest, autumn, spring]
+    output: [html, md, image, inline, interactive]
+    ext: [csv, html, json, md, toml, tsv, xml, yaml]
+    md-image: [all, small, none, auto]
+    pager: [$executables]
+    sort: [name, size, time, type]
+    generate: [bash, elvish, fish, powershell, zsh]
+  positionalany: ["ls\tlist a directory", $files]

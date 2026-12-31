@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: fclones
+description: Find and remove duplicate files
+flags:
+  --progress=: Override progress reporting
+  -q, --quiet: Suppress progress reporting
+  -h, --help: Print help
+  -V, --version: Print version
+completion:
+  flag:
+    progress: [auto, "true", "false"]
+commands:
+  - name: group
+    description: Produce a list of groups of identical files
+    flags:
+      -o, --output=: Write the report to a file instead of the standard output
+      -f, --format=: Set output file format
+      --stdin: Read the list of input paths from the standard input
+      -d, --depth=: Limit the recursion depth
+      -., --hidden: Include hidden files
+      -A, --no-ignore: Do not ignore files matching patterns in .gitignore and .fdignore
+      -L, --follow-links: Follow symbolic links
+      -H, --match-links: Treat files reachable from multiple paths through links as duplicates
+      -S, --symbolic-links: Don't ignore symbolic links to files
+      -I, --isolate: Don't count matching files within the same directory argument as duplicates
+      -1, --one-fs: Don't match files on different filesystems or devices
+      --transform=: Transform each file by the specified program before matching
+      --in-place: Read the transform output from the same path as the transform input file
+      --no-copy: Don't copy the file to a temporary location before transforming
+      -n, --rf-over=: Search for files with replication factor above the value
+      --rf-under=: Search for files with replication factor below the value
+      --unique: Search for unique files instead of duplicates
+      -s, --min=: Minimum file size in bytes (inclusive)
+      --max=: Maximum file size in bytes (inclusive)
+      --max-prefix-size=: Maximum prefix size to check in bytes
+      --max-suffix-size=: Maximum suffix size to check in bytes
+      --name=*: Include only file names matched fully by any of the patterns
+      --path=*: Include only paths matched fully by any of the patterns
+      --exclude=*: Ignore paths matched fully by any of the patterns
+      -i, --ignore-case: Make pattern matching case-insensitive
+      -x, --regex: Expect patterns as regular expressions instead of globs
+      --hash-fn=: A hash function to use for computing file digests
+      --skip-content-hash: Skip the full contents hash step entirely
+      --cache: Enable caching of file hashes
+      -t, --threads=*: Set the sizes of thread-pools
+      --base-dir=: Base directory to use when resolving relative input paths
+      -h, --help: Print help
+    completion:
+      flag:
+        output: [$files]
+        format: [default, fdupes, csv, json]
+        hash-fn: [metro, xxhash, blake3, sha256, sha512, sha3-256, sha3-512]
+        base-dir: [$directories]
+        exclude: [$files]
+        path: [$files]
+      positionalany: [$files]
+  - name: link
+    description: Replace redundant files with links
+    flags:
+      -o, --output=: Write the dry_run report to a file instead of the standard output
+      --dry-run: Don't perform any changes on the file-system
+      -m, --modified-before=: Deduplicate only the files modified before the given time
+      -n, --rf-over=: Keep at least n replicas untouched
+      --name=*: Restrict to files with the name matching any given patterns
+      --path=*: Restrict to files with the path matching any given patterns
+      --priority=*: Set the priority for files to be removed or replaced
+      --keep-name=*: Keep files with names matching any given patterns untouched
+      --keep-path=*: Keep files with paths matching any given patterns untouched
+      --isolate=*: Treat all duplicates having the same path prefix as one
+      -H, --match-links: Treat files reachable from multiple paths through links as duplicates
+      --no-lock: Don't lock files before performing an action on them
+      --no-check-size: Allow the size of a file to differ from the one recorded during grouping
+      -h, --help: Print help
+      -s, --soft: Create soft (symbolic) links
+    completion:
+      flag: &action
+        output: [$files]
+        path: [$files]
+        keep-path: [$files]
+        isolate: [$directories]
+        priority:
+          - "top\tfiles listed higher in the input file"
+          - "bottom\tfiles listed lower in the input file"
+          - "newest\tmost recent creation time"
+          - "oldest\tleast recent creation time"
+          - "most-recently-modified\tmost recent modification time"
+          - "least-recently-modified\tleast recent modification time"
+          - "most-recently-accessed\tmost recent access time"
+          - "least-recently-accessed\tleast recent access time"
+          - "most-recent-status-change\tmost recent status change"
+          - "least-recent-status-change\tleast recent status change"
+          - "most-nested\tnested deeper in the directory tree"
+          - "least-nested\tnested shallower in the directory tree"
+  - name: dedupe
+    description: Deduplicate file data using native filesystem deduplication capabilities
+    flags:
+      -o, --output=: Write the dry_run report to a file instead of the standard output
+      --dry-run: Don't perform any changes on the file-system
+      -m, --modified-before=: Deduplicate only the files modified before the given time
+      -n, --rf-over=: Keep at least n replicas untouched
+      --name=*: Restrict to files with the name matching any given patterns
+      --path=*: Restrict to files with the path matching any given patterns
+      --priority=*: Set the priority for files to be removed or replaced
+      --keep-name=*: Keep files with names matching any given patterns untouched
+      --keep-path=*: Keep files with paths matching any given patterns untouched
+      --isolate=*: Treat all duplicates having the same path prefix as one
+      -H, --match-links: Treat files reachable from multiple paths through links as duplicates
+      --no-lock: Don't lock files before performing an action on them
+      --no-check-size: Allow the size of a file to differ from the one recorded during grouping
+      -h, --help: Print help
+    completion:
+      flag: *action
+  - name: remove
+    description: Remove redundant files
+    flags:
+      -o, --output=: Write the dry_run report to a file instead of the standard output
+      --dry-run: Don't perform any changes on the file-system
+      -m, --modified-before=: Deduplicate only the files modified before the given time
+      -n, --rf-over=: Keep at least n replicas untouched
+      --name=*: Restrict to files with the name matching any given patterns
+      --path=*: Restrict to files with the path matching any given patterns
+      --priority=*: Set the priority for files to be removed or replaced
+      --keep-name=*: Keep files with names matching any given patterns untouched
+      --keep-path=*: Keep files with paths matching any given patterns untouched
+      --isolate=*: Treat all duplicates having the same path prefix as one
+      -H, --match-links: Treat files reachable from multiple paths through links as duplicates
+      --no-lock: Don't lock files before performing an action on them
+      --no-check-size: Allow the size of a file to differ from the one recorded during grouping
+      -h, --help: Print help
+    completion:
+      flag: *action
+  - name: move
+    description: Move redundant files to the given directory
+    flags:
+      -o, --output=: Write the dry_run report to a file instead of the standard output
+      --dry-run: Don't perform any changes on the file-system
+      -m, --modified-before=: Deduplicate only the files modified before the given time
+      -n, --rf-over=: Keep at least n replicas untouched
+      --name=*: Restrict to files with the name matching any given patterns
+      --path=*: Restrict to files with the path matching any given patterns
+      --priority=*: Set the priority for files to be removed or replaced
+      --keep-name=*: Keep files with names matching any given patterns untouched
+      --keep-path=*: Keep files with paths matching any given patterns untouched
+      --isolate=*: Treat all duplicates having the same path prefix as one
+      -H, --match-links: Treat files reachable from multiple paths through links as duplicates
+      --no-lock: Don't lock files before performing an action on them
+      --no-check-size: Allow the size of a file to differ from the one recorded during grouping
+      -h, --help: Print help
+    completion:
+      flag: *action
+      positional:
+        - [$directories]
+  - name: complete
+    description: Print shell completion script to stdout
+    flags:
+      -h, --help: Print help
+    completion:
+      positional:
+        - [bash, elvish, fish, powershell, zsh]
+  - name: help
+    description: Print help of the given subcommand
+    completion:
+      positional:
+        - [group, link, dedupe, remove, move, complete]

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: rsgain
+description: ReplayGain 2.0 tagging utility
+flags:
+  -h, --help: Show help
+  -v, --version: Show version number
+commands:
+  - name: easy
+    description: Recursively scan a directory with recommended settings
+    flags:
+      -h, --help: Show help
+      -q, --quiet: Don't print scanning status messages
+      -S, --skip-existing: Don't scan files with existing ReplayGain information
+      -m, --multithread=: Scan files with n parallel threads
+      -p, --preset=: Load scan preset
+      -O, --output?: Output tab-delimited scan data to CSV file per directory
+    completion:
+      flag:
+        multithread: ["MAX\tall CPU threads", '$(seq "$(nproc)")']
+        preset: ['$(ls ~/.config/rsgain/presets /usr/share/rsgain/presets 2>/dev/null | sed -n "s/\.ini$//p" | sort -u)']
+        output: &output ["s\twith sep header (for Microsoft Excel)", "a\tfiles sorted in alphanumeric order"]
+      positional:
+        - [$directories]
+  - name: custom
+    description: Scan individual files with custom settings
+    flags:
+      -h, --help: Show help
+      -a, --album: Calculate album gain and peak
+      -S, --skip-existing: Don't scan files with existing ReplayGain information
+      -s, --tagmode=: What to do with ReplayGain tags
+      -l, --loudness=: Target loudness in LUFS (-30 to -5)
+      -c, --clip-mode=: Clipping protection
+      -m, --max-peak=: Max peak level in dB for clipping protection
+      -t, --true-peak: Use true peak for peak calculations
+      -L, --lowercase: Write lowercase tags
+      -I, --id3v2-version=: ID3v2 version to write
+      -o, --opus-mode=: How to tag Opus files
+      -O, --output?: Output tab-delimited scan data to stdout
+      -p, --preserve-mtimes: Preserve file mtimes
+      -q, --quiet: Don't print scanning status messages
+    completion:
+      flag:
+        tagmode: ["s\tscan only (default)", "d\tdelete ReplayGain tags", "i\tscan and write ReplayGain 2.0 tags"]
+        loudness: ["-18\tReplayGain 2.0", "-23\tEBU R128", "-14"]
+        clip-mode: ["n\tno protection (default)", "p\tpositive gain values only", "a\talways enabled"]
+        id3v2-version: ["keep\tkeep existing version (default)", "3\tID3v2.3", "4\tID3v2.4"]
+        opus-mode: ["d\tstandard tags, clear header gain (default)", "r\tR128_*_GAIN tags, clear header gain", "s\tsame as r, with target loudness -23 LUFS", "t\ttrack gain to header gain", "a\talbum gain to header gain"]
+        output: *output
+      positionalany: ["$files([.flac, .ogg, .oga, .spx, .opus, .mp2, .mp3, .mp4, .m4a, .wma, .wv, .ape, .wav, .aiff, .aif, .snd, .tak])"]

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: xcp
+description: A (partial) clone of the Unix cp command with progress and pluggable drivers
+flags:
+  -v, --verbose*: Verbosity. Can be specified multiple times
+  -r, --recursive: Copy directories recursively
+  -L, --dereference: Dereference symlinks in source
+  -w, --workers=: Number of parallel workers (default 4, 0 uses the number of CPUs)
+  --block-size=: Block size for operations (default 1MB)
+  -n, --no-clobber: Do not overwrite an existing file
+  -f, --force: Force (compatibility only)
+  --gitignore: Use .gitignore if present
+  -g, --glob: Expand file patterns
+  --no-progress: Disable progress bar
+  --no-perms: Do not copy the file permissions
+  --no-timestamps: Do not copy the file timestamps
+  -o, --ownership: Copy ownership
+  --driver=: Driver to use
+  -T, --no-target-directory: Target should not be a directory
+  --target-directory=: Copy into a subdirectory of the target
+  --fsync: Sync each file to disk after writing
+  --reflink=: Whether and how to use reflinks
+  --backup=: Whether to create backups of overwritten files
+  -h, --help: Print help
+  -V, --version: Print version
+completion:
+  flag:
+    block-size: [64KB, 256KB, 1MB, 4MB, 16MB]
+    driver: ["parfile\tparallelise at the file level (default)", "parblock\tparallelise at the block level (experimental)"]
+    target-directory: [$directories]
+    reflink: ["auto\tfall back to a copy if not possible (default)", "always\terror if it cannot reflink", "never\talways perform a full data copy"]
+    backup: ["none\tno backup (default)", "off\tno backup", "numbered\tcp-style numbered backups", "auto\tnumbered only if a previous backup exists"]
+  positionalany: [$files]
