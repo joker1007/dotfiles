@@ -151,7 +151,16 @@ require("lazy").setup({
   {
     "RRethy/vim-illuminate",
     config = function()
-      require("illuminate").configure()
+      require("illuminate").configure({
+        -- regexはファイル全体を走査するので、大きいファイルではスクロールが引っかかる
+        large_file_cutoff = 2000,
+        -- ここには通常の設定が引き継がれないので、必要な項目を書き直す
+        large_file_overrides = {
+          providers = { "lsp" },
+          delay = 100,
+          filetypes_denylist = { "dirbuf", "dirvish", "fugitive" },
+        },
+      })
     end,
   },
 
