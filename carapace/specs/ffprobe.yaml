@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: ffprobe
+description: Multimedia stream analyzer
+# -c:v のようなストリーム指定付きのオプションを carapace は解釈できないので、すべてスクリプトで扱う。
+parsing: disabled
+completion:
+  positionalany:
+    - $(bash ~/.config/carapace/scripts/ffmpeg.bash ffprobe) ||| $nospace(=/)
+    - $(bash ~/.config/carapace/scripts/ffmpeg.bash ffprobe graph) ||| $nospace
