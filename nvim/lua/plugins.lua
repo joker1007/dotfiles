@@ -551,7 +551,11 @@ require("lazy").setup({
         vim.api.nvim_set_hl(0, "RainbowCyan", { fg = "#56B6C2" })
       end)
 
-      require("ibl").setup({ indent = { highlight = highlight } })
+      require("ibl").setup({
+        indent = { highlight = highlight },
+        -- 更新は間引かれるので、既定の30行では速いスクロールで線が遅れる
+        viewport_buffer = { min = 100 },
+      })
     end,
   },
 
@@ -1196,6 +1200,10 @@ require("lazy").setup({
     opts = {
       treesitter = {
         stopline = 500,
+      },
+      -- カーソルが動くたびに周囲を同期で調べるので、止まってから実行する
+      matchparen = {
+        deferred = 1,
       },
     },
   },
